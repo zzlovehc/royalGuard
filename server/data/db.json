@@ -1,0 +1,3127 @@
+{
+  "categories": [
+    {
+      "id": "lol",
+      "name": "英雄联盟 LOL",
+      "short": "LOL",
+      "icon": "shield",
+      "desc": "排位上分 · 位置教学 · 语音指挥"
+    },
+    {
+      "id": "king",
+      "name": "王者荣耀",
+      "short": "王者",
+      "icon": "crown",
+      "desc": "双排上分 · 英雄教学 · 娱乐局"
+    },
+    {
+      "id": "pubg",
+      "name": "绝地求生 PUBG",
+      "short": "PUBG",
+      "icon": "target",
+      "desc": "战术配合 · 刚枪教学 · 组队吃鸡"
+    },
+    {
+      "id": "genshin",
+      "title": "原神",
+      "name": "原神",
+      "short": "原神",
+      "icon": "sparkles",
+      "desc": "深渊满星 · 探索陪玩 · 角色培养"
+    },
+    {
+      "id": "valorant",
+      "name": "无畏契约",
+      "short": "瓦罗兰特",
+      "icon": "crosshair",
+      "desc": "枪法训练 · 战术沟通 · 段位冲刺"
+    },
+    {
+      "id": "overwatch",
+      "name": "守望先锋",
+      "short": "守望",
+      "icon": "gamepad",
+      "desc": "团队配合 · 英雄专精 · 快速上分"
+    }
+  ],
+  "places": [
+    {
+      "id": "luna-lol",
+      "name": "Luna",
+      "nameKo": "LUNA#KR1",
+      "category": "lol",
+      "district": "韩服",
+      "address": "线上语音 · 韩服 / 国服",
+      "rating": 4.9,
+      "reviewCount": 128,
+      "tags": [
+        "钻石段位",
+        "语音指挥",
+        "辅助/中单",
+        "温柔耐心"
+      ],
+      "summary": "英雄联盟钻石陪玩，擅长辅助与中单，语音指挥清晰，适合想稳上分的玩家。",
+      "description": [
+        "Luna 是英雄联盟钻石段位陪玩师，主玩辅助与中单，熟悉版本强势英雄与视野运营。",
+        "服务以语音沟通为主，会先了解你的段位与常用位置，再决定是打配合 streams 还是做专项教学。所有预约均在线上进行，不涉及线下见面。"
+      ],
+      "images": [
+        "/uploads/place-1797059129153-0e8bf621.png",
+        "/uploads/place-1797060844464-a999609f.png"
+      ],
+      "priceFrom": 18000,
+      "hours": "12:00 - 24:00",
+      "lateNight": true,
+      "features": [
+        "钻石段位",
+        "清晰报点",
+        "可指定位置",
+        "语音陪玩"
+      ],
+      "packages": [
+        {
+          "id": "trial",
+          "name": "1 小时体验",
+          "price": 18000,
+          "duration": "1 小时",
+          "capacity": "1 位玩家",
+          "includes": [
+            "语音沟通",
+            "排位或匹配 1 小时",
+            "位置建议"
+          ],
+          "note": "先体验沟通，满意再续。"
+        },
+        {
+          "id": "standard",
+          "name": "3 小时上分",
+          "price": 46000,
+          "duration": "3 小时",
+          "capacity": "1-2 人",
+          "includes": [
+            "语音指挥",
+            "排位陪玩",
+            "视野与运营教学"
+          ],
+          "note": "建议提前 1 天预约。"
+        },
+        {
+          "id": "full",
+          "name": "5 小时畅玩",
+          "price": 74000,
+          "duration": "5 小时",
+          "capacity": "1-3 人",
+          "includes": [
+            "全程带队",
+            "多位置教学",
+            "娱乐局可选"
+          ],
+          "note": "含短时休息。"
+        }
+      ],
+      "notices": [
+        "服务全程在线语音，不涉及线下见面。",
+        "请提前说明常用位置与段位，便于安排。",
+        "文明游戏，禁止代练违规操作与言语攻击。"
+      ],
+      "lat": 37.4993,
+      "lng": 127.0278,
+      "featured": true,
+      "badges": [
+        "hot",
+        "badge-mxk1rpe8"
+      ],
+      "status": "active",
+      "imageSettings": [
+        {
+          "fit": "cover",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "fit": "contain",
+          "x": 50,
+          "y": 50
+        }
+      ]
+    },
+    {
+      "id": "deer-king",
+      "name": "小鹿",
+      "nameKo": "DEER#8866",
+      "category": "king",
+      "district": "国服",
+      "address": "线上语音 · 微信区 / QQ区",
+      "rating": 4.9,
+      "reviewCount": 96,
+      "tags": [
+        "荣耀王者",
+        "打野带飞",
+        "节奏把控",
+        "幽默陪聊"
+      ],
+      "summary": "王者荣耀荣耀王者打野，节奏清晰，既能带飞也能轻松娱乐双排。",
+      "description": [
+        "小鹿是王者荣耀荣耀王者段位陪玩师，主玩打野与对抗路，擅长节奏把控与抓人时机。",
+        "可根据你的需求选择冲分或娱乐局，全程语音陪聊。预约后客服会确认区服与英雄偏好。"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=80"
+      ],
+      "priceFrom": 15000,
+      "hours": "13:00 - 01:00",
+      "lateNight": true,
+      "features": [
+        "荣耀王者",
+        "打野专精",
+        "语音陪聊",
+        "区服可选"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "1 小时体验",
+          "price": 15000,
+          "duration": "1 小时",
+          "capacity": "1 位玩家",
+          "includes": [
+            "语音沟通",
+            "小鹿陪玩",
+            "游戏内语音",
+            "可指定英雄/角色"
+          ],
+          "note": "适合先体验沟通与配合，满意后再续约。"
+        },
+        {
+          "id": "p2",
+          "name": "3 小时标准",
+          "price": 39000,
+          "duration": "3 小时",
+          "capacity": "1-2 人",
+          "includes": [
+            "语音沟通",
+            "小鹿全程陪玩",
+            "段位/教学可选",
+            "免费重开 1 次"
+          ],
+          "note": "热门时段建议提前 1 天预约。"
+        },
+        {
+          "id": "p3",
+          "name": "5 小时畅玩",
+          "price": 63000,
+          "duration": "5 小时",
+          "capacity": "1-3 人",
+          "includes": [
+            "语音沟通",
+            "小鹿全程带队",
+            "教学 + 娱乐局",
+            "专属客服跟进"
+          ],
+          "note": "含短时休息，可分段进行。"
+        },
+        {
+          "id": "p4",
+          "name": "8 小时包天",
+          "price": 96000,
+          "duration": "8 小时",
+          "capacity": "1-4 人",
+          "includes": [
+            "全天陪玩",
+            "多游戏切换",
+            "专属方案",
+            "优先档期"
+          ],
+          "note": "需提前 2 天预约并确认详细安排。"
+        }
+      ],
+      "notices": [
+        "线上陪玩，不涉及线下见面。",
+        "请提前说明微信区或 QQ 区。",
+        "禁止脚本与第三方代练。"
+      ],
+      "lat": 37.4979,
+      "lng": 127.0385,
+      "featured": true,
+      "badges": [
+        "hot"
+      ]
+    },
+    {
+      "id": "mina-pubg",
+      "name": "Mina",
+      "nameKo": "MINA#PUBG",
+      "category": "pubg",
+      "district": "亚服",
+      "address": "线上语音 · 亚服 / 韩服",
+      "rating": 4.8,
+      "reviewCount": 74,
+      "tags": [
+        "亚服高玩",
+        "刚枪教学",
+        "战术配合",
+        "报点清晰"
+      ],
+      "summary": "PUBG 亚服高玩，枪法扎实、报点清晰，适合想提升对枪与战术意识的玩家。",
+      "description": [
+        "Mina 主玩 PUBG 亚服与韩服，擅长中远距离对枪与转移运营，能提供清晰的报点与战术建议。",
+        "支持双人/四人组队，可指定跳点与打法。所有服务线上完成。"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80"
+      ],
+      "priceFrom": 20000,
+      "hours": "15:00 - 02:00",
+      "lateNight": true,
+      "features": [
+        "枪法教学",
+        "战术报点",
+        "组队吃鸡",
+        "亚服/韩服"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "1 小时体验",
+          "price": 20000,
+          "duration": "1 小时",
+          "capacity": "1 位玩家",
+          "includes": [
+            "语音沟通",
+            "Mina陪玩",
+            "游戏内语音",
+            "可指定英雄/角色"
+          ],
+          "note": "适合先体验沟通与配合，满意后再续约。"
+        },
+        {
+          "id": "p2",
+          "name": "3 小时标准",
+          "price": 52000,
+          "duration": "3 小时",
+          "capacity": "1-2 人",
+          "includes": [
+            "语音沟通",
+            "Mina全程陪玩",
+            "段位/教学可选",
+            "免费重开 1 次"
+          ],
+          "note": "热门时段建议提前 1 天预约。"
+        },
+        {
+          "id": "p3",
+          "name": "5 小时畅玩",
+          "price": 84000,
+          "duration": "5 小时",
+          "capacity": "1-3 人",
+          "includes": [
+            "语音沟通",
+            "Mina全程带队",
+            "教学 + 娱乐局",
+            "专属客服跟进"
+          ],
+          "note": "含短时休息，可分段进行。"
+        },
+        {
+          "id": "p4",
+          "name": "8 小时包天",
+          "price": 128000,
+          "duration": "8 小时",
+          "capacity": "1-4 人",
+          "includes": [
+            "全天陪玩",
+            "多游戏切换",
+            "专属方案",
+            "优先档期"
+          ],
+          "note": "需提前 2 天预约并确认详细安排。"
+        }
+      ],
+      "notices": [
+        "线上语音服务，不涉及线下见面。",
+        "请自备游戏账号与语音软件。",
+        "禁止外挂与作弊行为。"
+      ],
+      "lat": 37.5563,
+      "lng": 126.9236,
+      "featured": true,
+      "badges": [
+        "hot"
+      ]
+    },
+    {
+      "id": "xingye-genshin",
+      "name": "星野",
+      "nameKo": "HOSHI#GEN",
+      "category": "genshin",
+      "district": "亚服",
+      "address": "线上语音 · 亚服 / 国服",
+      "rating": 4.9,
+      "reviewCount": 88,
+      "tags": [
+        "深渊满星",
+        "探索陪玩",
+        "角色培养",
+        "温柔陪聊"
+      ],
+      "summary": "原神深渊满星陪玩，带探索、刷材料、配队讲解，轻松又高效。",
+      "description": [
+        "星野熟悉原神各版本角色与配队，深渊可满星通关，也能带你跑图探索、找宝箱与神瞳。",
+        "陪玩过程中会讲解角色定位与养成优先级，适合新手与回坑玩家。"
+      ],
+      "images": [
+        "/uploads/place-1797061249110-e24a6de7.jpg",
+        "/uploads/place-1797061257304-413b1a4d.jpg"
+      ],
+      "priceFrom": 12000,
+      "hours": "10:00 - 23:00",
+      "lateNight": false,
+      "features": [
+        "深渊满星",
+        "探索跑图",
+        "配队讲解",
+        "材料规划"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "1 小时体验",
+          "price": 12000,
+          "duration": "1 小时",
+          "capacity": "1 位玩家",
+          "includes": [
+            "语音沟通",
+            "星野陪玩",
+            "游戏内语音",
+            "可指定英雄/角色"
+          ],
+          "note": "适合先体验沟通与配合，满意后再续约。"
+        },
+        {
+          "id": "p2",
+          "name": "3 小时标准",
+          "price": 31200,
+          "duration": "3 小时",
+          "capacity": "1-2 人",
+          "includes": [
+            "语音沟通",
+            "星野全程陪玩",
+            "段位/教学可选",
+            "免费重开 1 次"
+          ],
+          "note": "热门时段建议提前 1 天预约。"
+        },
+        {
+          "id": "p3",
+          "name": "5 小时畅玩",
+          "price": 50400,
+          "duration": "5 小时",
+          "capacity": "1-3 人",
+          "includes": [
+            "语音沟通",
+            "星野全程带队",
+            "教学 + 娱乐局",
+            "专属客服跟进"
+          ],
+          "note": "含短时休息，可分段进行。"
+        },
+        {
+          "id": "p4",
+          "name": "8 小时包天",
+          "price": 76800,
+          "duration": "8 小时",
+          "capacity": "1-4 人",
+          "includes": [
+            "全天陪玩",
+            "多游戏切换",
+            "专属方案",
+            "优先档期"
+          ],
+          "note": "需提前 2 天预约并确认详细安排。"
+        }
+      ],
+      "notices": [
+        "线上语音服务，不涉及线下见面。",
+        "涉及账号操作时请自行评估风险，建议由本人登录。"
+      ],
+      "lat": 37.5542,
+      "lng": 126.9264,
+      "featured": false,
+      "badges": [
+        "hot",
+        "new"
+      ],
+      "imageSettings": [
+        {
+          "fit": "contain",
+          "x": 50,
+          "y": 50
+        },
+        {
+          "fit": "contain",
+          "x": 50,
+          "y": 50
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "yuki-valorant",
+      "name": "Yuki",
+      "nameKo": "YUKI#VAL",
+      "category": "valorant",
+      "district": "韩服",
+      "address": "线上语音 · 韩服 / 亚服",
+      "rating": 4.8,
+      "reviewCount": 65,
+      "tags": [
+        "不朽段位",
+        "枪法教学",
+        "特工教学",
+        "战术沟通"
+      ],
+      "summary": "无畏契约不朽段位陪玩，枪法与意识教学并重，快速提升竞技体验。",
+      "description": [
+        "Yuki 是无畏契约不朽段位陪玩师，擅长突破与哨卫特工，能提供枪法练习方法与地图点位教学。",
+        "全程语音沟通，支持排位与自定义训练，按你的水平定制内容。"
+      ],
+      "images": [
+        "/uploads/place-1797061200840-8d582ea8.jpg",
+        "/uploads/place-1797061217484-da0d6edd.jpg"
+      ],
+      "priceFrom": 22000,
+      "hours": "14:00 - 01:00",
+      "lateNight": true,
+      "features": [
+        "不朽段位",
+        "枪法训练",
+        "点位教学",
+        "战术沟通"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "1 小时体验",
+          "price": 22000,
+          "duration": "1 小时",
+          "capacity": "1 位玩家",
+          "includes": [
+            "语音沟通",
+            "Yuki陪玩",
+            "游戏内语音",
+            "可指定英雄/角色"
+          ],
+          "note": "适合先体验沟通与配合，满意后再续约。"
+        },
+        {
+          "id": "p2",
+          "name": "3 小时标准",
+          "price": 57200,
+          "duration": "3 小时",
+          "capacity": "1-2 人",
+          "includes": [
+            "语音沟通",
+            "Yuki全程陪玩",
+            "段位/教学可选",
+            "免费重开 1 次"
+          ],
+          "note": "热门时段建议提前 1 天预约。"
+        },
+        {
+          "id": "p3",
+          "name": "5 小时畅玩",
+          "price": 92400,
+          "duration": "5 小时",
+          "capacity": "1-3 人",
+          "includes": [
+            "语音沟通",
+            "Yuki全程带队",
+            "教学 + 娱乐局",
+            "专属客服跟进"
+          ],
+          "note": "含短时休息，可分段进行。"
+        },
+        {
+          "id": "p4",
+          "name": "8 小时包天",
+          "price": 140800,
+          "duration": "8 小时",
+          "capacity": "1-4 人",
+          "includes": [
+            "全天陪玩",
+            "多游戏切换",
+            "专属方案",
+            "优先档期"
+          ],
+          "note": "需提前 2 天预约并确认详细安排。"
+        }
+      ],
+      "notices": [
+        "线上语音服务，不涉及线下见面。",
+        "禁止外挂与作弊，违规将被终止服务。"
+      ],
+      "lat": 37.5275,
+      "lng": 127.0411,
+      "featured": true,
+      "badges": [
+        "badge-mxk1rpe8",
+        "hot"
+      ],
+      "imageSettings": [
+        {
+          "fit": "contain",
+          "x": 50,
+          "y": 50
+        },
+        {
+          "fit": "contain",
+          "x": 50,
+          "y": 50
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "nai-ow",
+      "name": "奶盖",
+      "nameKo": "MILK#OW2",
+      "category": "overwatch",
+      "district": "国服",
+      "address": "线上语音 · 国服 / 亚服",
+      "rating": 4.7,
+      "reviewCount": 52,
+      "tags": [
+        "大师段位",
+        "团队配合",
+        "治疗专精",
+        "轻松氛围"
+      ],
+      "summary": "守望先锋大师陪玩，治疗与输出都能补位，主打轻松愉快的团队氛围。",
+      "description": [
+        "奶盖主玩守望先锋，大师段位，擅长安娜、天使等辅助英雄，也能补输出位。",
+        "适合想找人组队、改善团队配合的玩家，全程语音氛围轻松。"
+      ],
+      "images": [
+        "/uploads/place-1797061144426-7edfe282.png",
+        "/uploads/place-1797061155631-0d9d1da3.png"
+      ],
+      "priceFrom": 14000,
+      "hours": "12:00 - 23:00",
+      "lateNight": false,
+      "features": [
+        "大师段位",
+        "辅助专精",
+        "团队语音",
+        "娱乐组队"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "1 小时体验",
+          "price": 14000,
+          "duration": "1 小时",
+          "capacity": "1 位玩家",
+          "includes": [
+            "语音沟通",
+            "奶盖陪玩",
+            "游戏内语音",
+            "可指定英雄/角色"
+          ],
+          "note": "适合先体验沟通与配合，满意后再续约。"
+        },
+        {
+          "id": "p2",
+          "name": "3 小时标准",
+          "price": 36400,
+          "duration": "3 小时",
+          "capacity": "1-2 人",
+          "includes": [
+            "语音沟通",
+            "奶盖全程陪玩",
+            "段位/教学可选",
+            "免费重开 1 次"
+          ],
+          "note": "热门时段建议提前 1 天预约。"
+        },
+        {
+          "id": "p3",
+          "name": "5 小时畅玩",
+          "price": 58800,
+          "duration": "5 小时",
+          "capacity": "1-3 人",
+          "includes": [
+            "语音沟通",
+            "奶盖全程带队",
+            "教学 + 娱乐局",
+            "专属客服跟进"
+          ],
+          "note": "含短时休息，可分段进行。"
+        },
+        {
+          "id": "p4",
+          "name": "8 小时包天",
+          "price": 89600,
+          "duration": "8 小时",
+          "capacity": "1-4 人",
+          "includes": [
+            "全天陪玩",
+            "多游戏切换",
+            "专属方案",
+            "优先档期"
+          ],
+          "note": "需提前 2 天预约并确认详细安排。"
+        }
+      ],
+      "notices": [
+        "线上语音服务，不涉及线下见面。",
+        "请文明交流，禁止挂机与消极游戏。"
+      ],
+      "lat": 37.5345,
+      "lng": 126.9933,
+      "featured": false,
+      "badges": [],
+      "imageSettings": [
+        {
+          "fit": "contain",
+          "x": 50,
+          "y": 50
+        },
+        {
+          "fit": "contain",
+          "x": 50,
+          "y": 50
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ali-lol",
+      "name": "阿梨",
+      "nameKo": "ALI#LOL",
+      "category": "lol",
+      "district": "国服",
+      "address": "线上语音 · 国服 / 艾欧尼亚",
+      "rating": 4.7,
+      "reviewCount": 43,
+      "tags": [
+        "铂金段位",
+        "轻松娱乐",
+        "语音陪聊",
+        "新手友好"
+      ],
+      "summary": "英雄联盟铂金陪玩，主打轻松娱乐局，新手友好，边玩边聊。",
+      "description": [
+        "阿梨适合想要轻松游戏体验的玩家，不追求强度，重点是陪聊与陪伴。",
+        "会耐心讲解基础操作与英雄选择，适合刚入门或想放松的玩家。"
+      ],
+      "images": [
+        "/uploads/place-1797061094706-8d676813.png",
+        "/uploads/place-1797061116745-b9d7323e.png"
+      ],
+      "priceFrom": 10000,
+      "hours": "11:00 - 22:00",
+      "lateNight": false,
+      "features": [
+        "新手友好",
+        "语音陪聊",
+        "娱乐局",
+        "耐心讲解"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "1 小时体验",
+          "price": 10000,
+          "duration": "1 小时",
+          "capacity": "1 位玩家",
+          "includes": [
+            "语音沟通",
+            "阿梨陪玩",
+            "游戏内语音",
+            "可指定英雄/角色"
+          ],
+          "note": "适合先体验沟通与配合，满意后再续约。"
+        },
+        {
+          "id": "p2",
+          "name": "3 小时标准",
+          "price": 26000,
+          "duration": "3 小时",
+          "capacity": "1-2 人",
+          "includes": [
+            "语音沟通",
+            "阿梨全程陪玩",
+            "段位/教学可选",
+            "免费重开 1 次"
+          ],
+          "note": "热门时段建议提前 1 天预约。"
+        },
+        {
+          "id": "p3",
+          "name": "5 小时畅玩",
+          "price": 42000,
+          "duration": "5 小时",
+          "capacity": "1-3 人",
+          "includes": [
+            "语音沟通",
+            "阿梨全程带队",
+            "教学 + 娱乐局",
+            "专属客服跟进"
+          ],
+          "note": "含短时休息，可分段进行。"
+        },
+        {
+          "id": "p4",
+          "name": "8 小时包天",
+          "price": 64000,
+          "duration": "8 小时",
+          "capacity": "1-4 人",
+          "includes": [
+            "全天陪玩",
+            "多游戏切换",
+            "专属方案",
+            "优先档期"
+          ],
+          "note": "需提前 2 天预约并确认详细安排。"
+        }
+      ],
+      "notices": [
+        "线上语音服务，不涉及线下见面。",
+        "娱乐局以放松为主，不承诺段位结果。"
+      ],
+      "lat": 37.561,
+      "lng": 126.985,
+      "featured": false,
+      "badges": [
+        "new",
+        "late"
+      ],
+      "imageSettings": [
+        {
+          "fit": "contain",
+          "x": 50,
+          "y": 20
+        },
+        {
+          "fit": "contain",
+          "x": 50,
+          "y": 50
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "mili-king",
+      "name": "米粒",
+      "nameKo": "MILI#WZ",
+      "category": "king",
+      "district": "国服",
+      "address": "线上语音 · 微信区 / QQ区",
+      "rating": 4.8,
+      "reviewCount": 81,
+      "tags": [
+        "星耀段位",
+        "双排陪玩",
+        "英雄教学",
+        "甜美声音"
+      ],
+      "summary": "王者荣耀星耀陪玩，双排上分或娱乐局都可以，语音甜美、沟通顺畅。",
+      "description": [
+        "米粒主打王者荣耀双排陪玩，熟悉射手与中路英雄，会根据你的段位安排合适节奏。",
+        "适合想找固定队友、提升英雄熟练度的玩家。"
+      ],
+      "images": [
+        "/uploads/place-1797060955020-bc392017.png",
+        "/uploads/place-1797061037773-aa114c22.png"
+      ],
+      "priceFrom": 13000,
+      "hours": "13:00 - 00:00",
+      "lateNight": true,
+      "features": [
+        "星耀段位",
+        "双排陪玩",
+        "英雄教学",
+        "语音陪聊"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "1 小时体验",
+          "price": 13000,
+          "duration": "1 小时",
+          "capacity": "1 位玩家",
+          "includes": [
+            "语音沟通",
+            "米粒陪玩",
+            "游戏内语音",
+            "可指定英雄/角色"
+          ],
+          "note": "适合先体验沟通与配合，满意后再续约。"
+        },
+        {
+          "id": "p2",
+          "name": "3 小时标准",
+          "price": 33800,
+          "duration": "3 小时",
+          "capacity": "1-2 人",
+          "includes": [
+            "语音沟通",
+            "米粒全程陪玩",
+            "段位/教学可选",
+            "免费重开 1 次"
+          ],
+          "note": "热门时段建议提前 1 天预约。"
+        },
+        {
+          "id": "p3",
+          "name": "5 小时畅玩",
+          "price": 54600,
+          "duration": "5 小时",
+          "capacity": "1-3 人",
+          "includes": [
+            "语音沟通",
+            "米粒全程带队",
+            "教学 + 娱乐局",
+            "专属客服跟进"
+          ],
+          "note": "含短时休息，可分段进行。"
+        },
+        {
+          "id": "p4",
+          "name": "8 小时包天",
+          "price": 83200,
+          "duration": "8 小时",
+          "capacity": "1-4 人",
+          "includes": [
+            "全天陪玩",
+            "多游戏切换",
+            "专属方案",
+            "优先档期"
+          ],
+          "note": "需提前 2 天预约并确认详细安排。"
+        }
+      ],
+      "notices": [
+        "线上语音服务，不涉及线下见面。",
+        "请提前说明区服与主玩分路。"
+      ],
+      "lat": 37.5015,
+      "lng": 127.0329,
+      "featured": false,
+      "status": "active",
+      "badges": [
+        "late"
+      ],
+      "imageSettings": [
+        {
+          "fit": "contain",
+          "x": 50,
+          "y": 5
+        },
+        {
+          "fit": "contain",
+          "x": 50,
+          "y": 50
+        }
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "id": "start",
+      "title": "新手入门指南",
+      "desc": "从注册到第一次预约，三步开始你的陪玩体验。",
+      "tag": "入门必读",
+      "read": "5 分钟",
+      "icon": "globe"
+    },
+    {
+      "id": "choose",
+      "title": "如何挑选陪玩师",
+      "desc": "看段位、看标签、看评价，找到最合适的队友。",
+      "tag": "挑选技巧",
+      "read": "6 分钟",
+      "icon": "map"
+    },
+    {
+      "id": "rank",
+      "title": "段位与价格说明",
+      "desc": "不同游戏、不同时长如何计费，费用包含什么。",
+      "tag": "价格",
+      "read": "7 分钟",
+      "icon": "building"
+    },
+    {
+      "id": "safe",
+      "title": "安全与文明游戏",
+      "desc": "账号安全、语音礼仪与违规处理，玩得安心。",
+      "tag": "安全",
+      "read": "5 分钟",
+      "icon": "shield"
+    },
+    {
+      "id": "voice",
+      "title": "语音与设备建议",
+      "desc": "推荐的语言软件与网络环境，让沟通更顺畅。",
+      "tag": "设备",
+      "read": "4 分钟",
+      "icon": "mic"
+    }
+  ],
+  "promo": {
+    "enabled": true,
+    "videoUrl": "/promo.mp4",
+    "eyebrow": {
+      "zh": "SEOUL · YOUR EVENING STARTS HERE",
+      "ko": "서울 · 당신의 저녁은 여기서 시작됩니다",
+      "ja": "ソウル · あなたの夜はここから始まる"
+    },
+    "title": {
+      "zh": "跟着优丽，走进首尔",
+      "ko": "유리와 함께, 서울을 만나다",
+      "ja": "ユリと一緒に、ソウルへ"
+    },
+    "caption": {
+      "zh": "来首尔，跟我这样玩！",
+      "ko": "서울에서 이렇게 즐겨요!",
+      "ja": "ソウルで、こう遊ぶ！"
+    },
+    "skip": {
+      "zh": "跳过视频",
+      "ko": "영상 건너뛰기",
+      "ja": "動画をスキップ"
+    },
+    "play": {
+      "zh": "播放视频",
+      "ko": "영상 재생",
+      "ja": "動画を再生"
+    },
+    "pause": {
+      "zh": "暂停视频",
+      "ko": "영상 일시정지",
+      "ja": "動画を一時停止"
+    },
+    "soundOn": {
+      "zh": "开启声音",
+      "ko": "소리 켜기",
+      "ja": "音声をオン"
+    },
+    "soundOff": {
+      "zh": "关闭声音",
+      "ko": "소리 끄기",
+      "ja": "音声をオフ"
+    },
+    "enter": {
+      "zh": "进入首页",
+      "ko": "홈으로 가기",
+      "ja": "ホームへ"
+    },
+    "frequency": "daily"
+  },
+  "users": [
+    {
+      "id": "u-admin",
+      "name": "平台管理员",
+      "username": "admin",
+      "password": "54153a6ec1680b32ec84ee3dc7aa6453:038c62a421e363448428bd806ea951931146e8f084131eade477d10f05b88177f08211d111b17f0021b043204c0fcd117e76d2d483bc3344b9cc8f707a11c81f",
+      "role": "admin",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "source": "password",
+      "status": "active",
+      "note": "",
+      "lastLoginAt": null,
+      "nickname": "平台管理员",
+      "avatar": "",
+      "gender": "",
+      "birthday": "",
+      "email": "",
+      "phone": "",
+      "address": "",
+      "points": 0,
+      "vipTarget": 1000,
+      "level": "普通会员",
+      "memberSince": "2026-01-01"
+    },
+    {
+      "id": "u-demo",
+      "name": "演示用户",
+      "username": "demo",
+      "password": "23768eab461caa43781a59a08c603360:b2748aea98ee998a2869e4cf9012967fb9270f3aa902a3d36c934ca587d78df37036bb4bed52674b93d03ebf88d137a53ff1242cb95eb3fcb2f5690d601b4575",
+      "role": "user",
+      "createdAt": "2026-02-01T00:00:00.000Z",
+      "source": "password",
+      "status": "active",
+      "note": "",
+      "lastLoginAt": "2026-12-12T16:39:58.764Z",
+      "nickname": "演示用户",
+      "avatar": "",
+      "gender": "",
+      "birthday": "",
+      "email": "",
+      "phone": "",
+      "address": "",
+      "points": 99190,
+      "vipTarget": 1000,
+      "level": "普通会员",
+      "memberSince": "2026-02-01",
+      "lastCheckInDate": "2026-12-12"
+    },
+    {
+      "id": "u-kakao-a3f305af",
+      "name": "Kakao 用户 a0f9",
+      "username": "kakao_a0f940",
+      "password": "",
+      "provider": "kakao",
+      "source": "kakao",
+      "socialId": "93d6a5dc-950b-4456-bf01-7e49610352a2",
+      "role": "user",
+      "status": "active",
+      "note": "",
+      "lastLoginAt": "2026-12-12T05:08:58.293Z",
+      "createdAt": "2026-12-12T05:08:58.293Z",
+      "nickname": "Kakao 用户 a0f9",
+      "avatar": "",
+      "gender": "",
+      "birthday": "",
+      "email": "",
+      "phone": "",
+      "address": "",
+      "points": 0,
+      "vipTarget": 1000,
+      "level": "普通会员",
+      "memberSince": "2026-12-12"
+    },
+    {
+      "id": "u-1b830eb4",
+      "name": "测试用户",
+      "username": "tester",
+      "password": "cf722d17b46d2018b216a7d305d0fab7:76575035d09df574c37b7ccf1683acc2df88879be9ec52d6f504ac7855f4947ff05bd84a184175cb9afab5f3c162567808bbe2bf98e9fd694b83eb490dafdda7",
+      "role": "user",
+      "source": "password",
+      "status": "active",
+      "note": "",
+      "lastLoginAt": "2026-12-12T13:23:27.173Z",
+      "createdAt": "2026-12-12T07:57:21.776Z",
+      "nickname": "测试用户",
+      "avatar": "",
+      "gender": "",
+      "birthday": "",
+      "email": "",
+      "phone": "",
+      "address": "",
+      "points": 0,
+      "vipTarget": 1000,
+      "level": "普通会员",
+      "memberSince": "2026-12-12"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "NP20261212001",
+      "userId": "u-admin",
+      "placeId": "mina-pubg",
+      "placeName": "Mina",
+      "placeImage": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80",
+      "packageId": "p4",
+      "packageName": "8 小时包天",
+      "date": "2026-12-13",
+      "time": "20:00",
+      "people": 2,
+      "contactName": "平台管理员",
+      "contactPhone": "15236363939",
+      "note": "",
+      "price": 128000,
+      "status": "completed",
+      "createdAt": "2026-12-12T05:23:46.115Z",
+      "updatedAt": "2026-12-12T05:24:44.142Z"
+    },
+    {
+      "id": "NP20261208001",
+      "userId": "u-demo",
+      "placeId": "luna-lol",
+      "placeName": "Luna",
+      "placeImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80",
+      "packageId": "standard",
+      "packageName": "3 小时上分",
+      "date": "2026-12-18",
+      "time": "20:00",
+      "people": 1,
+      "contactName": "演示用户",
+      "contactPhone": "13900000000",
+      "note": "想练中单，希望帮忙看看团战思路",
+      "price": 46000,
+      "status": "confirmed",
+      "createdAt": "2026-12-08T09:20:00.000Z"
+    },
+    {
+      "id": "NP20261210002",
+      "userId": "u-demo",
+      "placeId": "deer-king",
+      "placeName": "小鹿",
+      "placeImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80",
+      "packageId": "p1",
+      "packageName": "1 小时体验",
+      "date": "2026-12-20",
+      "time": "19:00",
+      "people": 1,
+      "contactName": "演示用户",
+      "contactPhone": "13900000000",
+      "note": "",
+      "price": 15000,
+      "status": "pending",
+      "createdAt": "2026-12-10T14:05:00.000Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "r1",
+      "placeId": "luna-lol",
+      "user": "召唤师 K.",
+      "rating": 5,
+      "text": "指挥很清晰，跟着打了三把赢了三把，中单思路讲得也很细。",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "r2",
+      "placeId": "luna-lol",
+      "user": "Ming",
+      "rating": 5,
+      "text": "第一次找陪玩，沟通很舒服，全程没有冷场，推荐。",
+      "date": "2026-11-15"
+    },
+    {
+      "id": "r3",
+      "placeId": "deer-king",
+      "user": "王者小白",
+      "rating": 5,
+      "text": "小鹿节奏很好，打野带飞，还教了我几个英雄的出装。",
+      "date": "2026-11-02"
+    },
+    {
+      "id": "r4",
+      "placeId": "mina-pubg",
+      "user": "吃鸡爱好者",
+      "rating": 4,
+      "text": "报点很准，配合顺畅，希望能约到更多晚上的档期。",
+      "date": "2026-10-20"
+    },
+    {
+      "id": "r5",
+      "placeId": "yuki-valorant",
+      "user": "Joe",
+      "rating": 5,
+      "text": "枪法教学实用，练了几天明显有进步，值得预约。",
+      "date": "2026-10-11"
+    },
+    {
+      "id": "r6",
+      "placeId": "xingye-genshin",
+      "user": "旅行者",
+      "rating": 5,
+      "text": "带我满星通关了深渊，配队讲解很清楚，态度也好。",
+      "date": "2026-09-29"
+    }
+  ],
+  "supportChannels": {
+    "wechatMain": {
+      "label": {
+        "zh": "微信 · 主号",
+        "ko": "위챗 · 대표",
+        "ja": "WeChat · メイン"
+      },
+      "note": {
+        "zh": "该渠道暂未配置，请继续使用在线咨询。",
+        "ko": "이 채널은 아직 설정되지 않았습니다. 온라인 상담을 이용해 주세요.",
+        "ja": "このチャネルは未設定です。オンライン相談をご利用ください。"
+      },
+      "configured": false
+    },
+    "wechatAlt": {
+      "label": {
+        "zh": "微信 · 备用号",
+        "ko": "위챗 · 보조",
+        "ja": "WeChat · サブ"
+      },
+      "note": {
+        "zh": "该渠道暂未配置，请继续使用在线咨询。",
+        "ko": "이 채널은 아직 설정되지 않았습니다. 온라인 상담을 이용해 주세요.",
+        "ja": "このチャネルは未設定です。オンライン相談をご利用ください。"
+      },
+      "configured": false
+    },
+    "line": {
+      "label": {
+        "zh": "LINE",
+        "ko": "LINE",
+        "ja": "LINE"
+      },
+      "note": {
+        "zh": "该渠道暂未配置，请继续使用在线咨询。",
+        "ko": "이 채널은 아직 설정되지 않았습니다. 온라인 상담을 이용해 주세요.",
+        "ja": "このチャネルは未設定です。オンライン相談をご利用ください。"
+      },
+      "configured": false,
+      "value": ""
+    },
+    "telegram": {
+      "label": {
+        "zh": "Telegram",
+        "ko": "Telegram",
+        "ja": "Telegram"
+      },
+      "note": {
+        "zh": "该渠道暂未配置，请继续使用在线咨询。",
+        "ko": "이 채널은 아직 설정되지 않았습니다. 온라인 상담을 이용해 주세요.",
+        "ja": "このチャネルは未設定です。オンライン相談をご利用ください。"
+      },
+      "configured": false
+    },
+    "kakao": {
+      "label": {
+        "zh": "KakaoTalk",
+        "ko": "카카오톡",
+        "ja": "KakaoTalk"
+      },
+      "note": {
+        "zh": "该渠道暂未配置，请继续使用在线咨询。",
+        "ko": "이 채널은 아직 설정되지 않았습니다. 온라인 상담을 이용해 주세요.",
+        "ja": "このチャネルは未設定です。オンライン相談をご利用ください。"
+      },
+      "configured": false
+    }
+  },
+  "supportConversations": [
+    {
+      "id": "C-33d6f730",
+      "owner": "u:u-1b830eb4",
+      "placeId": "luna-lol",
+      "placeName": "Luna",
+      "placeImage": "/uploads/place-1797059129153-0e8bf621.png",
+      "placeTags": [
+        "钻石段位",
+        "语音指挥",
+        "辅助/中单"
+      ],
+      "priceFrom": 18000,
+      "topic": "general",
+      "status": "deleted",
+      "customer": {
+        "name": "测试用户",
+        "username": "tester",
+        "type": "user",
+        "userId": "u-1b830eb4"
+      },
+      "followUp": "pending",
+      "assignedTo": "",
+      "note": "",
+      "autoReply": true,
+      "messages": [
+        {
+          "id": "m-6669bb2b",
+          "role": "system",
+          "text": "support.started",
+          "at": "2026-12-12T13:22:02.897Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-75e8a9aa",
+          "role": "agent",
+          "text": {
+            "zh": "你好，我是Luna的预约客服，已收到你的「综合咨询」。请问有什么可以帮你？",
+            "ko": "안녕하세요, Luna 예약 상담원입니다. 문의 주신 내용을 확인했습니다. 무엇을 도와드릴까요?",
+            "ja": "こんにちは、Lunaの予約担当です。お問い合わせを受け付けました。どのようなご用件でしょうか？"
+          },
+          "at": "2026-12-12T13:22:02.897Z",
+          "readByAdmin": false,
+          "readByCustomer": true
+        },
+        {
+          "id": "m-dbf2cccc",
+          "role": "user",
+          "text": "第一条测试消息，用来测量对话框高度",
+          "at": "2026-12-12T13:22:04.066Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-c87c2dbc",
+          "role": "agent",
+          "text": {
+            "zh": "收到你的消息，客服正在查看。若想更快确认档期与费用，也可以直接点击「去预约」提交需求。",
+            "ko": "메시지를 확인했습니다. 일정과 비용을 빠르게 확인하려면 \"예약하기\"를 눌러 주세요.",
+            "ja": "メッセージを確認しました。日時と料金を早く確認するには「予約する」からお申し込みください。"
+          },
+          "at": "2026-12-12T13:22:04.067Z",
+          "readByAdmin": false,
+          "readByCustomer": true,
+          "source": "auto"
+        }
+      ],
+      "createdAt": "2026-12-12T13:22:02.897Z",
+      "updatedAt": "2026-12-12T13:22:04.067Z"
+    },
+    {
+      "id": "C-46d76f7f",
+      "owner": "u:u-1b830eb4",
+      "placeId": "luna-lol",
+      "placeName": "Luna",
+      "placeImage": "/uploads/place-1797059129153-0e8bf621.png",
+      "placeTags": [
+        "钻石段位",
+        "语音指挥",
+        "辅助/中单"
+      ],
+      "priceFrom": 18000,
+      "topic": "general",
+      "status": "deleted",
+      "customer": {
+        "name": "测试用户",
+        "username": "tester",
+        "type": "user",
+        "userId": "u-1b830eb4"
+      },
+      "followUp": "pending",
+      "assignedTo": "",
+      "note": "",
+      "autoReply": true,
+      "messages": [
+        {
+          "id": "m-c580d0b4",
+          "role": "system",
+          "text": "support.started",
+          "at": "2026-12-12T13:01:41.310Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-e41ef2fb",
+          "role": "agent",
+          "text": {
+            "zh": "你好，我是Luna的预约客服，已收到你的「综合咨询」。请问有什么可以帮你？",
+            "ko": "안녕하세요, Luna 예약 상담원입니다. 문의 주신 내용을 확인했습니다. 무엇을 도와드릴까요?",
+            "ja": "こんにちは、Lunaの予約担当です。お問い合わせを受け付けました。どのようなご用件でしょうか？"
+          },
+          "at": "2026-12-12T13:01:41.310Z",
+          "readByAdmin": false,
+          "readByCustomer": true
+        }
+      ],
+      "createdAt": "2026-12-12T13:01:41.310Z",
+      "updatedAt": "2026-12-12T13:01:41.310Z"
+    },
+    {
+      "id": "C-294f301e",
+      "owner": "u:u-demo",
+      "placeId": "deer-king",
+      "placeName": "小鹿",
+      "placeImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80",
+      "placeTags": [
+        "荣耀王者",
+        "打野带飞",
+        "节奏把控"
+      ],
+      "priceFrom": 15000,
+      "topic": "general",
+      "status": "deleted",
+      "customer": {
+        "name": "演示用户",
+        "username": "demo",
+        "type": "user",
+        "userId": "u-demo"
+      },
+      "followUp": "following",
+      "assignedTo": "平台管理员",
+      "note": "",
+      "autoReply": false,
+      "messages": [
+        {
+          "id": "m-3d5a8eea",
+          "role": "system",
+          "text": "support.started",
+          "at": "2026-12-12T05:21:45.223Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-094d64cc",
+          "role": "agent",
+          "text": {
+            "zh": "你好，我是小鹿的预约客服，已收到你的「综合咨询」。请问有什么可以帮你？",
+            "ko": "안녕하세요, 小鹿 예약 상담원입니다. 문의 주신 내용을 확인했습니다. 무엇을 도와드릴까요?",
+            "ja": "こんにちは、小鹿の予約担当です。お問い合わせを受け付けました。どのようなご用件でしょうか？"
+          },
+          "at": "2026-12-12T05:21:45.223Z",
+          "readByAdmin": false,
+          "readByCustomer": true
+        },
+        {
+          "id": "m-07d6ad95",
+          "role": "agent",
+          "text": "客服实时回复测试ABC123",
+          "at": "2026-12-12T05:21:45.656Z",
+          "readByAdmin": true,
+          "readByCustomer": true,
+          "source": "admin",
+          "author": "平台管理员"
+        }
+      ],
+      "createdAt": "2026-12-12T05:21:45.223Z",
+      "updatedAt": "2026-12-12T05:21:45.656Z"
+    },
+    {
+      "id": "C-c741da0f",
+      "owner": "u:u-admin",
+      "placeId": "mina-pubg",
+      "placeName": "Mina",
+      "placeImage": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80",
+      "placeTags": [
+        "亚服高玩",
+        "刚枪教学",
+        "战术配合"
+      ],
+      "priceFrom": 20000,
+      "topic": "general",
+      "status": "active",
+      "customer": {
+        "name": "平台管理员",
+        "username": "admin",
+        "type": "user",
+        "userId": "u-admin"
+      },
+      "followUp": "following",
+      "assignedTo": "平台管理员",
+      "note": "",
+      "autoReply": false,
+      "messages": [
+        {
+          "id": "m-81b0de46",
+          "role": "system",
+          "text": "support.started",
+          "at": "2026-12-12T05:19:09.122Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-c5bdf274",
+          "role": "agent",
+          "text": {
+            "zh": "你好，我是Mina的预约客服，已收到你的「综合咨询」。请问有什么可以帮你？",
+            "ko": "안녕하세요, Mina 예약 상담원입니다. 문의 주신 내용을 확인했습니다. 무엇을 도와드릴까요?",
+            "ja": "こんにちは、Minaの予約担当です。お問い合わせを受け付けました。どのようなご用件でしょうか？"
+          },
+          "at": "2026-12-12T05:19:09.122Z",
+          "readByAdmin": false,
+          "readByCustomer": true
+        },
+        {
+          "id": "m-cbf9f57d",
+          "role": "user",
+          "text": "我想要预约一下",
+          "at": "2026-12-12T05:19:18.077Z",
+          "readByAdmin": true,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-05137614",
+          "role": "agent",
+          "text": {
+            "zh": "可以在「立即预约」选择日期和开始时间提交，客服会确认陪玩师档期后回复你。热门时段建议提前 1 天预约。",
+            "ko": "\"바로 예약\"에서 날짜와 시작 시간을 선택해 주세요. 상담원이 가능 여부를 확인 후 회신드립니다.",
+            "ja": "「今すぐ予約」で日時を選択してください。担当者が空き状況を確認してご返信します。"
+          },
+          "at": "2026-12-12T05:19:18.077Z",
+          "readByAdmin": false,
+          "readByCustomer": true,
+          "source": "auto"
+        },
+        {
+          "id": "m-c63b205c",
+          "role": "agent",
+          "text": "您想要预约哪一天",
+          "at": "2026-12-12T05:19:50.541Z",
+          "readByAdmin": true,
+          "readByCustomer": true,
+          "source": "admin",
+          "author": "平台管理员"
+        },
+        {
+          "id": "m-5e9715f5",
+          "role": "user",
+          "text": "明天吧",
+          "at": "2026-12-12T05:22:46.853Z",
+          "readByAdmin": true,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-8b9819aa",
+          "role": "agent",
+          "text": "好的  我现在给您预约",
+          "at": "2026-12-12T05:23:12.864Z",
+          "readByAdmin": true,
+          "readByCustomer": true,
+          "source": "admin",
+          "author": "平台管理员"
+        }
+      ],
+      "createdAt": "2026-12-12T05:19:09.122Z",
+      "updatedAt": "2026-12-12T05:23:12.864Z"
+    },
+    {
+      "id": "C-fafd36d2",
+      "owner": "u:u-demo",
+      "placeId": "deer-king",
+      "placeName": "小鹿",
+      "placeImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80",
+      "placeTags": [
+        "荣耀王者",
+        "打野带飞",
+        "节奏把控"
+      ],
+      "priceFrom": 15000,
+      "topic": "schedule",
+      "status": "deleted",
+      "customer": {
+        "name": "演示用户",
+        "username": "demo",
+        "type": "user",
+        "userId": "u-demo"
+      },
+      "followUp": "done",
+      "assignedTo": "测试客服",
+      "note": "已确认档期",
+      "autoReply": true,
+      "messages": [
+        {
+          "id": "m-f1b1b009",
+          "role": "system",
+          "text": "support.started",
+          "at": "2026-12-12T05:09:23.080Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-5d96214e",
+          "role": "agent",
+          "text": {
+            "zh": "你好，我是小鹿的预约客服，已收到你的「档期咨询」。请问有什么可以帮你？",
+            "ko": "안녕하세요, 小鹿 예약 상담원입니다. 문의 주신 내용을 확인했습니다. 무엇을 도와드릴까요?",
+            "ja": "こんにちは、小鹿の予約担当です。お問い合わせを受け付けました。どのようなご用件でしょうか？"
+          },
+          "at": "2026-12-12T05:09:23.080Z",
+          "readByAdmin": false,
+          "readByCustomer": true
+        },
+        {
+          "id": "m-848139e8",
+          "role": "user",
+          "text": "请问周末晚上有档期吗？",
+          "at": "2026-12-12T05:09:23.092Z",
+          "readByAdmin": true,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-05a6950d",
+          "role": "agent",
+          "text": {
+            "zh": "可以在「立即预约」选择日期和开始时间提交，客服会确认陪玩师档期后回复你。热门时段建议提前 1 天预约。",
+            "ko": "\"바로 예약\"에서 날짜와 시작 시간을 선택해 주세요. 상담원이 가능 여부를 확인 후 회신드립니다.",
+            "ja": "「今すぐ予約」で日時を選択してください。担当者が空き状況を確認してご返信します。"
+          },
+          "at": "2026-12-12T05:09:23.092Z",
+          "readByAdmin": false,
+          "readByCustomer": true,
+          "source": "auto"
+        },
+        {
+          "id": "m-226cdb0f",
+          "role": "agent",
+          "text": "人工客服：本周六 20:00 可以，请确认套餐。",
+          "at": "2026-12-12T05:09:23.116Z",
+          "readByAdmin": true,
+          "readByCustomer": true,
+          "source": "admin",
+          "author": "平台管理员"
+        },
+        {
+          "id": "m-512917e1",
+          "role": "user",
+          "text": "好的，就这个时间",
+          "at": "2026-12-12T05:09:23.139Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        }
+      ],
+      "createdAt": "2026-12-12T05:09:23.080Z",
+      "updatedAt": "2026-12-12T05:09:23.151Z"
+    },
+    {
+      "id": "C-ac92948f",
+      "owner": "u:u-demo",
+      "placeId": "deer-king",
+      "placeName": "小鹿",
+      "placeImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80",
+      "placeTags": [
+        "荣耀王者",
+        "打野带飞",
+        "节奏把控"
+      ],
+      "priceFrom": 15000,
+      "topic": "general",
+      "status": "deleted",
+      "messages": [
+        {
+          "id": "m-aa608b92",
+          "role": "system",
+          "text": "support.started",
+          "at": "2026-12-12T04:50:26.199Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-df3cb8d2",
+          "role": "agent",
+          "text": {
+            "zh": "你好，我是小鹿的预约客服，已收到你的「综合咨询」。请问有什么可以帮你？",
+            "ko": "안녕하세요, 小鹿 예약 상담원입니다. 문의 주신 내용을 확인했습니다. 무엇을 도와드릴까요?",
+            "ja": "こんにちは、小鹿の予約担当です。お問い合わせを受け付けました。どのようなご用件でしょうか？"
+          },
+          "at": "2026-12-12T04:50:26.199Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        }
+      ],
+      "createdAt": "2026-12-12T04:50:26.199Z",
+      "updatedAt": "2026-12-12T04:50:26.199Z",
+      "followUp": "pending",
+      "note": "",
+      "assignedTo": "",
+      "autoReply": true
+    },
+    {
+      "id": "C-4846b035",
+      "owner": "u:u-demo",
+      "placeId": "deer-king",
+      "placeName": "小鹿",
+      "placeImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80",
+      "placeTags": [
+        "荣耀王者",
+        "打野带飞",
+        "节奏把控"
+      ],
+      "priceFrom": 15000,
+      "topic": "schedule",
+      "status": "deleted",
+      "messages": [
+        {
+          "id": "m-9f2217fd",
+          "role": "system",
+          "text": "support.started",
+          "at": "2026-12-12T04:30:06.762Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-9bef0b13",
+          "role": "agent",
+          "text": {
+            "zh": "你好，我是小鹿的预约客服，已收到你的「档期咨询」。请问有什么可以帮你？",
+            "ko": "안녕하세요, 小鹿 예약 상담원입니다. 문의 주신 내용을 확인했습니다. 무엇을 도와드릴까요?",
+            "ja": "こんにちは、小鹿の予約担当です。お問い合わせを受け付けました。どのようなご用件でしょうか？"
+          },
+          "at": "2026-12-12T04:30:06.762Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-da6382fc",
+          "role": "user",
+          "text": "这个怎么预约",
+          "at": "2026-12-12T04:30:27.981Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-4f75195e",
+          "role": "agent",
+          "text": {
+            "zh": "可以在「立即预约」选择日期和开始时间提交，客服会确认陪玩师档期后回复你。热门时段建议提前 1 天预约。",
+            "ko": "\"바로 예약\"에서 날짜와 시작 시간을 선택해 주세요. 상담원이 가능 여부를 확인 후 회신드립니다.",
+            "ja": "「今すぐ予約」で日時を選択してください。担当者が空き状況を確認してご返信します。"
+          },
+          "at": "2026-12-12T04:30:27.981Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        }
+      ],
+      "createdAt": "2026-12-12T04:30:06.762Z",
+      "updatedAt": "2026-12-12T04:30:49.102Z",
+      "followUp": "pending",
+      "note": "",
+      "assignedTo": "",
+      "autoReply": true
+    },
+    {
+      "id": "C-ec002754",
+      "owner": "v:shot-visitor",
+      "placeId": "luna-lol",
+      "placeName": "Luna",
+      "placeImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80",
+      "placeTags": [
+        "钻石段位",
+        "语音指挥",
+        "辅助/中单"
+      ],
+      "priceFrom": 18000,
+      "topic": "package",
+      "status": "deleted",
+      "messages": [
+        {
+          "id": "m-155ef66b",
+          "role": "system",
+          "text": "support.started",
+          "at": "2026-12-12T04:12:39.892Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-f82f5ab0",
+          "role": "agent",
+          "text": {
+            "zh": "你好，我是Luna的预约客服，已收到你的「套餐费用」。请问有什么可以帮你？",
+            "ko": "안녕하세요, Luna 예약 상담원입니다. 문의 주신 내용을 확인했습니다. 무엇을 도와드릴까요?",
+            "ja": "こんにちは、Lunaの予約担当です。お問い合わせを受け付けました。どのようなご用件でしょうか？"
+          },
+          "at": "2026-12-12T04:12:39.892Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-8c921b05",
+          "role": "user",
+          "text": "3小时套餐包含语音教学吗？",
+          "at": "2026-12-12T04:12:39.911Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-9d8a68f8",
+          "role": "agent",
+          "text": {
+            "zh": "费用按所选时长套餐计算，页面上已公开参考价。确定日期时间后，客服会为你确认最终金额与支付方式。",
+            "ko": "비용은 선택하신 시간 패키지에 따라 계산됩니다. 날짜와 시간을 정하면 최종 금액과 결제 방법을 안내해 드립니다.",
+            "ja": "料金は選択した時間プランで決まります。日時を決めた後、担当者が最終金額と支払い方法をご案内します。"
+          },
+          "at": "2026-12-12T04:12:39.911Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        }
+      ],
+      "createdAt": "2026-12-12T04:12:39.892Z",
+      "updatedAt": "2026-12-12T04:12:39.911Z",
+      "followUp": "pending",
+      "note": "",
+      "assignedTo": "",
+      "autoReply": true
+    },
+    {
+      "id": "C-2706c9f7",
+      "owner": "v:test-visitor-001",
+      "placeId": "luna-lol",
+      "placeName": "Luna",
+      "placeImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80",
+      "placeTags": [
+        "钻石段位",
+        "语音指挥",
+        "辅助/中单"
+      ],
+      "priceFrom": 18000,
+      "topic": "package",
+      "status": "deleted",
+      "messages": [
+        {
+          "id": "m-70cad300",
+          "role": "system",
+          "text": "support.started",
+          "at": "2026-12-12T04:11:58.197Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-6a79fa59",
+          "role": "agent",
+          "text": {
+            "zh": "你好，我是Luna的预约客服，已收到你的「套餐费用」。请问有什么可以帮你？",
+            "ko": "안녕하세요, Luna 예약 상담원입니다. 문의 주신 내용을 확인했습니다. 무엇을 도와드릴까요?",
+            "ja": "こんにちは、Lunaの予約担当です。お問い合わせを受け付けました。どのようなご用件でしょうか？"
+          },
+          "at": "2026-12-12T04:11:58.198Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-628b5d94",
+          "role": "user",
+          "text": "请问 3 小时套餐多少钱？",
+          "at": "2026-12-12T04:11:58.235Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        },
+        {
+          "id": "m-ca1202eb",
+          "role": "agent",
+          "text": {
+            "zh": "费用按所选时长套餐计算，页面上已公开参考价。确定日期时间后，客服会为你确认最终金额与支付方式。",
+            "ko": "비용은 선택하신 시간 패키지에 따라 계산됩니다. 날짜와 시간을 정하면 최종 금액과 결제 방법을 안내해 드립니다.",
+            "ja": "料金は選択した時間プランで決まります。日時を決めた後、担当者が最終金額と支払い方法をご案内します。"
+          },
+          "at": "2026-12-12T04:11:58.235Z",
+          "readByAdmin": false,
+          "readByCustomer": false
+        }
+      ],
+      "createdAt": "2026-12-12T04:11:58.198Z",
+      "updatedAt": "2026-12-12T04:11:58.255Z",
+      "followUp": "pending",
+      "note": "",
+      "assignedTo": "",
+      "autoReply": true
+    }
+  ],
+  "siteMenus": {
+    "nav": [
+      {
+        "id": "places",
+        "path": "/",
+        "label": {
+          "zh": "首页",
+          "ko": "동반 찾기",
+          "ja": "ゲーム仲間"
+        },
+        "icon": "compass",
+        "visible": true
+      },
+      {
+        "id": "my-bookings",
+        "path": "/places",
+        "label": {
+          "zh": "陪玩大厅",
+          "ko": "내 예약",
+          "ja": "予約一覧"
+        },
+        "icon": "calendar",
+        "visible": true
+      },
+      {
+        "id": "nav-mxkht0ww",
+        "label": {
+          "zh": "我的预约",
+          "ko": "新项目",
+          "ja": "新项目"
+        },
+        "visible": true,
+        "path": "/my-bookings",
+        "icon": "compass"
+      },
+      {
+        "id": "nav-mxki03lf",
+        "label": {
+          "zh": "活动与福利",
+          "ko": "이벤트와 혜택",
+          "ja": "イベント・特典"
+        },
+        "visible": true,
+        "path": "/events",
+        "icon": "gift"
+      },
+      {
+        "id": "points-mall",
+        "path": "/points-mall",
+        "label": {
+          "zh": "积分商城",
+          "ko": "포인트 상점",
+          "ja": "ポイントショップ"
+        },
+        "icon": "coins",
+        "visible": true
+      },
+      {
+        "id": "app-download",
+        "path": "/app-download",
+        "label": {
+          "zh": "APP下载",
+          "ko": "APP 다운로드",
+          "ja": "APP ダウンロード"
+        },
+        "icon": "download",
+        "visible": true
+      },
+      {
+        "id": "guides",
+        "path": "/guides",
+        "label": {
+          "zh": "使用指南",
+          "ko": "이용 가이드",
+          "ja": "利用ガイド"
+        },
+        "icon": "book",
+        "visible": true
+      }
+    ],
+    "categories": [
+      {
+        "id": "lol",
+        "label": {
+          "zh": "英雄联盟",
+          "ko": "리그 오브 레전드",
+          "ja": "League of Legends"
+        },
+        "short": {
+          "zh": "LOL",
+          "ko": "롤",
+          "ja": "LOL"
+        },
+        "icon": "shield",
+        "visible": true
+      },
+      {
+        "id": "king",
+        "label": {
+          "zh": "王者荣耀",
+          "ko": "왕자영요",
+          "ja": "王者栄耀"
+        },
+        "short": {
+          "zh": "王者",
+          "ko": "왕자",
+          "ja": "王者"
+        },
+        "icon": "crown",
+        "visible": true
+      },
+      {
+        "id": "pubg",
+        "label": {
+          "zh": "绝地求生",
+          "ko": "배틀그라운드",
+          "ja": "PUBG"
+        },
+        "short": {
+          "zh": "PUBG",
+          "ko": "배그",
+          "ja": "PUBG"
+        },
+        "icon": "target",
+        "visible": true
+      },
+      {
+        "id": "genshin",
+        "label": {
+          "zh": "原神",
+          "ko": "원신",
+          "ja": "原神"
+        },
+        "short": {
+          "zh": "原神",
+          "ko": "원신",
+          "ja": "原神"
+        },
+        "icon": "sparkles",
+        "visible": true
+      },
+      {
+        "id": "valorant",
+        "label": {
+          "zh": "无畏契约",
+          "ko": "발로란트",
+          "ja": "VALORANT"
+        },
+        "short": {
+          "zh": "无畏",
+          "ko": "발로",
+          "ja": "ヴァロ"
+        },
+        "icon": "crosshair",
+        "visible": true
+      },
+      {
+        "id": "overwatch",
+        "label": {
+          "zh": "守望先锋",
+          "ko": "오버워치",
+          "ja": "Overwatch"
+        },
+        "short": {
+          "zh": "守望",
+          "ko": "오버",
+          "ja": "OW"
+        },
+        "icon": "gamepad",
+        "visible": true
+      }
+    ],
+    "guides": [
+      {
+        "id": "start",
+        "label": {
+          "zh": "新手入门指南",
+          "ko": "초보 가이드",
+          "ja": "初心者ガイド"
+        },
+        "desc": {
+          "zh": "从注册到第一次预约，三步开始你的陪玩体验。",
+          "ko": "가입부터 첫 예약까지, 세 단계로 시작하세요.",
+          "ja": "登録から最初の予約まで、3ステップで始めましょう。"
+        },
+        "tag": {
+          "zh": "入门必读",
+          "ko": "입문 필독",
+          "ja": "入門必読"
+        },
+        "read": 5,
+        "icon": "globe",
+        "visible": true
+      },
+      {
+        "id": "choose",
+        "label": {
+          "zh": "如何挑选陪玩师",
+          "ko": "동반자 고르는 법",
+          "ja": "仲間の選び方"
+        },
+        "desc": {
+          "zh": "看段位、看标签、看评价，找到最合适的队友。",
+          "ko": "티어, 태그, 후기를 보고 가장 맞는 팀원을 찾으세요.",
+          "ja": "ランク、タグ、評価を見て、一番合うチームメイトを。"
+        },
+        "tag": {
+          "zh": "挑选技巧",
+          "ko": "선택 팁",
+          "ja": "選択のコツ"
+        },
+        "read": 6,
+        "icon": "map",
+        "visible": true
+      },
+      {
+        "id": "rank",
+        "label": {
+          "zh": "段位与价格说明",
+          "ko": "티어와 가격 안내",
+          "ja": "ランクと料金の説明"
+        },
+        "desc": {
+          "zh": "不同游戏、不同时长如何计费，费用包含什么。",
+          "ko": "게임과 시간대별 요금, 포함 항목을 설명합니다.",
+          "ja": "ゲームと時間ごとの料金、含まれる内容を解説。"
+        },
+        "tag": {
+          "zh": "价格",
+          "ko": "가격",
+          "ja": "料金"
+        },
+        "read": 7,
+        "icon": "building",
+        "visible": true
+      },
+      {
+        "id": "safe",
+        "label": {
+          "zh": "安全与文明游戏",
+          "ko": "안전과 매너",
+          "ja": "安全とマナー"
+        },
+        "desc": {
+          "zh": "账号安全、语音礼仪与违规处理，玩得安心。",
+          "ko": "계정 안전, 음성 예절, 위반 처리로 안심하고 즐기세요.",
+          "ja": "アカウント安全、音声マナー、違反対応で安心して遊ぶ。"
+        },
+        "tag": {
+          "zh": "安全",
+          "ko": "안전",
+          "ja": "安全"
+        },
+        "read": 5,
+        "icon": "shield",
+        "visible": true
+      },
+      {
+        "id": "voice",
+        "label": {
+          "zh": "语音与设备建议",
+          "ko": "음성과 기기 추천",
+          "ja": "音声と機器のヒント"
+        },
+        "desc": {
+          "zh": "推荐的语音软件与网络环境，让沟通更顺畅。",
+          "ko": "추천 음성 소프트웨어와 네트워크로 원활한 소통을.",
+          "ja": "おすすめの音声ツールとネットワークで会話を快適に。"
+        },
+        "tag": {
+          "zh": "设备",
+          "ko": "기기",
+          "ja": "機器"
+        },
+        "read": 4,
+        "icon": "mic",
+        "visible": true
+      }
+    ],
+    "sections": [
+      {
+        "id": "chips",
+        "label": {
+          "zh": "分类筛选栏",
+          "ko": "카테고리 필터",
+          "ja": "カテゴリ筛选"
+        },
+        "visible": true
+      },
+      {
+        "id": "featured",
+        "label": {
+          "zh": "精选推荐",
+          "ko": "추천 플레이어",
+          "ja": "おすすめ"
+        },
+        "visible": true
+      },
+      {
+        "id": "popular",
+        "label": {
+          "zh": "人气陪玩师",
+          "ko": "인기 동반자",
+          "ja": "人気プレイヤー"
+        },
+        "visible": true
+      },
+      {
+        "id": "categoryBlocks",
+        "label": {
+          "zh": "分类专区",
+          "ko": "카테고리별",
+          "ja": "カテゴリ別"
+        },
+        "visible": true
+      },
+      {
+        "id": "late",
+        "label": {
+          "zh": "夜间可约",
+          "ko": "야간 예약 가능",
+          "ja": "夜間予約可能"
+        },
+        "visible": true
+      },
+      {
+        "id": "guides",
+        "label": {
+          "zh": "使用指南",
+          "ko": "이용 가이드",
+          "ja": "利用ガイド"
+        },
+        "visible": true
+      },
+      {
+        "id": "cta",
+        "label": {
+          "zh": "底部行动横幅",
+          "ko": "하단 배너",
+          "ja": "下部バナー"
+        },
+        "visible": true
+      }
+    ]
+  },
+  "placeBadges": [
+    {
+      "id": "hot",
+      "label": {
+        "zh": "人气陪玩",
+        "ko": "인기 동반자",
+        "ja": "人気プレイヤー"
+      },
+      "tone": "hot",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "late",
+      "label": {
+        "zh": "夜间可约",
+        "ko": "야간 예약 가능",
+        "ja": "夜間予約可能"
+      },
+      "tone": "late",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "new",
+      "label": {
+        "zh": "新人推荐",
+        "ko": "신인 추천",
+        "ja": "新人おすすめ"
+      },
+      "tone": "new",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "star",
+      "label": {
+        "zh": "高分大神",
+        "ko": "고티어 달인",
+        "ja": "ハイランカー"
+      },
+      "tone": "star",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "badge-mxk1rpe8",
+      "label": {
+        "zh": "初到韩国",
+        "ko": "menuNewItem",
+        "ja": "menuNewItem"
+      },
+      "tone": "new",
+      "visible": true,
+      "order": 99
+    }
+  ],
+  "homeBanner": {
+    "enabled": true,
+    "interval": 4500,
+    "slides": [
+      {
+        "id": "banner-1",
+        "visible": true,
+        "placeId": "",
+        "imageUrl": "",
+        "imageSettings": {
+          "fit": "cover",
+          "x": 50,
+          "y": 50
+        },
+        "eyebrow": {
+          "zh": "ROYAL GARDEN",
+          "ko": "ROYAL GARDEN",
+          "ja": "ROYAL GARDEN"
+        },
+        "title": {
+          "zh": "开黑搭子，随时就位",
+          "ko": "함께할 팀원, 언제든 준비",
+          "ja": "相棒とすぐ、ゲーム開始"
+        },
+        "subtitle": {
+          "zh": "在线语音陪玩，想玩就约",
+          "ko": "온라인 음성 동반, 원할 때 바로 매칭",
+          "ja": "オンライン音声で、遊びたいときにすぐ"
+        },
+        "ctaText": {
+          "zh": "开始发现",
+          "ko": "둘러보기 시작",
+          "ja": "探してみる"
+        },
+        "ctaLink": "/places"
+      },
+      {
+        "id": "banner-2",
+        "visible": true,
+        "placeId": "",
+        "imageUrl": "",
+        "imageSettings": {
+          "fit": "cover",
+          "x": 50,
+          "y": 50
+        },
+        "eyebrow": {
+          "zh": "ROYAL GARDEN",
+          "ko": "ROYAL GARDEN",
+          "ja": "ROYAL GARDEN"
+        },
+        "title": {
+          "zh": "高手陪练，快速上分",
+          "ko": "고수와 함께, 빠른 실력 향상",
+          "ja": "上級者と練習、ランクアップ"
+        },
+        "subtitle": {
+          "zh": "段位与费用公开，先听语音再决定",
+          "ko": "티어와 비용 공개, 음성 먼저 확인하세요",
+          "ja": "ランクと料金公開、まず音声で確認"
+        },
+        "ctaText": {
+          "zh": "开始发现",
+          "ko": "둘러보기 시작",
+          "ja": "探してみる"
+        },
+        "ctaLink": "/places"
+      },
+      {
+        "id": "banner-3",
+        "visible": true,
+        "placeId": "",
+        "imageUrl": "",
+        "imageSettings": {
+          "fit": "cover",
+          "x": 50,
+          "y": 50
+        },
+        "eyebrow": {
+          "zh": "ROYAL GARDEN",
+          "ko": "ROYAL GARDEN",
+          "ja": "ROYAL GARDEN"
+        },
+        "title": {
+          "zh": "夜间也在，陪你到最后",
+          "ko": "밤에도 함께, 끝까지",
+          "ja": "夜も一緒に、最後まで"
+        },
+        "subtitle": {
+          "zh": "多款热门游戏，夜间也能约",
+          "ko": "다양한 인기 게임, 야간에도 예약 가능",
+          "ja": "人気ゲーム多数、夜間も予約可能"
+        },
+        "ctaText": {
+          "zh": "开始发现",
+          "ko": "둘러보기 시작",
+          "ja": "探してみる"
+        },
+        "ctaLink": "/places"
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "event-christmas",
+      "status": "ongoing",
+      "visible": true,
+      "order": 1,
+      "poster": "",
+      "highlights": [
+        {
+          "zh": "圣诞相聚 · 组队有礼",
+          "ko": "크리스마스 모임 · 팀 선물",
+          "ja": "クリスマス · チーム特典"
+        },
+        {
+          "zh": "活动期间：2026年12月20日至12月26日",
+          "ko": "기간: 2026년 12월 20일 ~ 12월 26일",
+          "ja": "期間：2026年12月20日〜12月26日"
+        },
+        {
+          "zh": "全程线上语音，先听声音再确认预约",
+          "ko": "전 과정 온라인 음성, 먼저 확인 후 예약",
+          "ja": "すべてオンライン音声、確認してから予約"
+        }
+      ],
+      "details": [
+        {
+          "zh": "活动期间，在「发现陪玩」选择喜欢的陪玩师，查看段位、标签与公开费用。",
+          "ko": "기간 중 「동반 찾기」에서 마음에 드는 동반자를 선택해 티어, 태그, 공개 비용을 확인하세요.",
+          "ja": "期間中は「仲間を探す」で気になる仲間を選び、ランク・タグ・公開料金を確認してください。"
+        },
+        {
+          "zh": "提交预约时请写清上线日期、人数与想练习的位置，客服会与你确认最终安排与语音联系方式。",
+          "ko": "예약 시 접속 날짜, 인원, 연습할 포지션을 적어주세요. 고객센터가 최종 일정과 음성 연락처를 확인해 드립니다.",
+          "ja": "予約時に日時・人数・練習したいポジションを記入してください。サポートが最終日程と音声連絡先を確認します。"
+        }
+      ],
+      "ctaLink": "/places",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "badge": {
+        "zh": "活动公告",
+        "ko": "이벤트 공지",
+        "ja": "イベント公告"
+      },
+      "tag": {
+        "zh": "即将开始",
+        "ko": "곧 시작",
+        "ja": "まもなく開始"
+      },
+      "eyebrow": {
+        "zh": "ROYAL GARDEN · 圣诞相聚",
+        "ko": "ROYAL GARDEN · 크리스마스 모임",
+        "ja": "ROYAL GARDEN · クリスマス"
+      },
+      "title": {
+        "zh": "圣诞开黑季 · 组队上分有礼",
+        "ko": "크리스마스 파티 · 팀원과 함께 상승",
+        "ja": "クリスマス開黒祭 · チームでランクアップ"
+      },
+      "dateText": {
+        "zh": "2026.12.20 — 12.26",
+        "ko": "2026.12.20 — 12.26",
+        "ja": "2026.12.20 — 12.26"
+      },
+      "dateNote": {
+        "zh": "活动期间：2026年12月20日至12月26日",
+        "ko": "기간: 2026년 12월 20일 ~ 12월 26일",
+        "ja": "期間：2026年12月20日〜12月26日"
+      },
+      "summary": {
+        "zh": "计划圣诞节找人一起开黑？通过皇家花园查看热门游戏组队陪玩的预约方式。咨询时请说明上线日期、人数与想玩的段位，再确认服务内容与费用。",
+        "ko": "크리스마스에 함께 게임할 사람을 찾으세요? 로얄가든에서 인기 게임 팀원 예약 방법을 확인하세요. 문의 시 접속 날짜, 인원, 원하는 티어를 알려주세요.",
+        "ja": "クリスマスに一緒に遊ぶ仲間を探しませんか？ロイヤルガーデンで人気ゲームのチーム予約方法をご確認ください。日時・人数・希望ランクをお知らせください。"
+      },
+      "ctaText": {
+        "zh": "去发现陪玩",
+        "ko": "동반 찾기",
+        "ja": "仲間を探す"
+      }
+    },
+    {
+      "id": "event-newyear",
+      "status": "ended",
+      "visible": true,
+      "order": 2,
+      "poster": "",
+      "highlights": [
+        {
+          "zh": "跨年组队 · 指定时段享优惠",
+          "ko": "송년 팀 구성 · 시간대 혜택",
+          "ja": "年越しチーム · 時間帯特典"
+        },
+        {
+          "zh": "活动已结束，更多福利敬请期待",
+          "ko": "종료된 이벤트, 다음 혜택 기대해 주세요",
+          "ja": "終了しました。次の特典をお楽しみに"
+        }
+      ],
+      "details": [
+        {
+          "zh": "本次活动已于 2027年1月1日结束。你可以继续在「发现陪玩」挑选喜欢的陪玩师，随时开启线上语音游戏。",
+          "ko": "이 이벤트는 2027년 1월 1일에 종료되었습니다. 「동반 찾기」에서 언제든 동반자를 선택해 온라인 게임을 즐기세요.",
+          "ja": "このイベントは2027年1月1日に終了しました。「仲間を探す」でいつでもオンラインゲームをお楽しみください。"
+        }
+      ],
+      "ctaLink": "/places",
+      "createdAt": "2026-12-02T09:00:00.000Z",
+      "badge": {
+        "zh": "活动回顾",
+        "ko": "이벤트 회고",
+        "ja": "イベント振り返り"
+      },
+      "tag": {
+        "zh": "已结束",
+        "ko": "종료됨",
+        "ja": "終了"
+      },
+      "eyebrow": {
+        "zh": "ROYAL GARDEN · 迎接 2027",
+        "ko": "ROYAL GARDEN · 2027 맞이",
+        "ja": "ROYAL GARDEN · 2027へ"
+      },
+      "title": {
+        "zh": "跨年集结 · 开黑迎新",
+        "ko": "송년集结 · 새해 맞이 파티",
+        "ja": "年越し集合 · 新年開黒"
+      },
+      "dateText": {
+        "zh": "2026.12.30 — 2027.01.01",
+        "ko": "2026.12.30 — 2027.01.01",
+        "ja": "2026.12.30 — 2027.01.01"
+      },
+      "dateNote": {
+        "zh": "活动期间：2026年12月30日至2027年1月1日",
+        "ko": "기간: 2026년 12월 30일 ~ 2027년 1월 1일",
+        "ja": "期間：2026年12月30日〜2027年1月1日"
+      },
+      "summary": {
+        "zh": "跨年假期和队友一起开黑迎接新年。活动已结束，感谢大家参与，更多福利敬请关注后续公告。",
+        "ko": "송년 연휴에 팀원과 함께 새해를 맞이했습니다. 종료된 이벤트이며, 참여해 주셔서 감사합니다.",
+        "ja": "年越し休暇に仲間と一緒に新年を迎えました。終了したイベントです。ご参加ありがとうございました。"
+      },
+      "ctaText": {
+        "zh": "去发现陪玩",
+        "ko": "동반 찾기",
+        "ja": "仲間を探す"
+      }
+    }
+  ],
+  "eventPopup": {
+    "enabled": true,
+    "trigger": "all",
+    "frequency": "daily",
+    "delay": 1200,
+    "interval": 5000,
+    "title": {
+      "zh": "惊喜活动提醒",
+      "ko": "깜짝 이벤트 알림",
+      "ja": "サプライズイベント"
+    },
+    "subtitle": {
+      "zh": "进行中的活动",
+      "ko": "진행 중인 이벤트",
+      "ja": "開催中のイベント"
+    },
+    "viewText": {
+      "zh": "查看活动",
+      "ko": "이벤트 보기",
+      "ja": "イベントを見る"
+    },
+    "eventIds": []
+  },
+  "pointLogs": [
+    {
+      "id": "pl-1797091917944-15b9",
+      "userId": "u-demo",
+      "time": "2026-12-13 00:11:57",
+      "type": "spend",
+      "ref": "mall_redeem:mall-coffee",
+      "change": -890,
+      "admin": "积分商城"
+    },
+    {
+      "id": "pl-1797091853034",
+      "userId": "u-demo",
+      "time": "2026-12-13 00:10:53",
+      "type": "earn",
+      "ref": "admin_adjust",
+      "change": 100000,
+      "admin": "平台管理员"
+    },
+    {
+      "id": "pl-1797090060509-e105",
+      "userId": "u-demo",
+      "time": "2026-12-12 23:41:00",
+      "type": "earn",
+      "ref": "daily_checkin:2026-12-12",
+      "change": 10,
+      "admin": "system"
+    },
+    {
+      "id": "pl1",
+      "userId": "u-demo",
+      "time": "2026-11-20 20:55:08",
+      "type": "earn",
+      "ref": "review_completed",
+      "change": 10
+    },
+    {
+      "id": "pl2",
+      "userId": "u-demo",
+      "time": "2026-10-30 13:12:16",
+      "type": "earn",
+      "ref": "review_completed",
+      "change": 10
+    },
+    {
+      "id": "pl3",
+      "userId": "u-demo",
+      "time": "2026-07-02 10:24:23",
+      "type": "earn",
+      "ref": "review_completed",
+      "change": 10
+    },
+    {
+      "id": "pl4",
+      "userId": "u-demo",
+      "time": "2026-06-29 16:08:15",
+      "type": "earn",
+      "ref": "daily_sign_in",
+      "change": 10
+    },
+    {
+      "id": "pl5",
+      "userId": "u-demo",
+      "time": "2026-06-16 15:34:49",
+      "type": "earn",
+      "ref": "daily_sign_in",
+      "change": 10
+    },
+    {
+      "id": "pl6",
+      "userId": "u-demo",
+      "time": "2026-05-08 08:03:35",
+      "type": "earn",
+      "ref": "daily_sign_in",
+      "change": 10
+    },
+    {
+      "id": "pl7",
+      "userId": "u-demo",
+      "time": "2026-04-22 00:22:34",
+      "type": "earn",
+      "ref": "daily_sign_in",
+      "change": 10
+    }
+  ],
+  "userReviews": [
+    {
+      "id": "ur1",
+      "userId": "u-demo",
+      "target": "R02",
+      "targetImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80",
+      "rating": 5,
+      "tag": "特别满意！",
+      "text": "说话很温柔，节奏也很好，跟着打了几局都赢了，下次还会再约。",
+      "date": "2026-05-28",
+      "orderId": "NP20260528001"
+    },
+    {
+      "id": "ur2",
+      "userId": "u-demo",
+      "target": "H40",
+      "targetImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80",
+      "rating": 5,
+      "tag": "特别满意！",
+      "text": "很守时，语音沟通顺畅，教学耐心，新手也能很快跟上。",
+      "date": "2026-05-16",
+      "orderId": "NP20260516003"
+    },
+    {
+      "id": "ur3",
+      "userId": "u-demo",
+      "target": "H46",
+      "targetImage": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80",
+      "rating": 5,
+      "tag": "特别满意！",
+      "text": "技术很好，带我打了排位也教了很多细节，体验非常棒。",
+      "date": "2026-05-02",
+      "orderId": "NP20260502006"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "c1",
+      "userId": "u-demo",
+      "title": "新客见面礼",
+      "amount": 5000,
+      "condition": "满 ₩30,000 可用",
+      "status": "available",
+      "validTo": "2026-12-31",
+      "note": "仅限首次预约使用"
+    },
+    {
+      "id": "c2",
+      "userId": "u-demo",
+      "title": "周末开黑券",
+      "amount": 3000,
+      "condition": "满 ₩20,000 可用",
+      "status": "available",
+      "validTo": "2026-12-31",
+      "note": "周末时段可用"
+    },
+    {
+      "id": "c3",
+      "userId": "u-demo",
+      "title": "上分助力券",
+      "amount": 2000,
+      "condition": "满 ₩15,000 可用",
+      "status": "used",
+      "validTo": "2026-11-30",
+      "note": ""
+    },
+    {
+      "id": "c4",
+      "userId": "u-demo",
+      "title": "早鸟特惠券",
+      "amount": 1000,
+      "condition": "满 ₩10,000 可用",
+      "status": "expired",
+      "validTo": "2026-10-31",
+      "note": ""
+    }
+  ],
+  "memberLevels": [
+    {
+      "id": "lv-normal",
+      "name": "普通会员",
+      "minPoints": 0,
+      "color": "#9c96a8",
+      "benefit": "基础预约权益",
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "lv-silver",
+      "name": "银卡会员",
+      "minPoints": 300,
+      "color": "#7f8fa6",
+      "benefit": "专属客服 · 预约优先确认",
+      "order": 2,
+      "active": true
+    },
+    {
+      "id": "lv-gold",
+      "name": "金卡会员",
+      "minPoints": 1000,
+      "color": "#d4a017",
+      "benefit": "优先预约 · 生日礼包",
+      "order": 3,
+      "active": true
+    },
+    {
+      "id": "lv-diamond",
+      "name": "钻石会员",
+      "minPoints": 3000,
+      "color": "#4b5ec9",
+      "benefit": "专属折扣 · VIP 客服",
+      "order": 4,
+      "active": true
+    }
+  ],
+  "pointRules": {
+    "enabled": true,
+    "signIn": 10,
+    "review": 10,
+    "booking": 5,
+    "note": "完成签到、评价或预约完成后自动发放积分"
+  },
+  "couponTemplates": [
+    {
+      "id": "ct-welcome",
+      "title": "新客见面礼",
+      "amount": 5000,
+      "condition": "满 ₩30,000 可用",
+      "validDays": 30,
+      "note": "仅限首次预约使用",
+      "active": true
+    },
+    {
+      "id": "ct-weekend",
+      "title": "周末开黑券",
+      "amount": 3000,
+      "condition": "满 ₩20,000 可用",
+      "validDays": 14,
+      "note": "周末时段可用",
+      "active": true
+    }
+  ],
+  "mallProducts": [
+    {
+      "id": "mall-coffee",
+      "category": "hot",
+      "price": 890,
+      "stock": 199,
+      "sold": 127,
+      "image": "",
+      "badge": {
+        "zh": "爆品",
+        "ko": "인기",
+        "ja": "人気"
+      },
+      "name": {
+        "zh": "易捷便利店指定品类组合券",
+        "ko": "이제트 편의점 지정 상품권",
+        "ja": "イージーコンビニ商品券"
+      },
+      "description": {
+        "zh": "1000万+评价 · 99%好评率",
+        "ko": "리뷰 1,000만+ · 만족도 99%",
+        "ja": "評価1000万+ · 満足度99%"
+      },
+      "status": "active",
+      "order": 1,
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "mall-market",
+      "category": "hot",
+      "price": 1980,
+      "stock": 120,
+      "sold": 88,
+      "image": "",
+      "badge": {
+        "zh": "爆品",
+        "ko": "인기",
+        "ja": "人気"
+      },
+      "name": {
+        "zh": "永辉超市购物券",
+        "ko": "용휘 슈퍼 쇼핑권",
+        "ja": "ヨンフイスーパー商品券"
+      },
+      "description": {
+        "zh": "100万+评价 · 99%好评率",
+        "ko": "리뷰 100만+ · 만족도 99%",
+        "ja": "評価100万+ · 満足度99%"
+      },
+      "status": "active",
+      "order": 2,
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "mall-tissue",
+      "category": "cash",
+      "price": 1160,
+      "stock": 300,
+      "sold": 64,
+      "image": "",
+      "badge": {
+        "zh": "积分+现金",
+        "ko": "포인트+현금",
+        "ja": "ポイント+現金"
+      },
+      "name": {
+        "zh": "维达抽纸 3层130抽 经典系列",
+        "ko": "비다 3겹 130매 티슈",
+        "ja": "ビーダ ティッシュ 3層130枚"
+      },
+      "description": {
+        "zh": "70万+评价 · 99%好评率",
+        "ko": "리뷰 70만+ · 만족도 99%",
+        "ja": "評価70万+ · 満足度99%"
+      },
+      "status": "active",
+      "order": 3,
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "mall-rice",
+      "category": "cash",
+      "price": 1250,
+      "stock": 180,
+      "sold": 51,
+      "image": "",
+      "badge": {
+        "zh": "积分+现金",
+        "ko": "포인트+현금",
+        "ja": "ポイント+現金"
+      },
+      "name": {
+        "zh": "北大荒 珍珠米 1kg",
+        "ko": "베이다황 진주쌀 1kg",
+        "ja": "北大荒 真珠米 1kg"
+      },
+      "description": {
+        "zh": "50万+评价 · 99%好评率",
+        "ko": "리뷰 50만+ · 만족도 99%",
+        "ja": "評価50万+ · 満足度99%"
+      },
+      "status": "active",
+      "order": 4,
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "mall-kugou",
+      "category": "hot",
+      "price": 1460,
+      "stock": 90,
+      "sold": 210,
+      "image": "",
+      "badge": {
+        "zh": "会员",
+        "ko": "멤버십",
+        "ja": "会員"
+      },
+      "name": {
+        "zh": "酷狗音乐豪华VIP会员月卡",
+        "ko": "쿠구 뮤직 VIP 월정권",
+        "ja": "クーゴー音楽VIP月額券"
+      },
+      "description": {
+        "zh": "100万+评价 · 99%好评率",
+        "ko": "리뷰 100만+ · 만족도 99%",
+        "ja": "評価100万+ · 満足度99%"
+      },
+      "status": "active",
+      "order": 5,
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "mall-tissue-family",
+      "category": "cash",
+      "price": 1090,
+      "stock": 240,
+      "sold": 39,
+      "image": "",
+      "badge": {
+        "zh": "积分+现金",
+        "ko": "포인트+현금",
+        "ja": "ポイント+現金"
+      },
+      "name": {
+        "zh": "维达抽纸家庭实惠装",
+        "ko": "비다 티슈 대용량 세트",
+        "ja": "ビーダ ティッシュ お得用"
+      },
+      "description": {
+        "zh": "20万+评价 · 99%好评率",
+        "ko": "리뷰 20만+ · 만족도 99%",
+        "ja": "評価20万+ · 満足度99%"
+      },
+      "status": "active",
+      "order": 6,
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "mall-detergent",
+      "category": "cash",
+      "price": 2720,
+      "stock": 150,
+      "sold": 47,
+      "image": "",
+      "badge": {
+        "zh": "积分+现金",
+        "ko": "포인트+현금",
+        "ja": "ポイント+現金"
+      },
+      "name": {
+        "zh": "蓝月亮深层洁净护理洗衣液",
+        "ko": "블루문 세탁액 2kg",
+        "ja": "ブルームーン 洗剤 2kg"
+      },
+      "description": {
+        "zh": "30万+评价 · 99%好评率",
+        "ko": "리뷰 30만+ · 만족도 99%",
+        "ja": "評価30万+ · 満足度99%"
+      },
+      "status": "active",
+      "order": 7,
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "mall-bilibili",
+      "category": "new",
+      "price": 1479,
+      "stock": 110,
+      "sold": 22,
+      "image": "",
+      "badge": {
+        "zh": "新品",
+        "ko": "신품",
+        "ja": "新商品"
+      },
+      "name": {
+        "zh": "哔哩哔哩会员月卡",
+        "ko": "빌리빌리 멤버십 월권",
+        "ja": "bilibili 会员月卡"
+      },
+      "description": {
+        "zh": "9万+评价 · 99%好评率",
+        "ko": "리뷰 9만+ · 만족도 99%",
+        "ja": "評価9万+ · 満足度99%"
+      },
+      "status": "active",
+      "order": 8,
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "mall-youku",
+      "category": "new",
+      "price": 839,
+      "stock": 130,
+      "sold": 34,
+      "image": "",
+      "badge": {
+        "zh": "新品",
+        "ko": "신품",
+        "ja": "新商品"
+      },
+      "name": {
+        "zh": "优酷视频VIP会员周卡",
+        "ko": "유쿠 VIP 주간권",
+        "ja": "Youku VIP 週間券"
+      },
+      "description": {
+        "zh": "90万+评价 · 99%好评率",
+        "ko": "리뷰 90만+ · 만족도 99%",
+        "ja": "評価90万+ · 満足度99%"
+      },
+      "status": "active",
+      "order": 9,
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "mall-towel",
+      "category": "new",
+      "price": 1190,
+      "stock": 160,
+      "sold": 18,
+      "image": "",
+      "badge": {
+        "zh": "新品",
+        "ko": "신품",
+        "ja": "新商品"
+      },
+      "name": {
+        "zh": "软绵吸水浴巾 1条装",
+        "ko": "부드러운 수건 1매",
+        "ja": "やわらかタオル 1枚"
+      },
+      "description": {
+        "zh": "20万+评价 · 99%好评率",
+        "ko": "리뷰 20만+ · 만족도 99%",
+        "ja": "評価20万+ · 満足度99%"
+      },
+      "status": "active",
+      "order": 10,
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "mallRedemptions": [
+    {
+      "id": "mr-1797091917944-e3a9",
+      "userId": "u-demo",
+      "productId": "mall-coffee",
+      "productName": {
+        "zh": "易捷便利店指定品类组合券",
+        "ko": "이제트 편의점 지정 상품권",
+        "ja": "イージーコンビニ商品券"
+      },
+      "productImage": "",
+      "points": 890,
+      "status": "processing",
+      "note": "",
+      "createdAt": "2026-12-12T16:11:57.944Z",
+      "updatedAt": "2026-12-12T16:17:17.210Z",
+      "handledBy": "平台管理员"
+    }
+  ],
+  "appDownload": {
+    "enabled": true,
+    "eyebrow": {
+      "zh": "ROYAL GARDEN APP",
+      "ko": "로얄가든 APP",
+      "ja": "ロイヤルガーデン APP"
+    },
+    "title": {
+      "zh": "下载皇家花园 APP",
+      "ko": "로얄가든 APP 다운로드",
+      "ja": "ロイヤルガーデン APP ダウンロード"
+    },
+    "subtitle": {
+      "zh": "随时随地发现陪玩、预约服务、领取福利。",
+      "ko": "언제 어디서나 동반자를 찾고, 예약하고, 혜택을 받으세요.",
+      "ja": "いつでもどこでも仲間を探し、予約し、特典を受け取れます。"
+    },
+    "note": {
+      "zh": "安卓用户点击下方按钮直接下载安装；iPhone 用户请在 App Store 搜索「皇家花园」。",
+      "ko": "안드로이드는 아래 버튼에서 바로 다운로드해 설치하세요. iPhone 사용자는 App Store에서 \"로얄가든\"을 검색하세요.",
+      "ja": "Androidは下のボタンから直接ダウンロードしてインストールできます。iPhoneはApp Storeで「ロイヤルガーデン」を検索してください。"
+    },
+    "links": [
+      {
+        "id": "ios",
+        "platform": "ios",
+        "label": {
+          "zh": "App Store 下载",
+          "ko": "App Store 다운로드",
+          "ja": "App Store ダウンロード"
+        },
+        "url": "",
+        "qr": "",
+        "visible": true
+      },
+      {
+        "id": "android",
+        "platform": "android",
+        "label": {
+          "zh": "安卓版下载 (APK)",
+          "ko": "안드로이드 다운로드 (APK)",
+          "ja": "Android ダウンロード (APK)"
+        },
+        "url": "https://royal-garden-booking.app.workbuddy.host/download/royal-garden.apk?sharecode=2OJGX7YYG2",
+        "qr": "",
+        "visible": true
+      }
+    ]
+  }
+}

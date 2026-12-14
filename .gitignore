@@ -1,0 +1,34 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+
+# APK 构建工程与工具链（1GB+，一次性）
+.android-build/
+
+# 本地测试/调试目录
+.chrome-banner-test/
+_*.mjs
+_*.png
+*.log
+
+# WorkBuddy 内部数据
+.workbuddy/
+.wbapp_*.genie
+
+# 数据库备份（保留 db.json 主数据）
+server/data/db.backup-*.json
+
+# 环境变量与密钥
+.env
+.env.*
+*.pem
+*.keystore
+release.keystore
+
+# 编辑器/系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
