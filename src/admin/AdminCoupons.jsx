@@ -3,7 +3,7 @@ import { Plus, Pencil, Trash2, Ticket, Send, Search, CheckCircle2 } from 'lucide
 import { adminApi } from '../adminApi.js';
 import { useI18n } from '../i18n.jsx';
 
-const emptyTemplate = () => ({ id: '', title: '', amount: 0, condition: '', validDays: 30, note: '', active: true });
+const emptyTemplate = () => ({ id: '', title: '', amount: 0, condition: '', validDays: 30, pointsPrice: 0, note: '', active: true });
 
 export default function AdminCoupons({ notify }) {
   const { t } = useI18n();
@@ -36,6 +36,7 @@ export default function AdminCoupons({ notify }) {
         ...draft,
         amount: Math.max(0, Number(draft.amount) || 0),
         validDays: Math.max(1, Number(draft.validDays) || 30),
+        pointsPrice: Math.max(0, Number(draft.pointsPrice) || 0),
       };
       if (payload.id) await adminApi.updateCouponTemplate(payload.id, payload);
       else await adminApi.addCouponTemplate(payload);
@@ -120,7 +121,7 @@ export default function AdminCoupons({ notify }) {
               <div className="table-wrap"><table>
                 <thead><tr>
                   <th>{t('admin.cpTplTitle')}</th><th>{t('admin.cpAmount')}</th><th>{t('admin.cpCondition')}</th>
-                  <th>{t('admin.cpValidDays')}</th><th>{t('admin.thStatus')}</th><th>{t('admin.thAction')}</th>
+                  <th>{t('admin.cpValidDays')}</th><th>{t('admin.cpPointsPrice')}</th><th>{t('admin.thStatus')}</th><th>{t('admin.thAction')}</th>
                 </tr></thead>
                 <tbody>
                   {tplItems.map((tpl) => (
@@ -129,6 +130,7 @@ export default function AdminCoupons({ notify }) {
                       <td className="ops-money">₩{Number(tpl.amount || 0).toLocaleString()}</td>
                       <td style={{ fontSize: 12 }}>{tpl.condition || '—'}</td>
                       <td>{tpl.validDays || 30} {t('admin.cpDays')}</td>
+                      <td>{Number(tpl.pointsPrice || 0) > 0 ? <strong>{Number(tpl.pointsPrice).toLocaleString()} P</strong> : '—'}</td>
                       <td><span className={`status status-${tpl.active !== false ? 'confirmed' : 'cancelled'}`}>{tpl.active !== false ? t('admin.lvEnabled') : t('admin.lvDisabled')}</span></td>
                       <td><div style={{ display: 'flex', gap: 5 }}>
                         <button className="btn btn-ghost btn-sm" onClick={() => setIssue({ templateId: tpl.id, all: false, userIds: [] })} title={t('admin.cpIssue')}><Send size={13} /></button>
@@ -202,6 +204,9 @@ export default function AdminCoupons({ notify }) {
               <div className="form-group"><label>{t('admin.cpValidDays')}</label>
                 <input className="input" type="number" min="1" value={draft.validDays ?? 30} onChange={(e) => setDraft({ ...draft, validDays: e.target.value })} />
               </div>
+            </div>
+            <div className="form-group"><label>{t('admin.cpPointsPrice')}</label>
+              <input className="input" type="number" min="0" value={draft.pointsPrice ?? 0} onChange={(e) => setDraft({ ...draft, pointsPrice: e.target.value })} />
             </div>
             <div className="form-group"><label>{t('admin.cpCondition')}</label>
               <input className="input" value={draft.condition || ''} onChange={(e) => setDraft({ ...draft, condition: e.target.value })} placeholder="满 ₩30,000 可用" />

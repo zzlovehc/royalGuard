@@ -1044,7 +1044,9 @@
       "points": 0,
       "vipTarget": 1000,
       "level": "普通会员",
-      "memberSince": "2026-01-01"
+      "memberSince": "2026-01-01",
+      "growth": 0,
+      "inviteCode": "35D00C61"
     },
     {
       "id": "u-demo",
@@ -1056,7 +1058,7 @@
       "source": "password",
       "status": "active",
       "note": "",
-      "lastLoginAt": "2026-12-12T16:39:58.764Z",
+      "lastLoginAt": "2026-12-16T06:30:12.219Z",
       "nickname": "演示用户",
       "avatar": "",
       "gender": "",
@@ -1064,11 +1066,13 @@
       "email": "",
       "phone": "",
       "address": "",
-      "points": 99190,
+      "points": 0,
       "vipTarget": 1000,
       "level": "普通会员",
       "memberSince": "2026-02-01",
-      "lastCheckInDate": "2026-12-12"
+      "lastCheckInDate": "2026-12-12",
+      "growth": 80,
+      "inviteCode": "349FFA44"
     },
     {
       "id": "u-kakao-a3f305af",
@@ -1093,7 +1097,9 @@
       "points": 0,
       "vipTarget": 1000,
       "level": "普通会员",
-      "memberSince": "2026-12-12"
+      "memberSince": "2026-12-12",
+      "growth": 0,
+      "inviteCode": "359FF826"
     },
     {
       "id": "u-1b830eb4",
@@ -1116,7 +1122,9 @@
       "points": 0,
       "vipTarget": 1000,
       "level": "普通会员",
-      "memberSince": "2026-12-12"
+      "memberSince": "2026-12-12",
+      "growth": 0,
+      "inviteCode": "8B40D8EE"
     }
   ],
   "bookings": [
@@ -2578,15 +2586,6 @@
       "admin": "积分商城"
     },
     {
-      "id": "pl-1797091853034",
-      "userId": "u-demo",
-      "time": "2026-12-13 00:10:53",
-      "type": "earn",
-      "ref": "admin_adjust",
-      "change": 100000,
-      "admin": "平台管理员"
-    },
-    {
       "id": "pl-1797090060509-e105",
       "userId": "u-demo",
       "time": "2026-12-12 23:41:00",
@@ -2733,46 +2732,87 @@
     {
       "id": "lv-normal",
       "name": "普通会员",
-      "minPoints": 0,
+      "minGrowth": 0,
+      "pointMultiplier": 1,
+      "maxDeductPercent": 20,
       "color": "#9c96a8",
-      "benefit": "基础预约权益",
+      "benefit": "基础预约权益 · 积分倍率 1.0 · 抵扣上限 20%",
       "order": 1,
+      "minPoints": 0,
       "active": true
     },
     {
       "id": "lv-silver",
       "name": "银卡会员",
-      "minPoints": 300,
+      "minGrowth": 2000,
+      "pointMultiplier": 1.1,
+      "maxDeductPercent": 25,
       "color": "#7f8fa6",
-      "benefit": "专属客服 · 预约优先确认",
+      "benefit": "专属客服 · 预约优先确认 · 积分倍率 1.1 · 抵扣上限 25%",
       "order": 2,
+      "minPoints": 2000,
       "active": true
     },
     {
       "id": "lv-gold",
       "name": "金卡会员",
-      "minPoints": 1000,
+      "minGrowth": 8000,
+      "pointMultiplier": 1.2,
+      "maxDeductPercent": 30,
       "color": "#d4a017",
-      "benefit": "优先预约 · 生日礼包",
+      "benefit": "优先预约 · 生日礼包 · 积分倍率 1.2 · 抵扣上限 30%",
       "order": 3,
+      "minPoints": 8000,
       "active": true
     },
     {
       "id": "lv-diamond",
       "name": "钻石会员",
-      "minPoints": 3000,
+      "minGrowth": 25000,
+      "pointMultiplier": 1.5,
+      "maxDeductPercent": 40,
       "color": "#4b5ec9",
-      "benefit": "专属折扣 · VIP 客服",
+      "benefit": "专属折扣 · VIP 客服 · 积分倍率 1.5 · 抵扣上限 40%",
       "order": 4,
+      "minPoints": 25000,
       "active": true
     }
   ],
   "pointRules": {
     "enabled": true,
-    "signIn": 10,
-    "review": 10,
-    "booking": 5,
-    "note": "完成签到、评价或预约完成后自动发放积分"
+    "signIn": 5,
+    "signInStreakDays": 7,
+    "signInStreakBonus": 20,
+    "review": 15,
+    "reviewWithImage": 15,
+    "reviewRequireOrder": true,
+    "booking": 0,
+    "bookingRate": 2,
+    "bookingMinPoints": 0,
+    "firstBooking": 200,
+    "profileComplete": 50,
+    "invite": 300,
+    "inviteMinOrderAmount": 20000,
+    "birthday": 200,
+    "memberDayDouble": true,
+    "memberDay": 1,
+    "monthlyCap": 5000,
+    "dailyReviewThreshold": 2000,
+    "expireMode": "yearEnd",
+    "expireDays": 365,
+    "activityExpireDays": 90,
+    "expireNotifyDays": [
+      30,
+      7,
+      1
+    ],
+    "revivePercent": 50,
+    "reviveLimit": 1,
+    "deductEnabled": true,
+    "deductRate": 100,
+    "maxDeductPercent": 40,
+    "couponExchangeEnabled": true,
+    "note": "完成签到、评价或预约完成后自动发放积分；积分按成长值累计判定等级，可在下单时直接抵扣或兑换优惠券/商城商品。"
   },
   "couponTemplates": [
     {
@@ -2782,7 +2822,8 @@
       "condition": "满 ₩30,000 可用",
       "validDays": 30,
       "note": "仅限首次预约使用",
-      "active": true
+      "active": true,
+      "pointsPrice": 0
     },
     {
       "id": "ct-weekend",
@@ -2791,6 +2832,17 @@
       "condition": "满 ₩20,000 可用",
       "validDays": 14,
       "note": "周末时段可用",
+      "active": true,
+      "pointsPrice": 300
+    },
+    {
+      "id": "ct-points-5000",
+      "title": "积分兑换券",
+      "amount": 5000,
+      "condition": "满 ₩30,000 可用",
+      "validDays": 30,
+      "note": "积分兑换专属",
+      "pointsPrice": 500,
       "active": true
     }
   ],

@@ -246,27 +246,60 @@ export const defaultSupportChannels = () => ({
   },
 });
 
-// 运营活动：会员等级配置（按积分自动匹配，数字越大等级越高）
+// 运营活动：会员等级配置
+// 等级按「成长值 growth」判定（累计获取，只增不减），花掉积分不会降级；
+// minPoints 为历史字段，保留兼容，缺省时回退使用。
 export const defaultMemberLevels = () => [
-  { id: 'lv-normal', name: '普通会员', minPoints: 0, color: '#9c96a8', benefit: '基础预约权益', order: 1, active: true },
-  { id: 'lv-silver', name: '银卡会员', minPoints: 300, color: '#7f8fa6', benefit: '专属客服 · 预约优先确认', order: 2, active: true },
-  { id: 'lv-gold', name: '金卡会员', minPoints: 1000, color: '#d4a017', benefit: '优先预约 · 生日礼包', order: 3, active: true },
-  { id: 'lv-diamond', name: '钻石会员', minPoints: 3000, color: '#4b5ec9', benefit: '专属折扣 · VIP 客服', order: 4, active: true },
+  { id: 'lv-normal', name: '普通会员', minGrowth: 0, minPoints: 0, pointMultiplier: 1, maxDeductPercent: 20, color: '#9c96a8', benefit: '基础预约权益 · 积分倍率 1.0 · 抵扣上限 20%', order: 1, active: true },
+  { id: 'lv-silver', name: '银卡会员', minGrowth: 2000, minPoints: 2000, pointMultiplier: 1.1, maxDeductPercent: 25, color: '#7f8fa6', benefit: '专属客服 · 预约优先确认 · 积分倍率 1.1 · 抵扣上限 25%', order: 2, active: true },
+  { id: 'lv-gold', name: '金卡会员', minGrowth: 8000, minPoints: 8000, pointMultiplier: 1.2, maxDeductPercent: 30, color: '#d4a017', benefit: '优先预约 · 生日礼包 · 积分倍率 1.2 · 抵扣上限 30%', order: 3, active: true },
+  { id: 'lv-diamond', name: '钻石会员', minGrowth: 25000, minPoints: 25000, pointMultiplier: 1.5, maxDeductPercent: 40, color: '#4b5ec9', benefit: '专属折扣 · VIP 客服 · 积分倍率 1.5 · 抵扣上限 40%', order: 4, active: true },
 ];
 
-// 运营活动：积分获取规则
+// 运营活动：积分规则（获取 / 上限 / 有效期 / 消耗）
+// 价值锚点：1 积分 ≈ ₩1（与积分商城定价一致）
 export const defaultPointRules = () => ({
   enabled: true,
-  signIn: 10,
-  review: 10,
-  booking: 5,
-  note: '每日登录自动签到、评价后、预约状态变更为已完成时自动发放积分',
+  // —— 获取 ——
+  signIn: 5,                 // 每日签到
+  signInStreakDays: 7,       // 连续签到天数
+  signInStreakBonus: 20,     // 连续签到达标额外奖励
+  review: 15,                // 订单评价
+  reviewWithImage: 15,       // 带图评价额外奖励
+  reviewRequireOrder: true,  // 评价奖励必须关联已完成订单
+  booking: 0,                // 预约完成固定分（0 表示只按比例）
+  bookingRate: 2,            // 预约完成按实付金额百分比发放
+  bookingMinPoints: 0,       // 单笔预约积分下限
+  firstBooking: 200,         // 首次预约奖励
+  profileComplete: 50,       // 完善个人资料（一次性）
+  invite: 300,               // 邀请好友，双方各得
+  inviteMinOrderAmount: 20000, // 被邀请人首单实付门槛
+  birthday: 200,             // 生日礼包（每年一次）
+  memberDayDouble: true,     // 会员日消费双倍积分
+  memberDay: 1,              // 每月会员日
+  // —— 上限 ——
+  monthlyCap: 5000,          // 单用户每月获取上限
+  dailyReviewThreshold: 2000, // 单日获取超过该值触发人工审核
+  // —— 有效期 ——
+  expireMode: 'yearEnd',     // yearEnd=当年获取次年12月31日过期；days=按天数
+  expireDays: 365,
+  activityExpireDays: 90,    // 活动赠送积分有效期
+  expireNotifyDays: [30, 7, 1],
+  revivePercent: 50,         // 过期复活比例
+  reviveLimit: 1,            // 每账号复活次数
+  // —— 消耗 ——
+  deductEnabled: true,       // 预约直接抵扣
+  deductRate: 100,           // 100 积分 = ₩100
+  maxDeductPercent: 40,      // 抵扣上限硬顶（实际取 min(等级上限, 该值)）
+  couponExchangeEnabled: true, // 积分兑换优惠券
+  note: '完成签到、评价或预约完成后自动发放积分；积分按成长值累计判定等级，可在下单时直接抵扣或兑换优惠券/商城商品。',
 });
 
-// 运营活动：优惠券模板
+// 运营活动：优惠券模板（pointsPrice>0 表示可用积分兑换）
 export const defaultCouponTemplates = () => [
-  { id: 'ct-welcome', title: '新客见面礼', amount: 5000, condition: '满 ₩30,000 可用', validDays: 30, note: '仅限首次预约使用', active: true },
-  { id: 'ct-weekend', title: '周末开黑券', amount: 3000, condition: '满 ₩20,000 可用', validDays: 14, note: '周末时段可用', active: true },
+  { id: 'ct-welcome', title: '新客见面礼', amount: 5000, condition: '满 ₩30,000 可用', validDays: 30, note: '仅限首次预约使用', pointsPrice: 0, active: true },
+  { id: 'ct-weekend', title: '周末开黑券', amount: 3000, condition: '满 ₩20,000 可用', validDays: 14, note: '周末时段可用', pointsPrice: 300, active: true },
+  { id: 'ct-points-5000', title: '积分兑换券', amount: 5000, condition: '满 ₩30,000 可用', validDays: 30, note: '积分兑换专属', pointsPrice: 500, active: true },
 ];
 
 // 积分商城商品：分类 featured(精选)/hot(爆品)/cash(积分+现金)/new(新品)
@@ -343,18 +376,29 @@ export const defaultMallProducts = () => ([
   },
 ]);
 
-// 按当前积分匹配启用的等级；配置了 levelManual 的用户以手动指定为准
+// 按「成长值」匹配启用的等级：成长值只增不减，花积分不会降级。
+// 历史数据没有 growth 时回退到积分余额；等级未配置 minGrowth 时回退到 minPoints。
+// 配置了 levelManual 的用户以手动指定为准。
+function levelThreshold(level) {
+  return Number(level.minGrowth ?? level.minPoints ?? 0) || 0;
+}
 function resolveUserLevel(user) {
   const levels = (db.memberLevels || [])
     .filter((l) => l.active !== false)
-    .sort((a, b) => (a.order || 0) - (b.order || 0) || (a.minPoints || 0) - (b.minPoints || 0));
-  const points = user.points || 0;
+    .sort((a, b) => (a.order || 0) - (b.order || 0) || levelThreshold(a) - levelThreshold(b));
+  const growth = Number(user.growth ?? user.points ?? 0) || 0;
   let matched = null;
-  levels.forEach((l) => { if (points >= (l.minPoints || 0)) matched = l; });
+  levels.forEach((l) => { if (growth >= levelThreshold(l)) matched = l; });
+  const nextLevel = levels.find((l) => levelThreshold(l) > growth) || null;
   return {
     level: user.levelManual || matched?.name || user.level || '普通会员',
     levelId: matched?.id || '',
-    nextLevel: levels.find((l) => (l.minPoints || 0) > points) || null,
+    growth,
+    nextLevel,
+    nextLevelGrowth: nextLevel ? levelThreshold(nextLevel) : 0,
+    pointMultiplier: Number(matched?.pointMultiplier ?? 1) || 1,
+    maxDeductPercent: Number(matched?.maxDeductPercent ?? 20) || 0,
+    benefit: matched?.benefit || '',
   };
 }
 
@@ -444,6 +488,36 @@ if (!db.pointRules) { db.pointRules = defaultPointRules(); migrated = true; }
 if (!db.couponTemplates) { db.couponTemplates = defaultCouponTemplates(); migrated = true; }
 if (!db.mallProducts) { db.mallProducts = defaultMallProducts(); migrated = true; }
 if (!db.mallRedemptions) { db.mallRedemptions = []; migrated = true; }
+// 积分体系升级：等级补成长值/积分倍率/抵扣上限，规则补齐新字段，券模板补积分兑换价，用户补成长值
+if (Array.isArray(db.memberLevels)) {
+  db.memberLevels.forEach((l) => {
+    if (l.minGrowth === undefined) { l.minGrowth = Number(l.minPoints || 0); migrated = true; }
+    if (l.pointMultiplier === undefined) { l.pointMultiplier = 1; migrated = true; }
+    if (l.maxDeductPercent === undefined) { l.maxDeductPercent = 20; migrated = true; }
+  });
+}
+if (db.pointRules) {
+  const ruleDefaults = defaultPointRules();
+  Object.keys(ruleDefaults).forEach((k) => {
+    if (db.pointRules[k] === undefined) { db.pointRules[k] = ruleDefaults[k]; migrated = true; }
+  });
+}
+if (Array.isArray(db.couponTemplates)) {
+  db.couponTemplates.forEach((tpl) => {
+    if (tpl.pointsPrice === undefined) { tpl.pointsPrice = 0; migrated = true; }
+  });
+}
+if (Array.isArray(db.users)) {
+  db.users.forEach((u) => {
+    if (u.growth === undefined) {
+      // 历史用户用「累计获取的积分流水」回算成长值，保证老用户等级不被清零
+      u.growth = (db.pointLogs || [])
+        .filter((l) => l.userId === u.id && Number(l.change) > 0)
+        .reduce((sum, l) => sum + Number(l.change), 0);
+      migrated = true;
+    }
+  });
+}
 // 兼容历史菜单：自动补上「积分商城」导航，放在活动与福利之后
 if (Array.isArray(db.siteMenus?.nav) && !db.siteMenus.nav.some((n) => n.id === 'points-mall' || n.path === '/points-mall')) {
   const item = { id: 'points-mall', path: '/points-mall', label: { zh: '积分商城', ko: '포인트 상점', ja: 'ポイントショップ' }, icon: 'coins', visible: true };

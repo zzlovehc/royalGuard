@@ -171,10 +171,12 @@ export default function Profile() {
                 <div className="profile-stat"><CalendarDays size={18} /><span>{t('profile.memberSince')}</span><strong>{stats.memberSince || '—'}</strong></div>
                 <div className="profile-stat"><Coins size={18} /><span>{t('profile.points')}</span><strong>{stats.points ?? 0}</strong></div>
                 <div className="profile-stat"><Crown size={18} /><span>{t('profile.level')}</span><strong>{stats.level || t('profile.normalMember')}</strong></div>
+                <div className="profile-stat"><Crown size={18} /><span>{t('profile.growth')}</span><strong>{Number(stats.growth || 0).toLocaleString()}</strong></div>
                 <div className="profile-stat profile-stat-vip">
                   <Crown size={18} /><span>{t('profile.vipProgress')}</span>
-                  <div className="vip-bar"><i style={{ width: `${Math.min(100, Math.round(((stats.points || 0) / (stats.vipTarget || 1000)) * 100))}%` }} /></div>
-                  <small>{t('profile.vipHint', { n: Math.max(0, (stats.vipTarget || 1000) - (stats.points || 0)) })}</small>
+                  <div className="vip-bar"><i style={{ width: `${Math.min(100, Math.round(((stats.growth || 0) / (stats.vipTarget || 1000)) * 100))}%` }} /></div>
+                  <small>{t('profile.growthHint', { n: Math.max(0, (stats.vipTarget || 1000) - (stats.growth || 0)).toLocaleString() })}</small>
+                  <small>×{stats.pointMultiplier ?? 1} · {t('profile.maxDeduct')} {stats.maxDeductPercent ?? 0}%</small>
                 </div>
               </div>
             </div>
@@ -184,14 +186,24 @@ export default function Profile() {
           {tab === 'points' && !error && (
             <div className="profile-panel">
               <div className="profile-panel-head"><div><h3>{t('profile.tabPoints')}</h3><p>{t('profile.pointsSub')}</p></div><span className="profile-points-pill"><Coins size={15} /> {stats.points ?? 0}</span></div>
+              {stats.expiringSoon > 0 && (
+                <div className="demo-hint" style={{ marginBottom: 12 }}>{t('profile.expiringSoon', { n: stats.expiringSoon.toLocaleString() })}</div>
+              )}
+              {stats.inviteCode && (
+                <div className="demo-hint" style={{ marginBottom: 12 }}>
+                  {t('profile.inviteCode')}：<strong>{stats.inviteCode}</strong>
+                  <span style={{ display: 'block', marginTop: 4 }}>{t('profile.inviteTip')}</span>
+                </div>
+              )}
               <div className="profile-table">
-                <div className="pt-row pt-head"><span>{t('profile.colTime')}</span><span>{t('profile.colType')}</span><span>{t('profile.colDesc')}</span><span>{t('profile.colChange')}</span></div>
+                <div className="pt-row pt-head"><span>{t('profile.colTime')}</span><span>{t('profile.colType')}</span><span>{t('profile.colDesc')}</span><span>{t('profile.colExpire')}</span><span>{t('profile.colChange')}</span></div>
                 {pointLogs.length ? pointLogs.map((p) => (
                   <div className="pt-row" key={p.id}>
                     <span>{p.time}</span>
-                    <span><i className="pt-dot" />{t('profile.earned')}</span>
+                    <span><i className="pt-dot" />{p.type === 'refund' ? t('profile.typeRefund') : p.type === 'expire' ? t('profile.typeExpire') : p.type === 'spend' ? t('profile.spent') : t('profile.earned')}</span>
                     <span>{p.ref}</span>
-                    <span className="pt-change">+{p.change}</span>
+                    <span>{p.type === 'earn' ? (p.expireAt ? String(p.expireAt).slice(0, 10) : t('profile.neverExpire')) : '—'}</span>
+                    <span className={`pt-change${Number(p.change) < 0 ? ' minus' : ''}`}>{Number(p.change) >= 0 ? '+' : ''}{p.change}</span>
                   </div>
                 )) : <div className="empty-state">{t('profile.noPoints')}</div>}
               </div>

@@ -30,7 +30,76 @@ function localDateKey(date = new Date()) {
 function logTime(date = new Date()) {
   return `${localDateKey(date)} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}:${String(date.getSeconds()).padStart(2, '0')}`;
 }
-function awardPoints(user, amount, ref, admin = 'system') {
+
+// 积分有效期：普通积分「当年获取、次年 12 月 31 日过期」；活动赠送积分按天数过期
+function computeExpireAt(rules, activity = false) {
+  const now = new Date();
+  const dayEnd = (d) => `${localDateKey(d)} 23:59:59`;
+  if (activity) return dayEnd(new Date(now.getTime() + (Number(rules.activityExpireDays) || 90) * 86400000));
+  if (rules.expireMode === 'days') return dayEnd(new Date(now.getTime() + (Number(rules.expireDays) || 365) * 86400000));
+  return `${now.getFullYear() + 1}-12-31 23:59:59`;
+}
+
+// 当月已获取积分（用于月度上限）。人工补发等不受上限约束的发放不占用额度
+function monthEarned(userId, monthPrefix) {
+  return (store.db.pointLogs || [])
+    .filter((l) => l.userId === userId && l.type === 'earn' && !l.capIgnored && String(l.time || '').startsWith(monthPrefix))
+    .reduce((sum, l) => sum + (Number(l.change) || 0), 0);
+}
+
+// 发放积分：同时累加成长值（只增不减）、写入到期时间、遵守月度上限
+function awardPoints(user, amount, ref, admin = 'system', opts = {}) {
+  const delta = Math.trunc(Number(amount) || 0);
+  if (!user || delta <= 0) return null;
+  const rules = normalizePointRules(store.db.pointRules || {});
+  let granted = delta;
+  if (!opts.ignoreCap && rules.monthlyCap > 0) {
+    granted = Math.max(0, Math.min(delta, rules.monthlyCap - monthEarned(user.id, localDateKey().slice(0, 7))));
+    if (granted <= 0) return null;
+  }
+  user.points = (user.points || 0) + granted;
+  user.growth = (user.growth || 0) + granted;
+  const log = {
+    id: `pl-${Date.now()}-${crypto.randomUUID().slice(0, 4)}`,
+    userId: user.id,
+    time: logTime(),
+    type: 'earn',
+    ref,
+    change: granted,
+    admin,
+    source: opts.source || '',
+    capIgnored: !!opts.ignoreCap,
+    expireAt: opts.expireAt || computeExpireAt(rules, !!opts.activity),
+    expired: false,
+  };
+  store.db.pointLogs = store.db.pointLogs || [];
+  store.db.pointLogs.unshift(log);
+  return log;
+}
+
+// 消耗积分：只扣可用余额，不影响成长值（花积分不降级）
+function spendPoints(user, amount, ref, admin = 'system') {
+  const delta = Math.trunc(Number(amount) || 0);
+  if (!user || delta <= 0) return null;
+  const actual = Math.min(delta, user.points || 0);
+  if (actual <= 0) return null;
+  user.points = (user.points || 0) - actual;
+  const log = {
+    id: `pl-${Date.now()}-${crypto.randomUUID().slice(0, 4)}`,
+    userId: user.id,
+    time: logTime(),
+    type: 'spend',
+    ref,
+    change: -actual,
+    admin,
+  };
+  store.db.pointLogs = store.db.pointLogs || [];
+  store.db.pointLogs.unshift(log);
+  return log;
+}
+
+// 退还积分（订单取消/兑换取消）：不计入成长值，也不占用月度上限
+function refundPoints(user, amount, ref, admin = 'system') {
   const delta = Math.trunc(Number(amount) || 0);
   if (!user || delta <= 0) return null;
   user.points = (user.points || 0) + delta;
@@ -38,7 +107,7 @@ function awardPoints(user, amount, ref, admin = 'system') {
     id: `pl-${Date.now()}-${crypto.randomUUID().slice(0, 4)}`,
     userId: user.id,
     time: logTime(),
-    type: 'earn',
+    type: 'refund',
     ref,
     change: delta,
     admin,
@@ -46,6 +115,48 @@ function awardPoints(user, amount, ref, admin = 'system') {
   store.db.pointLogs = store.db.pointLogs || [];
   store.db.pointLogs.unshift(log);
   return log;
+}
+
+// 过期清扫：把已到期的获取流水转为「过期」扣减，每分钟最多执行一次
+let lastExpireSweep = 0;
+function expireSweep() {
+  const now = Date.now();
+  if (now - lastExpireSweep < 60000) return 0;
+  lastExpireSweep = now;
+  const logs = store.db.pointLogs || [];
+  const nowStr = logTime();
+  let expiredTotal = 0;
+  for (const log of logs) {
+    if (log.type !== 'earn' || !log.expireAt || log.expired) continue;
+    if (String(log.expireAt) > nowStr) continue;
+    log.expired = true;
+    const user = (store.db.users || []).find((u) => u.id === log.userId);
+    if (!user) continue;
+    const amount = Math.min(Number(log.change) || 0, user.points || 0);
+    if (amount <= 0) continue;
+    user.points -= amount;
+    logs.unshift({
+      id: `pl-${Date.now()}-${crypto.randomUUID().slice(0, 4)}`,
+      userId: user.id,
+      time: nowStr,
+      type: 'expire',
+      ref: `expire:${log.id}`,
+      change: -amount,
+      admin: 'system',
+    });
+    expiredTotal += amount;
+  }
+  if (expiredTotal > 0) store.persist();
+  return expiredTotal;
+}
+
+// 即将到期的积分（用于提醒与展示）
+function expiringPoints(userId, withinDays = 30) {
+  const limit = logTime(new Date(Date.now() + withinDays * 86400000));
+  const nowStr = logTime();
+  return (store.db.pointLogs || [])
+    .filter((l) => l.userId === userId && l.type === 'earn' && l.expireAt && !l.expired && String(l.expireAt) > nowStr && String(l.expireAt) <= limit)
+    .reduce((sum, l) => sum + (Number(l.change) || 0), 0);
 }
 
 // 统一提取身份 token：兼容 Authorization 头、URL 查询参数与 Cookie
@@ -83,6 +194,7 @@ function auth(req, res, next) {
   const user = store.db.users.find((u) => u.id === payload.id);
   if (!user) return fail(res, 401, '登录状态已失效');
   if (user.status === 'disabled' && user.role !== 'admin') return fail(res, 403, '账号已被停用，请联系客服');
+  expireSweep(); // 顺带清理到期积分（内部有频率限制）
   req.user = user;
   next();
 }
@@ -720,13 +832,14 @@ app.post('/api/auth/social', (req, res) => {
 
 app.get('/api/auth/me', auth, (req, res) => ok(res, store.publicUser(req.user)));
 
-// ---------- 每日签到（登录后自动签到，每天一次）----------
+// ---------- 每日签到（登录后自动签到，每天一次，连续签到有额外奖励）----------
 function checkinRef(date) { return `daily_checkin:${date}`; }
 function checkedToday(user, date) {
   return user.lastCheckInDate === date
     || (store.db.pointLogs || []).some((l) => l.userId === user.id && l.ref === checkinRef(date));
 }
-function checkinStatus(user, date, already, gained, log) {
+function checkinStatus(user, date, already, gained, log, extra = {}) {
+  const levelInfo = store.resolveUserLevel(user);
   return {
     date,
     checkedIn: true,
@@ -734,27 +847,92 @@ function checkinStatus(user, date, already, gained, log) {
     gained,
     totalPoints: user.points || 0,
     log: log || null,
-    level: store.resolveUserLevel(user).level,
+    level: levelInfo.level,
+    streak: user.checkInStreak || 0,
+    ...extra,
   };
 }
 app.get('/api/checkin', auth, (req, res) => {
   const date = localDateKey();
+  const rules = normalizePointRules(store.db.pointRules || {});
   const done = checkedToday(req.user, date);
   return ok(res, {
     date,
     checkedIn: done,
     totalPoints: req.user.points || 0,
+    streak: req.user.checkInStreak || 0,
+    streakDays: rules.signInStreakDays,
+    streakBonus: rules.signInStreakBonus,
   });
 });
 app.post('/api/checkin', auth, (req, res) => {
   const date = localDateKey();
   if (checkedToday(req.user, date)) return ok(res, checkinStatus(req.user, date, true, 0, null));
   const rules = normalizePointRules(store.db.pointRules || {});
-  const amount = rules.enabled === false ? 0 : Math.trunc(Number(rules.signIn) || 0);
+  // 连续签到：昨天签过则累加，否则从 1 开始
+  const yesterday = localDateKey(new Date(Date.now() - 86400000));
+  const streak = req.user.lastCheckInDate === yesterday ? (req.user.checkInStreak || 0) + 1 : 1;
+  let amount = rules.enabled === false ? 0 : Math.trunc(Number(rules.signIn) || 0);
+  let streakBonus = 0;
+  if (rules.enabled !== false && rules.signInStreakDays > 0 && streak % rules.signInStreakDays === 0) {
+    streakBonus = Math.trunc(Number(rules.signInStreakBonus) || 0);
+    amount += streakBonus;
+  }
   req.user.lastCheckInDate = date;
-  const log = awardPoints(req.user, amount, checkinRef(date));
+  req.user.checkInStreak = streak;
+  const log = awardPoints(req.user, amount, checkinRef(date), 'system', { source: 'checkin' });
   store.persist();
-  return ok(res, checkinStatus(req.user, date, false, log?.change || 0, log));
+  return ok(res, checkinStatus(req.user, date, false, log?.change || 0, log, { streakBonus }));
+});
+
+// 对外公开的积分规则摘要（用于门户展示「积分怎么赚、怎么花、什么时候过期」）
+app.get('/api/points/rules', (_req, res) => {
+  const rules = normalizePointRules(store.db.pointRules || {});
+  const levels = (store.db.memberLevels || [])
+    .filter((l) => l.active !== false)
+    .sort((a, b) => (a.order || 0) - (b.order || 0))
+    .map((l) => ({
+      id: l.id,
+      name: l.name,
+      minGrowth: Number(l.minGrowth ?? l.minPoints ?? 0) || 0,
+      pointMultiplier: Number(l.pointMultiplier ?? 1) || 1,
+      maxDeductPercent: Number(l.maxDeductPercent ?? 20) || 0,
+      benefit: l.benefit || '',
+      color: l.color || '#9c96a8',
+    }));
+  return ok(res, {
+    enabled: rules.enabled !== false,
+    earn: {
+      signIn: rules.signIn,
+      signInStreakDays: rules.signInStreakDays,
+      signInStreakBonus: rules.signInStreakBonus,
+      review: rules.review,
+      reviewWithImage: rules.reviewWithImage,
+      reviewRequireOrder: rules.reviewRequireOrder,
+      bookingRate: rules.bookingRate,
+      booking: rules.booking,
+      firstBooking: rules.firstBooking,
+      profileComplete: rules.profileComplete,
+      invite: rules.invite,
+      birthday: rules.birthday,
+      memberDay: rules.memberDayDouble ? rules.memberDay : 0,
+    },
+    spend: {
+      deductEnabled: rules.deductEnabled,
+      deductRate: rules.deductRate,
+      maxDeductPercent: rules.maxDeductPercent,
+      couponExchangeEnabled: rules.couponExchangeEnabled,
+    },
+    expire: {
+      mode: rules.expireMode,
+      days: rules.expireDays,
+      activityDays: rules.activityExpireDays,
+      notifyDays: rules.expireNotifyDays,
+    },
+    cap: { monthly: rules.monthlyCap },
+    levels,
+    note: rules.note,
+  });
 });
 
 // ---------- 积分商城（门户）----------
@@ -780,7 +958,6 @@ app.post('/api/points-mall/redeem', auth, (req, res) => {
   const price = Math.trunc(Number(product.price) || 0);
   if ((req.user.points || 0) < price) return fail(res, 400, `积分不足，还差 ${price - (req.user.points || 0)} 积分`);
 
-  req.user.points = (req.user.points || 0) - price;
   product.stock = Math.max(0, (product.stock || 0) - 1);
   product.sold = (product.sold || 0) + 1;
   const now = new Date().toISOString();
@@ -798,37 +975,154 @@ app.post('/api/points-mall/redeem', auth, (req, res) => {
   };
   store.db.mallRedemptions = store.db.mallRedemptions || [];
   store.db.mallRedemptions.unshift(redemption);
-  store.db.pointLogs = store.db.pointLogs || [];
-  store.db.pointLogs.unshift({
-    id: `pl-${Date.now()}-${crypto.randomUUID().slice(0, 4)}`,
-    userId: req.user.id,
-    time: logTime(),
-    type: 'spend',
-    ref: `mall_redeem:${product.id}`,
-    change: -price,
-    admin: '积分商城',
-  });
+  spendPoints(req.user, price, `mall_redeem:${product.id}`, '积分商城');
   store.persist();
   return ok(res, { redemption, points: req.user.points });
+});
+
+// 可用积分兑换的优惠券列表
+app.get('/api/points-mall/coupons', (_req, res) => {
+  const rules = normalizePointRules(store.db.pointRules || {});
+  const items = (store.db.couponTemplates || [])
+    .filter((t) => t.active !== false && Math.trunc(Number(t.pointsPrice) || 0) > 0)
+    .map((t) => ({
+      id: t.id,
+      title: t.title,
+      amount: t.amount,
+      condition: t.condition,
+      validDays: t.validDays,
+      note: t.note,
+      pointsPrice: Math.trunc(Number(t.pointsPrice) || 0),
+    }));
+  return ok(res, { items, enabled: rules.enabled !== false && rules.couponExchangeEnabled !== false });
+});
+
+// 积分兑换优惠券
+app.post('/api/points-mall/exchange-coupon', auth, (req, res) => {
+  const rules = normalizePointRules(store.db.pointRules || {});
+  if (rules.enabled === false || rules.couponExchangeEnabled === false) return fail(res, 400, '积分兑换优惠券暂未开放');
+  const { templateId } = req.body || {};
+  const tpl = (store.db.couponTemplates || []).find((t) => t.id === templateId && t.active !== false);
+  if (!tpl) return fail(res, 404, '优惠券不存在或已停用');
+  const price = Math.trunc(Number(tpl.pointsPrice) || 0);
+  if (price <= 0) return fail(res, 400, '该优惠券不支持积分兑换');
+  if ((req.user.points || 0) < price) return fail(res, 400, `积分不足，还差 ${price - (req.user.points || 0)} 积分`);
+
+  const valid = new Date();
+  valid.setDate(valid.getDate() + (tpl.validDays || 30));
+  const validTo = localDateKey(valid);
+  const coupon = {
+    id: `c-${Date.now()}-${crypto.randomUUID().slice(0, 4)}`,
+    userId: req.user.id,
+    title: tpl.title,
+    amount: tpl.amount,
+    condition: tpl.condition,
+    status: 'available',
+    validTo,
+    note: tpl.note || '',
+    templateId: tpl.id,
+    issuedAt: new Date().toISOString(),
+  };
+  store.db.coupons = store.db.coupons || [];
+  store.db.coupons.push(coupon);
+  spendPoints(req.user, price, `coupon_exchange:${tpl.id}`, '积分兑换');
+  store.persist();
+  return ok(res, { coupon, points: req.user.points });
+});
+
+// ---------- 积分奖励：完善资料 / 生日 / 邀请裂变 ----------
+function ensureInviteCode(user) {
+  if (!user.inviteCode) user.inviteCode = crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase();
+  return user.inviteCode;
+}
+
+// 资料完善（一次性）与生日礼包（每年一次）在读取/更新资料时自动检测发放
+function grantProfileRewards(user) {
+  const rules = normalizePointRules(store.db.pointRules || {});
+  if (rules.enabled === false || !user || user.role === 'admin') return [];
+  const logs = store.db.pointLogs || [];
+  const granted = [];
+  if (rules.profileComplete > 0 && !logs.some((l) => l.userId === user.id && l.ref === 'profile_complete')) {
+    const filled = [user.nickname, user.phone, user.birthday, user.email].every((v) => String(v || '').trim());
+    if (filled) {
+      const log = awardPoints(user, rules.profileComplete, 'profile_complete', 'system', { source: 'profile' });
+      if (log) granted.push(log);
+    }
+  }
+  if (rules.birthday > 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(user.birthday || ''))) {
+    const today = localDateKey();
+    const ref = `birthday:${today.slice(0, 4)}`;
+    if (String(user.birthday).slice(5) === today.slice(5) && !logs.some((l) => l.userId === user.id && l.ref === ref)) {
+      const log = awardPoints(user, rules.birthday, ref, 'system', { source: 'birthday', activity: true });
+      if (log) granted.push(log);
+    }
+  }
+  if (granted.length) store.persist();
+  return granted;
+}
+
+app.get('/api/invite', auth, (req, res) => {
+  const rules = normalizePointRules(store.db.pointRules || {});
+  const code = ensureInviteCode(req.user);
+  const invited = (store.db.users || []).filter((u) => u.invitedBy === req.user.id);
+  const rewarded = invited.filter((u) => (store.db.pointLogs || []).some((l) => l.ref === `invite:${u.id}`));
+  store.persist();
+  return ok(res, {
+    code,
+    invitedCount: invited.length,
+    rewardedCount: rewarded.length,
+    reward: rules.invite,
+    minOrderAmount: rules.inviteMinOrderAmount,
+    points: req.user.points || 0,
+  });
+});
+
+app.post('/api/invite/bind', auth, (req, res) => {
+  const code = String(req.body?.code || '').trim().toUpperCase();
+  if (!code) return fail(res, 400, '请输入邀请码');
+  if (req.user.invitedBy) return fail(res, 400, '已绑定过邀请人');
+  const inviter = (store.db.users || []).find((u) => String(u.inviteCode || '').toUpperCase() === code);
+  if (!inviter) return fail(res, 404, '邀请码无效');
+  if (inviter.id === req.user.id) return fail(res, 400, '不能绑定自己的邀请码');
+  req.user.invitedBy = inviter.id;
+  store.persist();
+  return ok(res, { inviter: { name: inviter.nickname || inviter.name || '好友' } });
 });
 
 // ---------- 个人中心 ----------
 app.get('/api/profile', auth, (req, res) => {
   const u = req.user;
+  grantProfileRewards(u);
   const pointLogs = (store.db.pointLogs || []).filter((x) => x.userId === u.id);
   const userReviews = (store.db.userReviews || []).filter((x) => x.userId === u.id);
   const coupons = (store.db.coupons || []).filter((x) => x.userId === u.id);
   const levelInfo = store.resolveUserLevel(u);
+  const rules = normalizePointRules(store.db.pointRules || {});
   return ok(res, {
     profile: store.publicUser(u),
     pointLogs,
     userReviews,
     coupons,
+    rules: {
+      deductEnabled: rules.enabled !== false && rules.deductEnabled !== false,
+      deductRate: rules.deductRate,
+      maxDeductPercent: rules.maxDeductPercent,
+      signIn: rules.signIn,
+      signInStreakDays: rules.signInStreakDays,
+      signInStreakBonus: rules.signInStreakBonus,
+      bookingRate: rules.bookingRate,
+    },
     stats: {
       points: u.points || 0,
-      vipTarget: levelInfo.nextLevel?.minPoints || u.vipTarget || 1000,
+      growth: levelInfo.growth,
+      vipTarget: levelInfo.nextLevelGrowth || u.vipTarget || 1000,
       level: levelInfo.level,
       levelId: levelInfo.levelId,
+      benefit: levelInfo.benefit,
+      pointMultiplier: levelInfo.pointMultiplier,
+      maxDeductPercent: Math.min(levelInfo.maxDeductPercent || 0, rules.maxDeductPercent || 0),
+      expiringSoon: expiringPoints(u.id, 30),
+      inviteCode: ensureInviteCode(u),
       memberSince: u.memberSince || (u.createdAt || '').slice(0, 10),
       bookingCount: (store.db.bookings || []).filter((b) => b.userId === u.id).length,
     },
@@ -851,13 +1145,41 @@ app.patch('/api/profile', auth, (req, res) => {
   if (email !== undefined) u.email = clean(email, 120);
   if (phone !== undefined) u.phone = clean(phone, 60);
   if (address !== undefined) u.address = clean(address, 200);
+  const granted = grantProfileRewards(u);
   store.persist();
-  return ok(res, store.publicUser(u));
+  return ok(res, { ...store.publicUser(u), pointAward: granted.map((l) => l.change) });
 });
 
 // ---------- 预约 ----------
+// 计算本单可用的积分抵扣上限：取「等级上限」与「规则硬顶」的较小值
+function deductLimit(user, price) {
+  const rules = normalizePointRules(store.db.pointRules || {});
+  if (rules.enabled === false || rules.deductEnabled === false) return { maxPoints: 0, maxAmount: 0, rate: rules.deductRate || 100 };
+  const levelInfo = store.resolveUserLevel(user);
+  const percent = Math.min(levelInfo.maxDeductPercent || 0, rules.maxDeductPercent || 0);
+  const rate = Math.max(1, Number(rules.deductRate) || 100); // 100 积分 = ₩100
+  const maxAmount = Math.floor((Number(price) || 0) * percent / 100);
+  const maxPoints = Math.floor(maxAmount * 100 / rate);
+  return { maxPoints, maxAmount, rate, percent };
+}
+
+app.get('/api/bookings/deduct-info', auth, (req, res) => {
+  const price = Math.max(0, Number(req.query.price) || 0);
+  const limit = deductLimit(req.user, price);
+  const available = req.user.points || 0;
+  const maxPoints = Math.min(limit.maxPoints, available);
+  return ok(res, {
+    available,
+    maxPoints,
+    maxAmount: Math.floor(maxPoints * limit.rate / 100),
+    rate: limit.rate,
+    percent: limit.percent || 0,
+    level: store.resolveUserLevel(req.user).level,
+  });
+});
+
 app.post('/api/bookings', (req, res) => {
-  const { placeId, packageId, date, time, people, contactName, contactPhone, note, userId } = req.body || {};
+  const { placeId, packageId, date, time, people, contactName, contactPhone, note, userId, pointsUsed } = req.body || {};
   const place = store.db.places.find((p) => p.id === placeId && p.status === 'active');
   if (!place) return fail(res, 404, '陪玩师不存在或已下架');
   const pkg = (place.packages || []).find((p) => p.id === packageId) || place.packages?.[0];
@@ -869,6 +1191,19 @@ app.post('/api/bookings', (req, res) => {
   let ownerId = userId || null;
   const payload = identity(req);
   if (payload) ownerId = payload.id;
+  const owner = ownerId ? (store.db.users || []).find((u) => u.id === ownerId) : null;
+
+  // 积分抵扣：需登录、余额充足、不超过本单上限
+  let usedPoints = Math.max(0, Math.trunc(Number(pointsUsed) || 0));
+  let discount = 0;
+  if (usedPoints > 0) {
+    if (!owner) return fail(res, 401, '使用积分抵扣需先登录');
+    const limit = deductLimit(owner, pkg.price);
+    if (limit.maxPoints <= 0) return fail(res, 400, '当前等级暂不支持积分抵扣');
+    if (usedPoints > (owner.points || 0)) return fail(res, 400, '可用积分不足');
+    usedPoints = Math.min(usedPoints, limit.maxPoints);
+    discount = Math.floor(usedPoints * limit.rate / 100);
+  }
 
   const booking = {
     id: store.nextBookingId(),
@@ -885,12 +1220,16 @@ app.post('/api/bookings', (req, res) => {
     contactPhone,
     note: String(note || '').slice(0, 300),
     price: pkg.price,
+    pointsUsed: usedPoints,
+    discount,
+    payable: Math.max(0, (Number(pkg.price) || 0) - discount),
     status: 'pending',
     createdAt: new Date().toISOString(),
   };
   store.db.bookings.unshift(booking);
+  if (usedPoints > 0) spendPoints(owner, usedPoints, `booking_deduct:${booking.id}`, '积分抵扣');
   store.persist();
-  return ok(res, booking);
+  return ok(res, { ...booking, points: owner ? owner.points || 0 : 0 });
 });
 
 app.get('/api/bookings/my', auth, (req, res) => {
@@ -905,29 +1244,68 @@ app.post('/api/bookings/:id/cancel', auth, (req, res) => {
   if (!['pending', 'confirmed'].includes(booking.status)) return fail(res, 400, '当前状态无法取消');
   booking.status = 'cancelled';
   booking.cancelledAt = new Date().toISOString();
+  // 取消订单时退还抵扣积分（不计入成长值）
+  let refunded = 0;
+  if (booking.pointsUsed > 0 && !booking.pointsRefunded) {
+    const owner = (store.db.users || []).find((u) => u.id === booking.userId);
+    if (owner) {
+      const log = refundPoints(owner, booking.pointsUsed, `booking_refund:${booking.id}`, '订单取消退还');
+      refunded = log?.change || 0;
+      booking.pointsRefunded = true;
+    }
+  }
   store.persist();
-  return ok(res, booking);
+  return ok(res, { ...booking, refundedPoints: refunded });
 });
 
 // ---------- 评价 ----------
 app.get('/api/reviews', (_req, res) => ok(res, store.db.reviews));
 app.post('/api/reviews', auth, (req, res) => {
-  const { placeId, rating, text } = req.body || {};
+  const { placeId, rating, text, bookingId, images } = req.body || {};
   if (!placeId || !rating || !text) return fail(res, 400, '请填写评分和内容');
   if (!store.db.places.some((p) => p.id === placeId)) return fail(res, 404, '陪玩师不存在');
+  const rules = normalizePointRules(store.db.pointRules || {});
+  const booking = bookingId
+    ? (store.db.bookings || []).find((b) => b.id === bookingId && b.userId === req.user.id)
+    : null;
+  // 同一订单只能评价一次：既看奖励标记，也看已有评价记录（避免奖励被上限拦截时重复评价）
+  const reviewed = booking && (booking.reviewAwarded
+    || (store.db.reviews || []).some((r) => r.bookingId === booking.id));
+  if (reviewed) return fail(res, 400, '该订单已评价过');
   const review = {
     id: `r-${crypto.randomUUID().slice(0, 8)}`,
     placeId,
+    userId: req.user.id,
     user: req.user.name,
     rating: Math.min(5, Math.max(1, Number(rating))),
     text: String(text).slice(0, 500),
+    images: Array.isArray(images) ? images.map((v) => String(v || '').slice(0, 300)).filter(Boolean).slice(0, 9) : [],
+    bookingId: booking ? booking.id : '',
     date: new Date().toISOString().slice(0, 10),
   };
   store.db.reviews.unshift(review);
   const place = store.db.places.find((p) => p.id === placeId);
   place.reviewCount = (place.reviewCount || 0) + 1;
+
+  // 评价奖励：默认必须关联已完成订单，且同一订单仅奖励一次
+  let pointAward = null;
+  let awardSkipped = '';
+  if (rules.enabled !== false && rules.review > 0) {
+    if (rules.reviewRequireOrder && !booking) awardSkipped = '评价奖励需关联已完成订单';
+    else if (booking && booking.status !== 'completed') awardSkipped = '订单完成后才可获得评价奖励';
+    else {
+      const amount = rules.review + (review.images.length ? rules.reviewWithImage : 0);
+      const log = awardPoints(req.user, amount, `review:${review.id}`, 'system', { source: 'review' });
+      if (log) {
+        if (booking) booking.reviewAwarded = true;
+        pointAward = { points: log.change, totalPoints: req.user.points, log };
+      } else {
+        awardSkipped = '本月积分获取已达上限';
+      }
+    }
+  }
   store.persist();
-  return ok(res, review);
+  return ok(res, { ...review, pointAward, awardSkipped });
 });
 
 // ---------- 管理后台（独立登录）----------
@@ -974,15 +1352,17 @@ app.get('/api/admin/overview', auth, admin, (_req, res) => {
 function shapeAdminUser(user) {
   const { password, socialId, ...rest } = user;
   const coupons = (store.db.coupons || []).filter((c) => c.userId === user.id);
+  const levelInfo = store.resolveUserLevel(user);
   return {
     ...rest,
     source: user.source || user.provider || 'password',
     status: user.status || 'active',
     note: user.note || '',
     nickname: user.nickname || user.name || '',
-    level: store.resolveUserLevel(user).level,
+    level: levelInfo.level,
+    growth: levelInfo.growth,
+    vipTarget: levelInfo.nextLevelGrowth || user.vipTarget || 1000,
     points: user.points || 0,
-    vipTarget: user.vipTarget || 1000,
     memberSince: user.memberSince || (user.createdAt || '').slice(0, 10),
     lastLoginAt: user.lastLoginAt || null,
     bookingCount: store.db.bookings.filter((b) => b.userId === user.id).length,
@@ -1047,10 +1427,14 @@ app.patch('/api/admin/users/:id', auth, admin, (req, res) => {
 // ---------- 后台：运营活动（会员等级 / 积分 / 优惠券）----------
 function normalizeLevel(body = {}, base = {}) {
   const color = String(body.color ?? base.color ?? '');
+  const minGrowth = Math.max(0, Math.min(10000000, Math.trunc(Number(body.minGrowth ?? base.minGrowth ?? base.minPoints ?? 0) || 0)));
   return {
     id: base.id || String(body.id || '').trim() || `lv-${Date.now()}`,
     name: String(body.name ?? base.name ?? '').trim().slice(0, 30) || '新等级',
-    minPoints: Math.max(0, Math.min(1000000, Math.trunc(Number(body.minPoints ?? base.minPoints ?? 0) || 0))),
+    minGrowth,
+    minPoints: minGrowth, // 历史字段，保持与成长值阈值一致
+    pointMultiplier: Math.max(1, Math.min(5, Number(body.pointMultiplier ?? base.pointMultiplier ?? 1) || 1)),
+    maxDeductPercent: Math.max(0, Math.min(100, Math.trunc(Number(body.maxDeductPercent ?? base.maxDeductPercent ?? 20) || 0))),
     color: /^#[0-9a-fA-F]{6}$/.test(color) ? color : '#9c96a8',
     benefit: String(body.benefit ?? base.benefit ?? '').trim().slice(0, 200),
     order: Math.max(1, Math.trunc(Number(body.order ?? base.order ?? 1) || 1)),
@@ -1058,14 +1442,49 @@ function normalizeLevel(body = {}, base = {}) {
   };
 }
 
+// 积分规则：获取 / 上限 / 有效期 / 消耗。数值统一做范围保护，避免后台误填导致成本失控
 function normalizePointRules(body = {}, base = {}) {
-  const num = (v, fallback, max = 10000) => Math.max(0, Math.min(max, Math.trunc(Number(v ?? fallback) || 0)));
+  const num = (v, fallback, max = 100000) => Math.max(0, Math.min(max, Math.trunc(Number(v ?? fallback) || 0)));
+  const bool = (v, fallback) => (v === undefined ? fallback : !!v);
+  const mode = body.expireMode ?? base.expireMode;
+  const notifyDays = Array.isArray(body.expireNotifyDays)
+    ? body.expireNotifyDays.map((n) => Math.trunc(Number(n) || 0)).filter((n) => n > 0 && n <= 365).slice(0, 5)
+    : (Array.isArray(base.expireNotifyDays) ? base.expireNotifyDays : [30, 7, 1]);
   return {
-    enabled: body.enabled === undefined ? base.enabled !== false : !!body.enabled,
-    signIn: num(body.signIn, base.signIn ?? 10),
-    review: num(body.review, base.review ?? 10),
-    booking: num(body.booking, base.booking ?? 5),
-    note: String(body.note ?? base.note ?? '').trim().slice(0, 200),
+    enabled: bool(body.enabled, base.enabled !== false),
+    // 获取
+    signIn: num(body.signIn, base.signIn ?? 5, 10000),
+    signInStreakDays: num(body.signInStreakDays, base.signInStreakDays ?? 7, 365),
+    signInStreakBonus: num(body.signInStreakBonus, base.signInStreakBonus ?? 20, 10000),
+    review: num(body.review, base.review ?? 15, 10000),
+    reviewWithImage: num(body.reviewWithImage, base.reviewWithImage ?? 15, 10000),
+    reviewRequireOrder: bool(body.reviewRequireOrder, base.reviewRequireOrder !== false),
+    booking: num(body.booking, base.booking ?? 0, 100000),
+    bookingRate: num(body.bookingRate, base.bookingRate ?? 2, 100),
+    bookingMinPoints: num(body.bookingMinPoints, base.bookingMinPoints ?? 0, 100000),
+    firstBooking: num(body.firstBooking, base.firstBooking ?? 200, 100000),
+    profileComplete: num(body.profileComplete, base.profileComplete ?? 50, 10000),
+    invite: num(body.invite, base.invite ?? 300, 100000),
+    inviteMinOrderAmount: num(body.inviteMinOrderAmount, base.inviteMinOrderAmount ?? 20000, 10000000),
+    birthday: num(body.birthday, base.birthday ?? 200, 100000),
+    memberDayDouble: bool(body.memberDayDouble, base.memberDayDouble !== false),
+    memberDay: Math.max(1, Math.min(31, Math.trunc(Number(body.memberDay ?? base.memberDay ?? 1) || 1))),
+    // 上限
+    monthlyCap: num(body.monthlyCap, base.monthlyCap ?? 5000, 1000000),
+    dailyReviewThreshold: num(body.dailyReviewThreshold, base.dailyReviewThreshold ?? 2000, 1000000),
+    // 有效期
+    expireMode: mode === 'days' ? 'days' : 'yearEnd',
+    expireDays: num(body.expireDays, base.expireDays ?? 365, 3650),
+    activityExpireDays: num(body.activityExpireDays, base.activityExpireDays ?? 90, 3650),
+    expireNotifyDays: notifyDays,
+    revivePercent: num(body.revivePercent, base.revivePercent ?? 50, 100),
+    reviveLimit: num(body.reviveLimit, base.reviveLimit ?? 1, 10),
+    // 消耗
+    deductEnabled: bool(body.deductEnabled, base.deductEnabled !== false),
+    deductRate: num(body.deductRate, base.deductRate ?? 100, 10000),
+    maxDeductPercent: num(body.maxDeductPercent, base.maxDeductPercent ?? 40, 100),
+    couponExchangeEnabled: bool(body.couponExchangeEnabled, base.couponExchangeEnabled !== false),
+    note: String(body.note ?? base.note ?? '').trim().slice(0, 300),
   };
 }
 
@@ -1076,6 +1495,7 @@ function normalizeCouponTemplate(body = {}, base = {}) {
     amount: Math.max(0, Math.min(1000000, Math.trunc(Number(body.amount ?? base.amount ?? 0) || 0))),
     condition: String(body.condition ?? base.condition ?? '').trim().slice(0, 100),
     validDays: Math.max(1, Math.min(3650, Math.trunc(Number(body.validDays ?? base.validDays ?? 30) || 30))),
+    pointsPrice: Math.max(0, Math.min(1000000, Math.trunc(Number(body.pointsPrice ?? base.pointsPrice ?? 0) || 0))),
     note: String(body.note ?? base.note ?? '').trim().slice(0, 200),
     active: body.active === undefined ? base.active !== false : !!body.active,
   };
@@ -1188,24 +1608,15 @@ app.post('/api/admin/points/adjust', auth, admin, (req, res) => {
   const delta = Math.trunc(Number(amount));
   if (!Number.isFinite(delta) || delta === 0) return fail(res, 400, '积分变动值不能为 0');
   if (Math.abs(delta) > 100000) return fail(res, 400, '单次调整不能超过 100000 积分');
-  const next = (user.points || 0) + delta;
-  if (next < 0) return fail(res, 400, '用户可用积分不足');
-  user.points = next;
-  const now = new Date();
-  const time = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-  const log = {
-    id: `pl-${Date.now()}`,
-    userId,
-    time,
-    type: delta > 0 ? 'earn' : 'spend',
-    ref: String(reason || 'admin_adjust').trim().slice(0, 100),
-    change: delta,
-    admin: req.user?.name || '管理员',
-  };
-  store.db.pointLogs = store.db.pointLogs || [];
-  store.db.pointLogs.unshift(log);
+  if (delta < 0 && (user.points || 0) + delta < 0) return fail(res, 400, '用户可用积分不足');
+  const ref = String(reason || 'admin_adjust').trim().slice(0, 100);
+  const operator = req.user?.name || '管理员';
+  // 人工补发不占月度上限、按活动积分短有效期计；扣减不影响成长值
+  const log = delta > 0
+    ? awardPoints(user, delta, ref, operator, { ignoreCap: true, activity: true, source: 'admin' })
+    : spendPoints(user, Math.abs(delta), ref, operator);
   store.persist();
-  return ok(res, { points: next, log });
+  return ok(res, { points: user.points || 0, growth: user.growth || 0, log });
 });
 
 // 优惠券模板与发放记录
@@ -1357,17 +1768,7 @@ app.patch('/api/admin/mall/redemptions/:id', auth, admin, (req, res) => {
     const user = (store.db.users || []).find((u) => u.id === redemption.userId);
     const product = (store.db.mallProducts || []).find((p) => p.id === redemption.productId);
     if (user) {
-      user.points = (user.points || 0) + (redemption.points || 0);
-      store.db.pointLogs = store.db.pointLogs || [];
-      store.db.pointLogs.unshift({
-        id: `pl-${Date.now()}-${crypto.randomUUID().slice(0, 4)}`,
-        userId: user.id,
-        time: logTime(),
-        type: 'earn',
-        ref: `mall_refund:${redemption.id}`,
-        change: redemption.points || 0,
-        admin: req.user?.name || '管理员',
-      });
+      refundPoints(user, redemption.points || 0, `mall_refund:${redemption.id}`, req.user?.name || '管理员');
     }
     if (product) {
       product.stock = (product.stock || 0) + 1;
@@ -1466,17 +1867,52 @@ app.patch('/api/admin/bookings/:id', auth, admin, (req, res) => {
   booking.updatedAt = new Date().toISOString();
 
   // 预约奖励仅在状态首次变为“已完成”时发放，重复更新或取消后重新完成不重复加分
+  // 发放公式：实付金额 × 比例 + 固定分，再乘等级倍率；会员日双倍；首单与邀请另有奖励
   let pointAward = null;
   if (status === 'completed' && previous !== 'completed' && booking.userId) {
     const ref = `booking_complete:${booking.id}`;
     const user = (store.db.users || []).find((u) => u.id === booking.userId);
-    const alreadyAwarded = booking.pointAwarded
-      || (store.db.pointLogs || []).some((l) => l.userId === booking.userId && l.ref === ref);
+    const logs = store.db.pointLogs || [];
+    const alreadyAwarded = booking.pointAwarded || logs.some((l) => l.userId === booking.userId && l.ref === ref);
     const rules = normalizePointRules(store.db.pointRules || {});
-    if (user && !alreadyAwarded && rules.enabled !== false && rules.booking > 0) {
-      const log = awardPoints(user, rules.booking, ref, req.user?.name || '管理员');
+    if (user && !alreadyAwarded && rules.enabled !== false) {
+      const levelInfo = store.resolveUserLevel(user);
+      const paid = Math.max(0, (Number(booking.price) || 0) - (Number(booking.discount) || 0));
+      let amount = Math.trunc(Number(rules.booking) || 0);
+      if (rules.bookingRate > 0) amount += Math.round(paid * rules.bookingRate / 100);
+      amount = Math.max(amount, Math.trunc(Number(rules.bookingMinPoints) || 0));
+      amount = Math.round(amount * (levelInfo.pointMultiplier || 1));
+      const doubleDay = rules.memberDayDouble && new Date().getDate() === Number(rules.memberDay);
+      if (doubleDay) amount *= 2;
+      const log = awardPoints(user, amount, ref, req.user?.name || '管理员', { source: 'booking' });
       booking.pointAwarded = true;
-      pointAward = { points: log.change, totalPoints: user.points, log };
+      const breakdown = { base: amount, multiplier: levelInfo.pointMultiplier || 1, doubleDay, firstBooking: 0, invite: 0 };
+
+      // 首单奖励：每个用户仅一次
+      const firstRef = 'first_booking';
+      const hasCompletedBefore = (store.db.bookings || []).some((b) => b.userId === booking.userId && b.id !== booking.id && b.status === 'completed');
+      if (rules.firstBooking > 0 && !hasCompletedBefore && !logs.some((l) => l.userId === booking.userId && l.ref === firstRef)) {
+        const firstLog = awardPoints(user, rules.firstBooking, firstRef, 'system', { source: 'first_booking' });
+        if (firstLog) breakdown.firstBooking = firstLog.change;
+      }
+
+      // 邀请奖励：被邀请人首单实付达到门槛后，邀请人与被邀请人各得一份
+      if (user.invitedBy && paid >= (rules.inviteMinOrderAmount || 0) && rules.invite > 0) {
+        const inviteRef = `invite:${user.id}`;
+        if (!logs.some((l) => l.ref === inviteRef)) {
+          const inviter = (store.db.users || []).find((u) => u.id === user.invitedBy);
+          const inviteeLog = awardPoints(user, rules.invite, inviteRef, 'system', { source: 'invite' });
+          if (inviter) awardPoints(inviter, rules.invite, inviteRef, 'system', { source: 'invite' });
+          if (inviteeLog) breakdown.invite = inviteeLog.change;
+        }
+      }
+
+      pointAward = {
+        points: (log?.change || 0) + breakdown.firstBooking + breakdown.invite,
+        totalPoints: user.points,
+        log,
+        breakdown,
+      };
     }
   }
   store.persist();

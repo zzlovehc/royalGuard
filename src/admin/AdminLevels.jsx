@@ -3,7 +3,7 @@ import { Plus, Pencil, Trash2, ArrowUp, ArrowDown, Crown, CheckCircle2, PauseCir
 import { adminApi } from '../adminApi.js';
 import { useI18n } from '../i18n.jsx';
 
-const emptyLevel = () => ({ id: '', name: '', minPoints: 0, color: '#9c96a8', benefit: '', order: 1, active: true });
+const emptyLevel = () => ({ id: '', name: '', minGrowth: 0, pointMultiplier: 1, maxDeductPercent: 20, color: '#9c96a8', benefit: '', order: 1, active: true });
 
 export default function AdminLevels({ notify }) {
   const { t } = useI18n();
@@ -22,7 +22,9 @@ export default function AdminLevels({ notify }) {
     try {
       const payload = {
         ...draft,
-        minPoints: Math.max(0, Number(draft.minPoints) || 0),
+        minGrowth: Math.max(0, Number(draft.minGrowth) || 0),
+        pointMultiplier: Math.max(1, Number(draft.pointMultiplier) || 1),
+        maxDeductPercent: Math.max(0, Math.min(100, Number(draft.maxDeductPercent) || 0)),
         order: Math.max(1, Number(draft.order) || 1),
       };
       if (payload.id) await adminApi.updateMemberLevel(payload.id, payload);
@@ -66,7 +68,7 @@ export default function AdminLevels({ notify }) {
       <div className="stat-grid">
         <div className="stat-card"><span>{t('admin.lvTotal')}</span><strong className="accent">{items.length}</strong></div>
         <div className="stat-card"><span>{t('admin.lvActive')}</span><strong>{activeCount}</strong></div>
-        <div className="stat-card"><span>{t('admin.lvThresholdMax')}</span><strong>{items.length ? Math.max(...items.map((l) => l.minPoints || 0)).toLocaleString() : 0}</strong></div>
+        <div className="stat-card"><span>{t('admin.lvThresholdMax')}</span><strong>{items.length ? Math.max(...items.map((l) => Number(l.minGrowth ?? l.minPoints ?? 0))).toLocaleString() : 0}</strong></div>
         <div className="stat-card"><span>{t('admin.lvCovered')}</span><strong>{items.reduce((s, l) => s + (l.userCount || 0), 0)}</strong></div>
       </div>
 
@@ -85,7 +87,9 @@ export default function AdminLevels({ notify }) {
           <div className="table-wrap"><table>
             <thead><tr>
               <th>{t('admin.lvName')}</th>
-              <th>{t('admin.lvMinPoints')}</th>
+              <th>{t('admin.lvMinGrowth')}</th>
+              <th>{t('admin.lvMultiplier')}</th>
+              <th>{t('admin.lvMaxDeduct')}</th>
               <th>{t('admin.lvBenefit')}</th>
               <th>{t('admin.lvUsers')}</th>
               <th>{t('admin.menuOrder')}</th>
@@ -96,7 +100,9 @@ export default function AdminLevels({ notify }) {
               {items.map((level, i) => (
                 <tr key={level.id}>
                   <td><span className="ops-level-name"><i style={{ background: level.color || '#9c96a8' }} /><strong>{level.name}</strong></span></td>
-                  <td><strong>{Number(level.minPoints || 0).toLocaleString()}</strong> P</td>
+                  <td><strong>{Number(level.minGrowth ?? level.minPoints ?? 0).toLocaleString()}</strong></td>
+                  <td>×{Number(level.pointMultiplier ?? 1)}</td>
+                  <td>{Number(level.maxDeductPercent ?? 20)}%</td>
                   <td style={{ fontSize: 12, color: 'var(--muted)', maxWidth: 260 }}>{level.benefit || '—'}</td>
                   <td>{level.userCount || 0}</td>
                   <td>
@@ -127,12 +133,21 @@ export default function AdminLevels({ notify }) {
         <div className="modal-mask" onClick={() => setDraft(null)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <h3>{draft.id ? t('admin.lvEdit') : t('admin.lvAdd')}</h3>
+            <p className="ops-field-hint">{t('admin.lvGrowthHint')}</p>
             <div className="form-row">
               <div className="form-group"><label>{t('admin.lvName')}</label>
                 <input className="input" value={draft.name || ''} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
               </div>
-              <div className="form-group"><label>{t('admin.lvMinPoints')}</label>
-                <input className="input" type="number" min="0" value={draft.minPoints ?? 0} onChange={(e) => setDraft({ ...draft, minPoints: e.target.value })} />
+              <div className="form-group"><label>{t('admin.lvMinGrowth')}</label>
+                <input className="input" type="number" min="0" value={draft.minGrowth ?? 0} onChange={(e) => setDraft({ ...draft, minGrowth: e.target.value })} />
+              </div>
+            </div>
+            <div className="form-row">
+              <div className="form-group"><label>{t('admin.lvMultiplier')}</label>
+                <input className="input" type="number" min="1" max="5" step="0.1" value={draft.pointMultiplier ?? 1} onChange={(e) => setDraft({ ...draft, pointMultiplier: e.target.value })} />
+              </div>
+              <div className="form-group"><label>{t('admin.lvMaxDeduct')}</label>
+                <input className="input" type="number" min="0" max="100" value={draft.maxDeductPercent ?? 20} onChange={(e) => setDraft({ ...draft, maxDeductPercent: e.target.value })} />
               </div>
             </div>
             <div className="form-row">

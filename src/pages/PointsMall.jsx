@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Gift, Coins, PackageCheck, CheckCircle2, Loader2, ShoppingBag } from 'lucide-react';
+import { Gift, Coins, PackageCheck, CheckCircle2, Loader2, ShoppingBag, Ticket } from 'lucide-react';
 import { api } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n } from '../i18n.jsx';
@@ -15,6 +15,7 @@ export default function PointsMall() {
   const [tab, setTab] = useState('featured');
   const [data, setData] = useState(null);
   const [records, setRecords] = useState(null);
+  const [coupons, setCoupons] = useState(null);
   const [busy, setBusy] = useState('');
   const [notice, setNotice] = useState('');
   const [confirmProduct, setConfirmProduct] = useState(null);
@@ -26,9 +27,13 @@ export default function PointsMall() {
     if (!user) { setRecords({ items: [], total: 0, points: 0 }); return; }
     api.myRedemptions().then(setRecords).catch((e) => setNotice(e.message));
   }, [user]);
+  const loadCoupons = useCallback(() => {
+    api.mallCoupons().then(setCoupons).catch((e) => setNotice(e.message));
+  }, []);
 
   useEffect(() => { loadProducts(); }, [loadProducts]);
   useEffect(() => { if (view === 'records') loadRecords(); }, [view, loadRecords]);
+  useEffect(() => { if (view === 'coupons') loadCoupons(); }, [view, loadCoupons]);
 
   const openConfirm = (product) => {
     if (!user) { navigate('/login?next=/points-mall'); return; }
@@ -49,9 +54,35 @@ export default function PointsMall() {
     finally { setBusy(''); }
   };
 
+  // 积分兑换优惠券：复用同一确认弹窗，price 为所需积分
+  const exchangeCoupon = async (coupon) => {
+    setBusy(coupon.id); setNotice('');
+    try {
+      await api.exchangeCoupon(coupon.id);
+      await refreshUser();
+      setConfirmProduct(null);
+      setNotice(t('mall.couponSuccess'));
+      loadCoupons();
+    } catch (e) { setNotice(e.message); setConfirmProduct(null); }
+    finally { setBusy(''); }
+  };
+  const openCouponConfirm = (coupon) => {
+    if (!user) { navigate('/login?next=/points-mall'); return; }
+    setNotice('');
+    setConfirmProduct({
+      id: coupon.id,
+      price: coupon.pointsPrice,
+      isCoupon: true,
+      name: { zh: coupon.title, ko: coupon.title, ja: coupon.title },
+      description: { zh: `${coupon.condition || ''} · ${t('mall.couponValid', { n: coupon.validDays || 30 })}`, ko: '', ja: '' },
+      image: '',
+    });
+  };
+
   const products = data?.items || [];
   const list = tab === 'featured' ? products : products.filter((p) => p.category === tab);
   const recordList = records?.items || [];
+  const couponList = coupons?.items || [];
 
   return (
     <>
@@ -69,6 +100,7 @@ export default function PointsMall() {
           </div>
           <div className="mall-view-switch">
             <button className={view === 'products' ? 'active' : ''} onClick={() => setView('products')}><ShoppingBag size={15} /> {t('mall.products')}</button>
+            <button className={view === 'coupons' ? 'active' : ''} onClick={() => setView('coupons')}><Ticket size={15} /> {t('mall.coupons')}</button>
             <button className={view === 'records' ? 'active' : ''} onClick={() => setView('records')}><PackageCheck size={15} /> {t('mall.myRedemptions')}</button>
           </div>
         </div>
@@ -111,6 +143,43 @@ export default function PointsMall() {
                       >
                         {busy === product.id ? <Loader2 size={14} className="spin" /> : <CheckCircle2 size={14} />}
                         {soldOut ? t('mall.soldOut') : t('mall.redeem')}
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </>
+        ) : view === 'coupons' ? (
+          <>
+            <p className="mall-note">{t('mall.couponTip')}</p>
+            {!coupons && !notice && <div className="empty-state">{t('common.loading')}</div>}
+            {coupons && !coupons.enabled && <div className="empty-state">{t('mall.noCoupons')}</div>}
+            {coupons && coupons.enabled && !couponList.length && <div className="empty-state">{t('mall.noCoupons')}</div>}
+            <div className="mall-grid">
+              {couponList.map((coupon) => {
+                const notEnough = (user?.points ?? 0) < (coupon.pointsPrice || 0);
+                return (
+                  <article className="mall-card" key={coupon.id}>
+                    <div className="mall-thumb">
+                      <div className="mall-thumb-fallback"><Ticket size={38} /><span>₩{Number(coupon.amount || 0).toLocaleString()}</span></div>
+                    </div>
+                    <div className="mall-card-body">
+                      <div className="mall-price"><strong>{coupon.pointsPrice || 0}</strong><span> P</span></div>
+                      <div className="mall-tags">
+                        <span className="mall-tag">{t('mall.couponAmount')} ₩{Number(coupon.amount || 0).toLocaleString()}</span>
+                        <span className="mall-tag">{t('mall.couponValid', { n: coupon.validDays || 30 })}</span>
+                      </div>
+                      <h3>{coupon.title}</h3>
+                      <p>{coupon.condition || ''}{coupon.note ? ` · ${coupon.note}` : ''}</p>
+                      <button
+                        className="btn btn-primary btn-sm mall-redeem"
+                        disabled={!!busy}
+                        onClick={() => openCouponConfirm(coupon)}
+                        title={!user ? t('mall.loginTip') : notEnough ? t('mall.insufficient') : ''}
+                      >
+                        {busy === coupon.id ? <Loader2 size={14} className="spin" /> : <CheckCircle2 size={14} />}
+                        {t('mall.couponExchange')}
                       </button>
                     </div>
                   </article>
@@ -170,11 +239,11 @@ export default function PointsMall() {
               <button className="btn btn-ghost" onClick={() => setConfirmProduct(null)} disabled={!!busy}>{t('common.cancel')}</button>
               <button
                 className="btn btn-primary"
-                onClick={() => redeem(confirmProduct)}
-                disabled={!!busy || (user?.points ?? 0) < (confirmProduct.price || 0) || (confirmProduct.stock || 0) <= 0}
+                onClick={() => (confirmProduct.isCoupon ? exchangeCoupon(confirmProduct) : redeem(confirmProduct))}
+                disabled={!!busy || (user?.points ?? 0) < (confirmProduct.price || 0) || (!confirmProduct.isCoupon && (confirmProduct.stock || 0) <= 0)}
               >
                 {busy === confirmProduct.id ? <Loader2 size={14} className="spin" /> : <CheckCircle2 size={14} />}
-                {t('mall.confirmRedeem')}
+                {confirmProduct.isCoupon ? t('mall.couponExchange') : t('mall.confirmRedeem')}
               </button>
             </div>
           </div>

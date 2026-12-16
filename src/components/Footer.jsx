@@ -19,10 +19,10 @@ export default function Footer() {
           </div>
           <div>
             <h5>{t('footer.explore')}</h5>
-            <Link to="/places?category=karaoke"><p>{t('footer.karaoke')}</p></Link>
-            <Link to="/places?category=club"><p>{t('footer.club')}</p></Link>
-            <Link to="/places?category=bar"><p>{t('footer.bar')}</p></Link>
-            <Link to="/places?category=dining"><p>{t('footer.dining')}</p></Link>
+            <Link to="/places?category=lol"><p>{t('footer.lol')}</p></Link>
+            <Link to="/places?category=king"><p>{t('footer.king')}</p></Link>
+            <Link to="/places?category=pubg"><p>{t('footer.pubg')}</p></Link>
+            <Link to="/places?category=genshin"><p>{t('footer.genshin')}</p></Link>
           </div>
           <div>
             <h5>{t('footer.help')}</h5>

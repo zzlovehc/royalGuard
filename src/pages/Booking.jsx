@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { CheckCircle2, Wallet, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Wallet, ShieldCheck, Coins } from 'lucide-react';
 import { api, formatKRW } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n } from '../i18n.jsx';
@@ -15,6 +15,8 @@ export default function Booking() {
   const [done, setDone] = useState(null);
   const [error, setError] = useState('');
   const [agree, setAgree] = useState(false);
+  const [deduct, setDeduct] = useState(null);
+  const [pointsUsed, setPointsUsed] = useState(0);
   const [form, setForm] = useState({
     date: location.state?.date || new Date(Date.now() + 864e5).toISOString().slice(0, 10),
     time: location.state?.time || '20:00',
@@ -33,11 +35,26 @@ export default function Booking() {
   const p = localizedPlace(place, locale);
   const pkg = p?.packages.find((x) => x.id === form.packageId) || p?.packages[0];
 
+  // 登录用户按所选套餐查询本单可用的积分抵扣额度
+  useEffect(() => {
+    if (!user || !pkg?.price) { setDeduct(null); setPointsUsed(0); return; }
+    let alive = true;
+    api.deductInfo(pkg.price).then((info) => {
+      if (!alive) return;
+      setDeduct(info);
+      setPointsUsed((cur) => Math.min(cur, info.maxPoints || 0));
+    }).catch(() => { if (alive) setDeduct(null); });
+    return () => { alive = false; };
+  }, [user, pkg?.price]);
+
+  const discount = deduct ? Math.floor(pointsUsed * (deduct.rate || 100) / 100) : 0;
+  const payable = Math.max(0, (pkg?.price || 0) - discount);
+
   const submit = async (e) => {
     e.preventDefault();
     if (!agree) { setError(t('booking.submitError')); return; }
     try {
-      const booking = await api.createBooking({ ...form, placeId: id, userId: user?.id });
+      const booking = await api.createBooking({ ...form, placeId: id, userId: user?.id, pointsUsed });
       setDone(booking); setError('');
     } catch (err) { setError(err.message); }
   };
@@ -55,7 +72,8 @@ export default function Booking() {
           <div className="summary-row"><span>{t('booking.place')}</span><strong>{p.name}</strong></div>
           <div className="summary-row"><span>{t('booking.date')} / {t('booking.time')}</span><strong>{done.date} {done.time}</strong></div>
           <div className="summary-row"><span>{t('detail.people')} / {t('booking.pkg')}</span><strong>{done.people} {t('common.people')} · {t('booking.pkg')}</strong></div>
-          <div className="summary-row total"><span>{t('booking.total')}</span><span>{formatKRW(done.price)}</span></div>
+          <div className="summary-row total"><span>{done.discount > 0 ? t('booking.payable') : t('booking.total')}</span><span>{formatKRW(done.discount > 0 ? done.payable : done.price)}</span></div>
+          {done.discount > 0 && <div className="summary-row"><span>{t('booking.deductAmount')}</span><span>-{formatKRW(done.discount)}（{done.pointsUsed} P）</span></div>}
         </div>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
           <Link to="/my-bookings" className="btn btn-primary">{t('booking.goMy')}</Link>
@@ -112,8 +130,41 @@ export default function Booking() {
               <h4><Wallet size={15} style={{ display: 'inline', verticalAlign: -3, marginRight: 5 }} />{t('booking.fee')}</h4>
               <div className="summary-row"><span>{pkg.name}</span><span>{formatKRW(pkg.price)}</span></div>
               <div className="summary-row"><span>{pkg.duration} · {pkg.capacity}</span><span>{t('common.from')}</span></div>
-              <div className="summary-row total"><span>{t('booking.total')}</span><span>{formatKRW(pkg.price)}</span></div>
+              {discount > 0 && <div className="summary-row" style={{ color: 'var(--violet)' }}><span>{t('booking.deductAmount')}</span><span>-{formatKRW(discount)}</span></div>}
+              <div className="summary-row total"><span>{discount > 0 ? t('booking.payable') : t('booking.total')}</span><span>{formatKRW(payable)}</span></div>
             </div>}
+            {user && deduct && deduct.maxPoints > 0 && (
+              <div className="summary-box deduct-box">
+                <h4><Coins size={15} style={{ display: 'inline', verticalAlign: -3, marginRight: 5 }} />{t('booking.deductTitle')}</h4>
+                <div className="summary-row"><span>{t('booking.deductAvailable')}</span><strong>{deduct.available.toLocaleString()} P</strong></div>
+                <div className="summary-row"><span>{t('booking.deductMax')}（{deduct.level} {deduct.percent}%）</span><strong>{deduct.maxPoints.toLocaleString()} P</strong></div>
+                <div className="form-group" style={{ marginTop: 10 }}>
+                  <label>{t('booking.deductUse')}</label>
+                  <input
+                    className="input"
+                    type="number"
+                    min="0"
+                    max={deduct.maxPoints}
+                    step="100"
+                    value={pointsUsed}
+                    onChange={(e) => setPointsUsed(Math.max(0, Math.min(deduct.maxPoints, Number(e.target.value) || 0)))}
+                  />
+                  <input
+                    type="range"
+                    min="0"
+                    max={deduct.maxPoints}
+                    step="100"
+                    value={pointsUsed}
+                    onChange={(e) => setPointsUsed(Number(e.target.value) || 0)}
+                    style={{ width: '100%', marginTop: 8 }}
+                  />
+                  <p className="ops-field-hint">{t('booking.deductHint')}</p>
+                </div>
+              </div>
+            )}
+            {user && deduct && deduct.maxPoints <= 0 && deduct.available > 0 && (
+              <p className="ops-field-hint" style={{ marginBottom: 12 }}>{t('booking.deductLogin')}</p>
+            )}
             <label className="checkbox-row"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
               <span>{t('booking.agree')}</span>
             </label>
