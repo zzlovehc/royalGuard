@@ -723,15 +723,16 @@ app.delete('/api/support/conversations/:id', (req, res) => {
 });
 
 app.get('/api/places', (req, res) => {
-  const { q = '', category = '', district = '', late = '', sort = 'recommend' } = req.query;
+  const { q = '', category = '', district = '', region = '', late = '', sort = 'recommend' } = req.query;
   let list = store.db.places.filter((p) => p.status === 'active');
   if (category) list = list.filter((p) => p.category === category);
   if (district) list = list.filter((p) => p.district.includes(String(district)));
+  if (region) list = list.filter((p) => p.region === String(region));
   if (late === '1') list = list.filter((p) => p.lateNight);
   if (q) {
     const k = String(q).toLowerCase();
     list = list.filter((p) =>
-      [p.name, p.nameKo, p.summary, p.district, ...p.tags].join(' ').toLowerCase().includes(k)
+      [p.name, p.nameKo, p.summary, p.district, p.region, ...p.tags].join(' ').toLowerCase().includes(k)
     );
   }
   if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
@@ -1971,7 +1972,7 @@ function normalizePackages(value, fallbackPrice = 0) {
 
 function applyPlaceFields(target, body, creating = false) {
   const data = body || {};
-  ['name', 'nameKo', 'category', 'district', 'address', 'summary', 'hours'].forEach((key) => {
+  ['name', 'nameKo', 'category', 'district', 'region', 'address', 'summary', 'hours'].forEach((key) => {
     if (data[key] !== undefined) target[key] = String(data[key]).trim();
   });
   if (creating) {
@@ -2024,7 +2025,7 @@ app.post('/api/admin/places', auth, admin, (req, res) => {
     return fail(res, 400, '请填写昵称和游戏分类');
   }
   const place = applyPlaceFields({
-    nameKo: '', district: '韩服', address: '', summary: '', description: [], images: [],
+    nameKo: '', district: '韩服', region: '韩国--首尔', address: '', summary: '', description: [], images: [],
     priceFrom: 0, hours: '', lateNight: false, features: [], packages: [], notices: [], badges: [],
     featured: false, status: 'active',
   }, body, true);

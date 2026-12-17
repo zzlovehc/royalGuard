@@ -143,7 +143,8 @@
           "x": 50,
           "y": 50
         }
-      ]
+      ],
+      "region": "韩国--首尔"
     },
     {
       "id": "deer-king",
@@ -247,7 +248,8 @@
       "featured": true,
       "badges": [
         "hot"
-      ]
+      ],
+      "region": "韩国--京畿道"
     },
     {
       "id": "mina-pubg",
@@ -351,7 +353,8 @@
       "featured": true,
       "badges": [
         "hot"
-      ]
+      ],
+      "region": "韩国--釜山"
     },
     {
       "id": "xingye-genshin",
@@ -467,7 +470,8 @@
           "y": 50
         }
       ],
-      "status": "active"
+      "status": "active",
+      "region": "韩国--仁川"
     },
     {
       "id": "yuki-valorant",
@@ -583,7 +587,8 @@
           "y": 50
         }
       ],
-      "status": "active"
+      "status": "active",
+      "region": "韩国--首尔"
     },
     {
       "id": "nai-ow",
@@ -696,7 +701,8 @@
           "y": 50
         }
       ],
-      "status": "active"
+      "status": "active",
+      "region": "韩国--大田"
     },
     {
       "id": "ali-lol",
@@ -812,7 +818,8 @@
           "y": 50
         }
       ],
-      "status": "active"
+      "status": "active",
+      "region": "韩国--京畿道"
     },
     {
       "id": "mili-king",
@@ -927,7 +934,8 @@
           "x": 50,
           "y": 50
         }
-      ]
+      ],
+      "region": "韩国--光州"
     }
   ],
   "guides": [

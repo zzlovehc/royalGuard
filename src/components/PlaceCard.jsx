@@ -6,6 +6,7 @@ import { localizedPlace } from '../placeI18n.js';
 import { useSite } from '../context/SiteContext.jsx';
 import ImageWatermark from './ImageWatermark.jsx';
 import { imageSettingAt } from '../imageDisplay.js';
+import { regionLabel } from '../regions.js';
 
 export default function PlaceCard({ place, badge }) {
   const { t, lx, locale } = useI18n();
@@ -36,7 +37,7 @@ export default function PlaceCard({ place, badge }) {
         </div>}
       </div>
       <div className="place-body">
-        <div className="place-cat">{lx(catCfg?.label, t(`category.${p.category}`))} · {p.district}</div>
+        <div className="place-cat">{lx(catCfg?.label, t(`category.${p.category}`))} · {regionLabel(p.region, lx, locale) || p.district}</div>
         <h3>{p.name}</h3>
         <p className="place-summary">{p.summary}</p>
         <div className="tag-row">
@@ -52,7 +53,7 @@ export default function PlaceCard({ place, badge }) {
 }
 
 export function CompactPlace({ place }) {
-  const { t, locale } = useI18n();
+  const { t, lx, locale } = useI18n();
   const p = localizedPlace(place, locale);
   const setting = imageSettingAt(place.imageSettings, 0);
   return (
@@ -60,7 +61,7 @@ export function CompactPlace({ place }) {
       <img src={p.images?.[0]} alt={p.name} style={{ objectPosition: `${setting.x}% ${setting.y}%` }} />
       <div>
         <h4>{p.name}</h4>
-        <p><MapPin size={12} style={{ display: 'inline', verticalAlign: -2 }} /> {p.district} · {formatKRW(p.priceFrom)} {t('common.from')}</p>
+        <p><MapPin size={12} style={{ display: 'inline', verticalAlign: -2 }} /> {regionLabel(p.region, lx, locale) || p.district} · {formatKRW(p.priceFrom)} {t('common.from')}</p>
         <p><Clock3 size={12} style={{ display: 'inline', verticalAlign: -2 }} /> {p.hours}</p>
       </div>
     </Link>

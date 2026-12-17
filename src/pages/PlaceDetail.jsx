@@ -8,6 +8,7 @@ import { api, formatKRW } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n } from '../i18n.jsx';
 import { localizedPlace } from '../placeI18n.js';
+import { regionLabel } from '../regions.js';
 import { useSite } from '../context/SiteContext.jsx';
 import PlaceCard from '../components/PlaceCard.jsx';
 import GalleryCarousel from '../components/GalleryCarousel.jsx';
@@ -69,6 +70,7 @@ export default function PlaceDetail() {
               </div>
               <div className="meta-list">
                 <div className="meta-item"><Star /> <strong>{place.rating.toFixed(1)}</strong> · {place.reviewCount} {t('detail.reviews')}</div>
+                <div className="meta-item"><MapPin /> {regionLabel(place.region, lx, locale) || place.district}</div>
                 <div className="meta-item"><MapPin /> {place.address}</div>
                 <div className="meta-item"><Clock3 /> {t('detail.hours')}：{place.hours}{place.lateNight ? ` · ${t('home.openLate')}` : ''}</div>
                 <div className="meta-item"><ShieldCheck /> {t('hero.meta1')} · {t('common.bookings')}</div>

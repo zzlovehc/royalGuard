@@ -476,8 +476,15 @@ if (!db.supportConversations) { db.supportConversations = []; migrated = true; }
 if (!db.siteMenus) { db.siteMenus = defaultSiteMenus(); migrated = true; }
 if (!db.placeBadges) { db.placeBadges = defaultPlaceBadges(); migrated = true; }
 if (Array.isArray(db.places)) {
+  // 地区升级：按 id 给陪玩师补「韩国--城市名」所属地区（新数据由 applyPlaceFields 默认值处理）
+  const regionById = {
+    'luna-lol': '韩国--首尔', 'deer-king': '韩国--京畿道', 'mina-pubg': '韩国--釜山',
+    'xingye-genshin': '韩国--仁川', 'yuki-valorant': '韩国--首尔', 'nai-ow': '韩国--大田',
+    'ali-lol': '韩国--京畿道', 'mili-king': '韩国--光州',
+  };
   db.places.forEach((p, i) => {
     if (!Array.isArray(p.badges)) { db.places[i] = withDefaultBadges(p); migrated = true; }
+    if (!p.region) { p.region = regionById[p.id] || '韩国--首尔'; migrated = true; }
   });
 }
 if (!db.pointLogs) { db.pointLogs = initialPointLogs; migrated = true; }

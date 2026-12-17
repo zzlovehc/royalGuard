@@ -3,6 +3,7 @@ import { X, Plus, Trash2, Image as ImageIcon, UploadCloud, ArrowLeft, ArrowRight
 import { useI18n } from '../i18n.jsx';
 import { adminApi } from '../adminApi.js';
 import { imageSettingAt } from '../imageDisplay.js';
+import { KOREA_REGIONS } from '../regions.js';
 
 const CATEGORIES = ['lol', 'king', 'pubg', 'genshin', 'valorant', 'overwatch'];
 const DISTRICTS = ['kr', 'cn', 'asia', 'global'];
@@ -11,7 +12,7 @@ const defaultPackage = () => ({ id: '', name: '', price: '', duration: '', capac
 
 export function emptyPlaceDraft() {
   return {
-    name: '', nameKo: '', category: 'lol', district: 'kr', address: '', summary: '',
+    name: '', nameKo: '', category: 'lol', district: 'kr', region: '韩国--首尔', address: '', summary: '',
     hours: '', rating: '5', reviewCount: '0', priceFrom: '',
     tags: [], features: [], description: [], notices: [], images: [], imageSettings: [], badges: [],
     packages: [defaultPackage()],
@@ -28,6 +29,7 @@ function toDraft(place) {
     nameKo: place.nameKo || '',
     category: place.category || 'lol',
     district: place.district || 'kr',
+    region: place.region || '韩国--首尔',
     address: place.address || '',
     summary: place.summary || '',
     hours: place.hours || '',
@@ -155,8 +157,8 @@ function ImageAdjustModal({ url, setting, onSave, onClose }) {
             </div>
           </div>
           <div className="pf-adjust-previews">
-            {renderPreview('2 / 1', t('admin.pfAdjustDetail'), 'detail')}
-            {renderPreview('4 / 3', t('admin.pfAdjustCard'), 'card')}
+            {renderPreview('3 / 4', t('admin.pfAdjustDetail'), 'detail')}
+            {renderPreview('3 / 4', t('admin.pfAdjustCard'), 'card')}
           </div>
           <div className="pf-adjust-sliders">
             <label>
@@ -370,7 +372,15 @@ export default function AdminPlaceForm({ place, onSave, onClose }) {
                   </select>
                 </div>
               </div>
-              <div className="form-group"><label>{t('admin.fAddress')}</label><input className="input" value={draft.address} onChange={(e) => set('address', e.target.value)} placeholder={t('admin.pfAddressPlaceholder')} /></div>
+              <div className="form-row">
+                <div className="form-group"><label>{t('admin.fRegion')}</label>
+                  <select className="select-input wide" value={draft.region} onChange={(e) => set('region', e.target.value)}>
+                    {KOREA_REGIONS.map((r) => <option key={r.value} value={r.value}>{lx(r.label, r.label.zh)}</option>)}
+                  </select>
+                  <small>{t('admin.fRegionHint')}</small>
+                </div>
+                <div className="form-group"><label>{t('admin.fAddress')}</label><input className="input" value={draft.address} onChange={(e) => set('address', e.target.value)} placeholder={t('admin.pfAddressPlaceholder')} /></div>
+              </div>
               <div className="form-group"><label>{t('admin.fSummary')}</label><textarea className="textarea" rows={2} value={draft.summary} onChange={(e) => set('summary', e.target.value)} /></div>
               <div className="form-row">
                 <div className="form-group"><label>{t('admin.fHours')}</label><input className="input" value={draft.hours} onChange={(e) => set('hours', e.target.value)} placeholder="12:00 - 24:00" /></div>

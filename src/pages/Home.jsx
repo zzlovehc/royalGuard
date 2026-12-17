@@ -7,6 +7,7 @@ import {
 import { api } from '../api.js';
 import { useI18n } from '../i18n.jsx';
 import { useSite } from '../context/SiteContext.jsx';
+import { KOREA_REGIONS } from '../regions.js';
 import PlaceCard from '../components/PlaceCard.jsx';
 import PromoVideo from '../components/PromoVideo.jsx';
 import HeroBanner from '../components/HeroBanner.jsx';
@@ -26,7 +27,7 @@ export default function Home() {
   const { data: siteData } = useSite();
   const [places, setPlaces] = useState([]);
   const [active, setActive] = useState('all');
-  const [form, setForm] = useState({ q: '', district: '', category: '' });
+  const [form, setForm] = useState({ q: '', district: '', region: '', category: '' });
   const [showAllLate, setShowAllLate] = useState(false);
 
   const data = siteData || { categories: [], guides: [], siteMenus: { sections: [] }, stats: {} };
@@ -59,6 +60,7 @@ export default function Home() {
     const qs = new URLSearchParams();
     if (form.q) qs.set('q', form.q);
     if (form.district) qs.set('district', form.district);
+    if (form.region) qs.set('region', form.region);
     if (form.category) qs.set('category', form.category);
     navigate(`/places${qs.toString() ? `?${qs}` : ''}`);
   };
@@ -74,6 +76,10 @@ export default function Home() {
             <label className="search-field"><MapPin /><select value={form.district} onChange={(e) => setForm({ ...form, district: e.target.value })}>
               <option value="">{t('hero.allAreas')}</option>
               {districts.map((d) => <option key={d.value} value={d.value}>{t(`district.${d.key}`)}</option>)}
+            </select></label>
+            <label className="search-field"><MapPin /><select value={form.region} onChange={(e) => setForm({ ...form, region: e.target.value })}>
+              <option value="">{t('hero.allRegions')}</option>
+              {KOREA_REGIONS.map((r) => <option key={r.value} value={r.value}>{lx(r.label, r.label.zh)}</option>)}
             </select></label>
             <label className="search-field"><Grid2X2 /><select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
               <option value="">{t('hero.allTypes')}</option>

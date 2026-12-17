@@ -4,6 +4,7 @@ import { Search, SlidersHorizontal, Gamepad2, Shield, Crown, Target, Sparkles, C
 import { api } from '../api.js';
 import { useI18n } from '../i18n.jsx';
 import PlaceCard from '../components/PlaceCard.jsx';
+import { KOREA_REGIONS } from '../regions.js';
 
 const categoryIcons = { shield: Shield, crown: Crown, target: Target, sparkles: Sparkles, crosshair: Crosshair, gamepad: Gamepad2 };
 
@@ -79,6 +80,10 @@ export default function Places() {
               <button className={`chip ${params.get('late') === '1' ? 'active' : ''}`} onClick={() => setFilter('late', params.get('late') === '1' ? '' : '1')}>
                 <Clock /> {t('places.late')}
               </button>
+              <select className="select-input" value={params.get('region') || ''} onChange={(e) => setFilter('region', e.target.value)} aria-label={t('places.region')}>
+                <option value="">{t('places.allRegions')}</option>
+                {KOREA_REGIONS.map((r) => <option key={r.value} value={r.value}>{lx(r.label, r.label.zh)}</option>)}
+              </select>
             </div>
             <select className="select-input" value={params.get('sort') || 'recommend'} onChange={(e) => setFilter('sort', e.target.value)}>
               <option value="recommend">{t('places.recommend')}</option>
