@@ -1,25 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  Search, MapPin, Grid2X2, ChevronRight, Shield, Crown, Target,
-  Sparkles, Crosshair, Gamepad2, ArrowRight, Globe2, Mic2,
+  Search, MapPin, Grid2X2, ChevronRight, Shield, ArrowRight, Globe2, Mic2,
 } from 'lucide-react';
 import { api } from '../api.js';
 import { useI18n } from '../i18n.jsx';
 import { useSite } from '../context/SiteContext.jsx';
-import { KOREA_REGIONS } from '../regions.js';
+import { KOREA_REGIONS, regionLabel } from '../regions.js';
 import PlaceCard from '../components/PlaceCard.jsx';
 import PromoVideo from '../components/PromoVideo.jsx';
 import HeroBanner from '../components/HeroBanner.jsx';
 
-const iconMap = { shield: Shield, crown: Crown, target: Target, sparkles: Sparkles, crosshair: Crosshair, gamepad: Gamepad2 };
 const guideIcons = { globe: Globe2, map: MapPin, building: Grid2X2, shield: Shield, mic: Mic2 };
-const districts = [
-  { value: '韩服', key: 'kr' },
-  { value: '国服', key: 'cn' },
-  { value: '亚服', key: 'asia' },
-  { value: '国际服', key: 'global' },
-];
 
 export default function Home() {
   const navigate = useNavigate();
@@ -27,7 +19,7 @@ export default function Home() {
   const { data: siteData } = useSite();
   const [places, setPlaces] = useState([]);
   const [active, setActive] = useState('all');
-  const [form, setForm] = useState({ q: '', district: '', region: '', category: '' });
+  const [form, setForm] = useState({ q: '' });
   const [showAllLate, setShowAllLate] = useState(false);
 
   const data = siteData || { categories: [], guides: [], siteMenus: { sections: [] }, stats: {} };
@@ -47,11 +39,14 @@ export default function Home() {
 
   const counts = useMemo(() => {
     const result = { all: places.length };
-    data.categories.forEach((c) => { result[c.id] = places.filter((p) => p.category === c.id).length; });
+    KOREA_REGIONS.forEach((r) => { result[r.value] = places.filter((p) => p.region === r.value).length; });
     return result;
-  }, [places, data.categories]);
+  }, [places]);
 
-  const filtered = useMemo(() => active === 'all' ? places : places.filter((p) => p.category === active), [places, active]);
+  // 只展示已有陪玩师数据的城市 tab，保持 KOREA_REGIONS 的定义顺序
+  const regionTabs = useMemo(() => KOREA_REGIONS.filter((r) => counts[r.value] > 0), [counts]);
+
+  const filtered = useMemo(() => active === 'all' ? places : places.filter((p) => p.region === active), [places, active]);
 
   const late = places.filter((p) => p.lateNight);
 
@@ -59,9 +54,7 @@ export default function Home() {
     e.preventDefault();
     const qs = new URLSearchParams();
     if (form.q) qs.set('q', form.q);
-    if (form.district) qs.set('district', form.district);
-    if (form.region) qs.set('region', form.region);
-    if (form.category) qs.set('category', form.category);
+    if (active !== 'all') qs.set('region', active);
     navigate(`/places${qs.toString() ? `?${qs}` : ''}`);
   };
 
@@ -73,18 +66,6 @@ export default function Home() {
           <HeroBanner places={places} />
           <form className="hero-search" onSubmit={submitSearch}>
             <label className="search-field"><Search /><input value={form.q} onChange={(e) => setForm({ ...form, q: e.target.value })} placeholder={t('hero.searchPlaceholder')} /></label>
-            <label className="search-field"><MapPin /><select value={form.district} onChange={(e) => setForm({ ...form, district: e.target.value })}>
-              <option value="">{t('hero.allAreas')}</option>
-              {districts.map((d) => <option key={d.value} value={d.value}>{t(`district.${d.key}`)}</option>)}
-            </select></label>
-            <label className="search-field"><MapPin /><select value={form.region} onChange={(e) => setForm({ ...form, region: e.target.value })}>
-              <option value="">{t('hero.allRegions')}</option>
-              {KOREA_REGIONS.map((r) => <option key={r.value} value={r.value}>{lx(r.label, r.label.zh)}</option>)}
-            </select></label>
-            <label className="search-field"><Grid2X2 /><select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
-              <option value="">{t('hero.allTypes')}</option>
-              {data.categories.map((c) => <option key={c.id} value={c.id}>{lx(c.label, t(`category.${c.id}`))}</option>)}
-            </select></label>
             <button className="btn btn-primary" type="submit">{t('hero.searchBtn')}</button>
           </form>
         </div>
@@ -97,13 +78,12 @@ export default function Home() {
             <span className="gc-name">{t('home.all')}</span>
             <span className="gc-count">{counts.all}</span>
           </button>
-          {data.categories.map((c) => {
-            const Icon = iconMap[c.icon] || Grid2X2;
+          {regionTabs.map((r) => {
             return (
-              <button key={c.id} className={`game-cat ${active === c.id ? 'active' : ''}`} onClick={() => setActive(c.id)}>
-                <span className="gc-icon"><Icon /></span>
-                <span className="gc-name">{lx(c.short, t(`category.short.${c.id}`))}</span>
-                <span className="gc-count">{counts[c.id] || 0}</span>
+              <button key={r.value} className={`game-cat ${active === r.value ? 'active' : ''}`} onClick={() => setActive(r.value)}>
+                <span className="gc-icon"><MapPin /></span>
+                <span className="gc-name">{regionLabel(r.value, lx)}</span>
+                <span className="gc-count">{counts[r.value] || 0}</span>
               </button>
             );
           })}
@@ -112,8 +92,8 @@ export default function Home() {
 
       {sectionVisible('popular') && <section className="section container" style={{ paddingTop: 10 }}>
         <div className="section-head">
-          <div><h2>{active === 'all' ? t('home.popularTitle') : `${lx(data.categories.find(c=>c.id===active)?.label, t(`category.${active}`))} · ${t('home.popularTitle')}`}</h2><p>{t('home.popularSub')}</p></div>
-          <Link to={`/places${active !== 'all' ? `?category=${active}` : ''}`} className="link">{t('common.seeAll')} <ChevronRight /></Link>
+          <div><h2>{active === 'all' ? t('home.popularTitle') : `${regionLabel(active, lx)} · ${t('home.popularTitle')}`}</h2><p>{t('home.popularSub')}</p></div>
+          <Link to={`/places${active !== 'all' ? `?region=${encodeURIComponent(active)}` : ''}`} className="link">{t('common.seeAll')} <ChevronRight /></Link>
         </div>
         <div className="card-grid">
           {filtered.slice(0, 4).map((p) => <PlaceCard key={p.id} place={p} badge={p.featured ? t('home.hot') : undefined} />)}
