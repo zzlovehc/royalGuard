@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CalendarCheck, Store, MessageSquare, Clapperboard, LogOut, ExternalLink, Users, Headset, Menu, Tag, Image as ImageIcon, Gift, Crown, Coins, Ticket, ShoppingBag, PackageCheck, Smartphone } from 'lucide-react';
+import { CalendarCheck, Store, MessageSquare, Clapperboard, LogOut, ExternalLink, Users, Headset, Menu, Tag, Image as ImageIcon, Gift, Crown, Coins, Ticket, ShoppingBag, PackageCheck, Smartphone, CircleDollarSign } from 'lucide-react';
 import { adminApi, clearAdminSession, getAdminUser } from '../adminApi.js';
 import { useI18n, locales } from '../i18n.jsx';
 import AdminLogin from './AdminLogin.jsx';
@@ -20,6 +20,7 @@ const TABS = [
   { id: 'mall-products', icon: ShoppingBag, key: 'tabMallProducts', child: true },
   { id: 'mall-redemptions', icon: PackageCheck, key: 'tabMallRedemptions', child: true },
   { id: 'banner', icon: ImageIcon, key: 'tabBanner' },
+  { id: 'currencies', icon: CircleDollarSign, key: 'tabCurrencies' },
   { id: 'app-download', icon: Smartphone, key: 'tabAppDownload' },
   { id: 'promo', icon: Clapperboard, key: 'tabPromo' },
   { id: 'menus', icon: Menu, key: 'tabMenus' },

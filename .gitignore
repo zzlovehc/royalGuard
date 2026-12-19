@@ -9,6 +9,7 @@ dist/
 
 # 本地测试/调试目录
 .chrome-banner-test/
+.logo-design/
 _*.mjs
 _*.png
 *.log

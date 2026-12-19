@@ -4,12 +4,13 @@ import {
   ArrowLeft, Star, MapPin, Clock3, ShieldCheck, Check, AlertCircle, CalendarDays,
   UsersRound, Send, ChevronRight,
 } from 'lucide-react';
-import { api, formatKRW } from '../api.js';
+import { api } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n } from '../i18n.jsx';
 import { localizedPlace } from '../placeI18n.js';
 import { regionLabel } from '../regions.js';
 import { useSite } from '../context/SiteContext.jsx';
+import { useCurrency } from '../context/CurrencyContext.jsx';
 import PlaceCard from '../components/PlaceCard.jsx';
 import GalleryCarousel from '../components/GalleryCarousel.jsx';
 
@@ -19,6 +20,7 @@ export default function PlaceDetail() {
   const { user } = useAuth();
   const { t, lx, locale } = useI18n();
   const { data: siteData } = useSite();
+  const { format } = useCurrency();
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [selected, setSelected] = useState(0);
@@ -92,7 +94,7 @@ export default function PlaceDetail() {
                       <div className="meta">{p.duration} · {p.capacity}</div>
                       <ul>{p.includes.map((x) => <li key={x}><Check /> {x}</li>)}</ul>
                     </div>
-                    <div className="package-price"><strong>{formatKRW(p.price)}</strong><small>{t('detail.perSet')}</small></div>
+                    <div className="package-price"><strong>{format(p.price, p.prices)}</strong><small>{t('detail.perSet')}</small></div>
                   </div>
                 ))}
               </div>
@@ -125,7 +127,7 @@ export default function PlaceDetail() {
 
           <aside className="booking-box">
             <div className="panel">
-              <div className="price-row"><strong>{formatKRW(pkg.price)}</strong><span>{t('common.from')} / {pkg.name}</span></div>
+              <div className="price-row"><strong>{format(pkg.price, pkg.prices)}</strong><span>{t('common.from')} / {pkg.name}</span></div>
               <div className="form-group"><label>{t('detail.date')}</label><input className="input" type="date" min={new Date().toISOString().slice(0, 10)} value={date} onChange={(e) => setDate(e.target.value)} /></div>
               <div className="form-row">
                 <div className="form-group"><label>{t('detail.time')}</label>
@@ -138,7 +140,7 @@ export default function PlaceDetail() {
               <div className="form-group">
                 <label>{t('detail.selectPackage')}</label>
                 <select className="select-input wide" value={selected} onChange={(e) => setSelected(Number(e.target.value))}>
-                  {place.packages.map((p, i) => <option key={p.id} value={i}>{p.name} · {formatKRW(p.price)}</option>)}
+                  {place.packages.map((p, i) => <option key={p.id} value={i}>{p.name} · {format(p.price, p.prices)}</option>)}
                 </select>
               </div>
               <button className="btn btn-primary btn-block" onClick={() => navigate(`/book/${place.id}`, { state: { date, time, people, packageId: pkg.id } })}>

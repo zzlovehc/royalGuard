@@ -8,12 +8,14 @@ import { KOREA_REGIONS } from '../regions.js';
 const CATEGORIES = ['lol', 'king', 'pubg', 'genshin', 'valorant', 'overwatch'];
 const DISTRICTS = ['kr', 'cn', 'asia', 'global'];
 
-const defaultPackage = () => ({ id: '', name: '', price: '', duration: '', capacity: '', includesText: '', note: '' });
+const defaultPackage = () => ({ id: '', name: '', price: '', prices: {}, duration: '', capacity: '', includesText: '', note: '' });
+// 把多币种价格对象转成 draft 里的字符串映射，便于输入
+const pricesToDraft = (prices) => (prices && typeof prices === 'object' ? prices : {});
 
 export function emptyPlaceDraft() {
   return {
     name: '', nameKo: '', category: 'lol', district: 'kr', region: '韩国--首尔', address: '', summary: '',
-    hours: '', rating: '5', reviewCount: '0', priceFrom: '',
+    hours: '', rating: '5', reviewCount: '0', priceFrom: '', priceFromPrices: {},
     tags: [], features: [], description: [], notices: [], images: [], imageSettings: [], badges: [],
     packages: [defaultPackage()],
     lateNight: false, featured: false, status: 'active',
@@ -36,6 +38,7 @@ function toDraft(place) {
     rating: String(place.rating ?? 5),
     reviewCount: String(place.reviewCount ?? 0),
     priceFrom: String(place.priceFrom ?? ''),
+    priceFromPrices: pricesToDraft(place.priceFromPrices),
     tags: list(place.tags),
     features: list(place.features),
     description: list(place.description),
@@ -45,6 +48,7 @@ function toDraft(place) {
     badges: list(place.badges),
     packages: (place.packages || []).map((p) => ({
       id: p.id || '', name: p.name || '', price: String(p.price ?? ''),
+      prices: pricesToDraft(p.prices),
       duration: p.duration || '', capacity: p.capacity || '',
       includesText: (p.includes || []).join(', '), note: p.note || '',
     })),
@@ -300,9 +304,11 @@ export default function AdminPlaceForm({ place, onSave, onClose }) {
   const [draft, setDraft] = useState(() => toDraft(place));
   const [error, setError] = useState('');
   const [badgeOptions, setBadgeOptions] = useState([]);
+  const [currencies, setCurrencies] = useState([]);
 
   useEffect(() => {
     adminApi.badges().then((list) => setBadgeOptions(list.filter((b) => b.visible !== false))).catch(() => {});
+    adminApi.currency().then((cfg) => setCurrencies((cfg?.currencies || []).filter((c) => c.visible !== false))).catch(() => {});
   }, []);
 
   const toggleBadge = (id) => setDraft((prev) => ({
@@ -313,6 +319,16 @@ export default function AdminPlaceForm({ place, onSave, onClose }) {
   const setPackage = (index, key, value) => setDraft((prev) => ({
     ...prev,
     packages: prev.packages.map((p, i) => (i === index ? { ...p, [key]: value } : p)),
+  }));
+  const setPrice = (key, code, value) => setDraft((prev) => ({
+    ...prev,
+    [key]: { ...(prev[key] || {}), [code]: value },
+  }));
+  const setPackagePrice = (index, code, value) => setDraft((prev) => ({
+    ...prev,
+    packages: prev.packages.map((p, i) => (i === index
+      ? { ...p, prices: { ...(p.prices || {}), [code]: value } }
+      : p)),
   }));
   const addPackage = () => setDraft((prev) => ({ ...prev, packages: [...prev.packages, defaultPackage()] }));
   const removePackage = (index) => setDraft((prev) => ({
@@ -328,12 +344,14 @@ export default function AdminPlaceForm({ place, onSave, onClose }) {
       rating: Number(draft.rating) || 0,
       reviewCount: Number(draft.reviewCount) || 0,
       priceFrom: Number(draft.priceFrom) || 0,
+      priceFromPrices: draft.priceFromPrices,
       packages: draft.packages
         .filter((p) => p.name.trim())
         .map((p, i) => ({
           id: p.id.trim() || `p${i + 1}`,
           name: p.name.trim(),
           price: Number(p.price) || 0,
+          prices: p.prices || {},
           duration: p.duration.trim(),
           capacity: p.capacity.trim(),
           includes: p.includesText,
@@ -386,6 +404,17 @@ export default function AdminPlaceForm({ place, onSave, onClose }) {
                 <div className="form-group"><label>{t('admin.fHours')}</label><input className="input" value={draft.hours} onChange={(e) => set('hours', e.target.value)} placeholder="12:00 - 24:00" /></div>
                 <div className="form-group"><label>{t('admin.fPrice')}</label><input className="input" type="number" min="0" value={draft.priceFrom} onChange={(e) => set('priceFrom', e.target.value)} /><small>{t('admin.pfPriceHint')}</small></div>
               </div>
+              {currencies.length > 1 && <div className="pf-multi-price">
+                <label className="pf-label">{t('admin.pfMultiPriceHint')}</label>
+                <div className="pf-multi-grid">
+                  {currencies.map((c) => (
+                    <label key={c.code} className="pf-multi-item">
+                      <span className="pf-multi-code">{c.symbol} {c.code}</span>
+                      <input className="input" type="number" min="0" step={c.decimals ? '0.01' : '1'} placeholder={t('admin.pfAutoRate')} value={draft.priceFromPrices?.[c.code] ?? ''} onChange={(e) => setPrice('priceFromPrices', c.code, e.target.value)} />
+                    </label>
+                  ))}
+                </div>
+              </div>}
               <div className="form-row">
                 <div className="form-group"><label>{t('admin.thRating')}</label><input className="input" type="number" min="0" max="5" step="0.1" value={draft.rating} onChange={(e) => set('rating', e.target.value)} /></div>
                 <div className="form-group"><label>{t('admin.pfReviewCount')}</label><input className="input" type="number" min="0" value={draft.reviewCount} onChange={(e) => set('reviewCount', e.target.value)} /></div>
@@ -444,6 +473,17 @@ export default function AdminPlaceForm({ place, onSave, onClose }) {
                     <div className="form-group"><label>{t('admin.pfPkgName')}</label><input className="input" value={p.name} onChange={(e) => setPackage(index, 'name', e.target.value)} placeholder={t('admin.pfPkgNamePlaceholder')} /></div>
                     <div className="form-group"><label>{t('admin.fPrice')}</label><input className="input" type="number" min="0" value={p.price} onChange={(e) => setPackage(index, 'price', e.target.value)} /></div>
                   </div>
+                  {currencies.length > 1 && <div className="pf-multi-price">
+                    <label className="pf-label">{t('admin.pfMultiPriceHint')}</label>
+                    <div className="pf-multi-grid">
+                      {currencies.map((c) => (
+                        <label key={c.code} className="pf-multi-item">
+                          <span className="pf-multi-code">{c.symbol} {c.code}</span>
+                          <input className="input" type="number" min="0" step={c.decimals ? '0.01' : '1'} placeholder={t('admin.pfAutoRate')} value={p.prices?.[c.code] ?? ''} onChange={(e) => setPackagePrice(index, c.code, e.target.value)} />
+                        </label>
+                      ))}
+                    </div>
+                  </div>}
                   <div className="form-row">
                     <div className="form-group"><label>{t('admin.pfPkgDuration')}</label><input className="input" value={p.duration} onChange={(e) => setPackage(index, 'duration', e.target.value)} placeholder="3 小时" /></div>
                     <div className="form-group"><label>{t('admin.pfPkgCapacity')}</label><input className="input" value={p.capacity} onChange={(e) => setPackage(index, 'capacity', e.target.value)} placeholder="1-2 人" /></div>

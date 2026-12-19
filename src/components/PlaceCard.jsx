@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Star, MapPin, Clock3 } from 'lucide-react';
-import { formatKRW } from '../api.js';
 import { useI18n } from '../i18n.jsx';
 import { localizedPlace } from '../placeI18n.js';
 import { useSite } from '../context/SiteContext.jsx';
+import { useCurrency } from '../context/CurrencyContext.jsx';
 import ImageWatermark from './ImageWatermark.jsx';
 import { imageSettingAt } from '../imageDisplay.js';
 import { regionLabel } from '../regions.js';
@@ -11,6 +11,7 @@ import { regionLabel } from '../regions.js';
 export default function PlaceCard({ place, badge }) {
   const { t, lx, locale } = useI18n();
   const { data } = useSite();
+  const { format } = useCurrency();
   const p = localizedPlace(place, locale);
   const catCfg = data?.categories?.find((c) => c.id === p.category);
 
@@ -45,7 +46,7 @@ export default function PlaceCard({ place, badge }) {
         </div>
         <div className="place-foot">
           <span className="rating"><Star /> {p.rating.toFixed(1)} <small>({p.reviewCount})</small></span>
-          <span className="price"><small>{t('common.from')} </small>{formatKRW(p.priceFrom)}</span>
+          <span className="price"><small>{t('common.from')} </small>{format(p.priceFrom, place.priceFromPrices)}</span>
         </div>
       </div>
     </Link>
@@ -54,6 +55,7 @@ export default function PlaceCard({ place, badge }) {
 
 export function CompactPlace({ place }) {
   const { t, lx, locale } = useI18n();
+  const { format } = useCurrency();
   const p = localizedPlace(place, locale);
   const setting = imageSettingAt(place.imageSettings, 0);
   return (
@@ -61,7 +63,7 @@ export function CompactPlace({ place }) {
       <img src={p.images?.[0]} alt={p.name} style={{ objectPosition: `${setting.x}% ${setting.y}%` }} />
       <div>
         <h4>{p.name}</h4>
-        <p><MapPin size={12} style={{ display: 'inline', verticalAlign: -2 }} /> {regionLabel(p.region, lx, locale) || p.district} · {formatKRW(p.priceFrom)} {t('common.from')}</p>
+        <p><MapPin size={12} style={{ display: 'inline', verticalAlign: -2 }} /> {regionLabel(p.region, lx, locale) || p.district} · {format(p.priceFrom, place.priceFromPrices)} {t('common.from')}</p>
         <p><Clock3 size={12} style={{ display: 'inline', verticalAlign: -2 }} /> {p.hours}</p>
       </div>
     </Link>

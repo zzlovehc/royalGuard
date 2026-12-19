@@ -17,6 +17,7 @@ import AdminPoints from '../admin/AdminPoints.jsx';
 import AdminCoupons from '../admin/AdminCoupons.jsx';
 import AdminMallProducts from '../admin/AdminMallProducts.jsx';
 import AdminMallRedemptions from '../admin/AdminMallRedemptions.jsx';
+import AdminCurrencies from '../admin/AdminCurrencies.jsx';
 
 export default function Admin({ tab }) {
   const { t } = useI18n();
@@ -70,6 +71,9 @@ export default function Admin({ tab }) {
   }
   if (activeTab === 'banner') {
     return <><AdminBanner notify={notify} />{toast && <div className="toast">{toast}</div>}</>;
+  }
+  if (activeTab === 'currencies') {
+    return <><AdminCurrencies notify={notify} />{toast && <div className="toast">{toast}</div>}</>;
   }
   if (activeTab === 'app-download') {
     return <><AdminAppDownload notify={notify} />{toast && <div className="toast">{toast}</div>}</>;

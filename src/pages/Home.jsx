@@ -74,14 +74,12 @@ export default function Home() {
       {sectionVisible('chips') && <div className="container pull-up">
         <div className="game-cats">
           <button className={`game-cat ${active === 'all' ? 'active' : ''}`} onClick={() => setActive('all')}>
-            <span className="gc-icon"><Grid2X2 /></span>
             <span className="gc-name">{t('home.all')}</span>
             <span className="gc-count">{counts.all}</span>
           </button>
           {regionTabs.map((r) => {
             return (
               <button key={r.value} className={`game-cat ${active === r.value ? 'active' : ''}`} onClick={() => setActive(r.value)}>
-                <span className="gc-icon"><MapPin /></span>
                 <span className="gc-name">{regionLabel(r.value, lx)}</span>
                 <span className="gc-count">{counts[r.value] || 0}</span>
               </button>

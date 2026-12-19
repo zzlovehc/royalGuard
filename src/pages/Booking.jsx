@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { CheckCircle2, Wallet, ShieldCheck, Coins } from 'lucide-react';
-import { api, formatKRW } from '../api.js';
+import { api } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n } from '../i18n.jsx';
 import { localizedPlace } from '../placeI18n.js';
+import { useCurrency } from '../context/CurrencyContext.jsx';
 
 export default function Booking() {
   const { id } = useParams();
   const location = useLocation();
   const { user } = useAuth();
   const { t, locale } = useI18n();
+  const { format } = useCurrency();
   const [place, setPlace] = useState(null);
   const [done, setDone] = useState(null);
   const [error, setError] = useState('');
@@ -72,8 +74,8 @@ export default function Booking() {
           <div className="summary-row"><span>{t('booking.place')}</span><strong>{p.name}</strong></div>
           <div className="summary-row"><span>{t('booking.date')} / {t('booking.time')}</span><strong>{done.date} {done.time}</strong></div>
           <div className="summary-row"><span>{t('detail.people')} / {t('booking.pkg')}</span><strong>{done.people} {t('common.people')} · {t('booking.pkg')}</strong></div>
-          <div className="summary-row total"><span>{done.discount > 0 ? t('booking.payable') : t('booking.total')}</span><span>{formatKRW(done.discount > 0 ? done.payable : done.price)}</span></div>
-          {done.discount > 0 && <div className="summary-row"><span>{t('booking.deductAmount')}</span><span>-{formatKRW(done.discount)}（{done.pointsUsed} P）</span></div>}
+          <div className="summary-row total"><span>{done.discount > 0 ? t('booking.payable') : t('booking.total')}</span><span>{format(done.discount > 0 ? done.payable : done.price)}</span></div>
+          {done.discount > 0 && <div className="summary-row"><span>{t('booking.deductAmount')}</span><span>-{format(done.discount)}（{done.pointsUsed} P）</span></div>}
         </div>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
           <Link to="/my-bookings" className="btn btn-primary">{t('booking.goMy')}</Link>
@@ -117,7 +119,7 @@ export default function Booking() {
               </div>
               <div className="form-group"><label>{t('booking.pkg')} *</label>
                 <select className="select-input wide" value={form.packageId} onChange={(e) => setForm({ ...form, packageId: e.target.value })}>
-                  {p.packages.map((x) => <option key={x.id} value={x.id}>{x.name} · {formatKRW(x.price)}</option>)}
+                  {p.packages.map((x) => <option key={x.id} value={x.id}>{x.name} · {format(x.price, x.prices)}</option>)}
                 </select>
               </div>
             </div>
@@ -128,10 +130,10 @@ export default function Booking() {
             <div className="form-group"><label>{t('booking.note')}</label><textarea className="textarea" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={t('booking.notePlaceholder')} /></div>
             {pkg && <div className="summary-box">
               <h4><Wallet size={15} style={{ display: 'inline', verticalAlign: -3, marginRight: 5 }} />{t('booking.fee')}</h4>
-              <div className="summary-row"><span>{pkg.name}</span><span>{formatKRW(pkg.price)}</span></div>
+              <div className="summary-row"><span>{pkg.name}</span><span>{format(pkg.price, pkg.prices)}</span></div>
               <div className="summary-row"><span>{pkg.duration} · {pkg.capacity}</span><span>{t('common.from')}</span></div>
-              {discount > 0 && <div className="summary-row" style={{ color: 'var(--violet)' }}><span>{t('booking.deductAmount')}</span><span>-{formatKRW(discount)}</span></div>}
-              <div className="summary-row total"><span>{discount > 0 ? t('booking.payable') : t('booking.total')}</span><span>{formatKRW(payable)}</span></div>
+              {discount > 0 && <div className="summary-row" style={{ color: 'var(--violet)' }}><span>{t('booking.deductAmount')}</span><span>-{format(discount)}</span></div>}
+              <div className="summary-row total"><span>{discount > 0 ? t('booking.payable') : t('booking.total')}</span><span>{format(payable)}</span></div>
             </div>}
             {user && deduct && deduct.maxPoints > 0 && (
               <div className="summary-box deduct-box">

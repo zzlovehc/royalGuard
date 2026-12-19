@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarDays, Clock3, UsersRound, Ticket } from 'lucide-react';
-import { api, formatKRW } from '../api.js';
+import { api } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n } from '../i18n.jsx';
+import { useCurrency } from '../context/CurrencyContext.jsx';
 
 export default function MyBookings() {
   const { user, loading: authLoading } = useAuth();
   const { t } = useI18n();
+  const { format } = useCurrency();
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState('');
@@ -51,7 +53,7 @@ export default function MyBookings() {
             <div>
               <h4>{b.placeName}</h4>
               <p><CalendarDays size={12} style={{ display: 'inline', verticalAlign: -2 }} /> {b.date} <Clock3 size={12} style={{ display: 'inline', verticalAlign: -2, marginLeft: 8 }} /> {b.time} · <UsersRound size={12} style={{ display: 'inline', verticalAlign: -2 }} /> {b.people} {t('common.people')}</p>
-              <p>{b.packageName} · {t('common.from')} {formatKRW(b.price)}</p>
+              <p>{b.packageName} · {t('common.from')} {format(b.price)}</p>
               <p style={{ color: '#a29cad' }}>{t('my.no')} {b.id}</p>
               {b.note && <p>{t('my.noteLabel')}{b.note}</p>}
             </div>

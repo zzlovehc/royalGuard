@@ -174,28 +174,22 @@ main { flex: 1; }
 .section-head .link svg { width: 15px; height: 15px; }
 .pull-up { margin-top: 24px; position: relative; z-index: 2; }
 
-/* 图标式游戏分类卡片 */
+/* 地区标签胶囊 */
 .game-cats {
-  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px;
+  display: flex; flex-wrap: wrap; gap: 10px;
 }
 .game-cat {
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  padding: 16px 8px 13px; border-radius: 14px; background: #fff;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 18px; border-radius: 999px; background: #fff;
   border: 1px solid var(--line); color: #5f596c; cursor: pointer;
-  transition: transform .2s, border-color .2s, box-shadow .2s;
+  transition: transform .2s, border-color .2s, box-shadow .2s, background .2s;
 }
-.game-cat:hover { transform: translateY(-3px); border-color: var(--violet); box-shadow: 0 10px 24px rgba(124,47,240,.13); }
-.game-cat.active { border-color: var(--violet); box-shadow: 0 10px 24px rgba(124,47,240,.18); }
-.gc-icon {
-  width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
-  background: var(--violet-soft); color: var(--violet);
-  transition: background .2s, color .2s;
-}
-.gc-icon svg { width: 22px; height: 22px; }
-.game-cat.active .gc-icon { background: linear-gradient(135deg, #9b5cff, #7c2ff0); color: #fff; }
+.game-cat:hover { transform: translateY(-2px); border-color: var(--violet); box-shadow: 0 8px 20px rgba(124,47,240,.13); }
+.game-cat.active { border-color: var(--violet); background: var(--violet); color: #fff; box-shadow: 0 8px 20px rgba(124,47,240,.18); }
 .gc-name { font-size: 13px; font-weight: 800; line-height: 1; }
-.game-cat.active .gc-name { color: var(--violet); }
+.game-cat.active .gc-name { color: #fff; }
 .gc-count { font-size: 11px; color: var(--muted); }
+.game-cat.active .gc-count { color: rgba(255,255,255,.8); }
 
 /* ---------- Place cards ---------- */
 .card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
@@ -472,7 +466,6 @@ tr:last-child td { border-bottom: 0; }
   .hero-inner { padding: 18px 0 78px; }
   .hero-banner { height: 300px; border-radius: 16px; }
   .hb-content h1 { font-size: clamp(24px, 6vw, 34px); letter-spacing: -1px; }
-  .game-cats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .detail-grid { grid-template-columns: 1fr; }
   .booking-box { position: static; }
   .gcar { max-width: 380px; }
@@ -518,11 +511,9 @@ tr:last-child td { border-bottom: 0; }
   .hb-dots { right: 12px; bottom: 12px; }
   .hero-search { grid-template-columns: 1fr; margin-top: -28px; width: calc(100% - 16px); }
   .hero-search .btn { grid-column: span 1; }
-  .game-cats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .game-cat { padding: 12px 4px 10px; gap: 6px; }
-  .gc-icon { width: 40px; height: 40px; }
-  .gc-icon svg { width: 19px; height: 19px; }
-  .gc-name { font-size: 11px; }
+  .game-cats { gap: 8px; }
+  .game-cat { padding: 9px 14px; gap: 6px; }
+  .gc-name { font-size: 12px; }
   .section { padding: 44px 0; }
   .section-head h2 { font-size: 23px; }
   .guide-grid { grid-template-columns: 1fr 1fr; }
@@ -1019,6 +1010,14 @@ body.promo-active .support-fab { bottom: 92px; }
 .pf-package .form-group { margin-bottom: 10px; }
 .pf-package .form-group label, .pf-section .form-group label { font-size: 12px; }
 .pf-package .form-group small, .pf-section .form-group small { display: block; font-size: 10px; color: var(--muted); margin-top: 4px; }
+.pf-multi-price { margin: 4px 0 12px; }
+.pf-multi-price .pf-label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 6px; }
+.pf-multi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.pf-multi-item { display: flex; flex-direction: column; gap: 4px; }
+.pf-multi-code { font-size: 11px; font-weight: 800; color: var(--violet); }
+.pf-multi-item .input { padding: 8px 10px; font-size: 13px; }
+.currency-name-grid { display: grid; grid-template-columns: repeat(3, minmax(70px, 1fr)); gap: 4px; }
+.currency-name-grid .input { padding: 7px 8px; font-size: 12px; }
 .pf-foot { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--line); background: #fff; }
 .pf-error { margin-right: auto; font-size: 12px; color: var(--red); }
 
@@ -1429,6 +1428,25 @@ body.event-popup-active { overflow: hidden; }
 }
 .user-dropdown button:hover { background: var(--violet-soft); color: var(--violet); }
 .user-dropdown button.danger:hover { background: #fdecef; color: var(--red); }
+
+/* ========== 币种切换 ========== */
+.currency-switch { position: relative; }
+.currency-trigger { display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: #f7f5fb; color: var(--ink); cursor: pointer; font-size: 12px; font-weight: 800; transition: border-color .2s, background .2s; white-space: nowrap; }
+.currency-trigger:hover, .currency-trigger.open { border-color: var(--violet); background: #fff; }
+.currency-symbol { font-size: 14px; color: var(--violet); font-weight: 900; }
+.currency-code { letter-spacing: .3px; }
+.currency-caret { color: var(--muted); transition: transform .2s; }
+.currency-trigger.open .currency-caret { transform: rotate(180deg); }
+.currency-dropdown { position: absolute; right: 0; top: calc(100% + 10px); width: 178px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 48px rgba(20,7,46,.18); padding: 8px; z-index: 220; }
+.currency-dropdown::before { content: ''; position: absolute; right: 18px; top: -6px; width: 11px; height: 11px; background: #fff; border-left: 1px solid var(--line); border-top: 1px solid var(--line); transform: rotate(45deg); }
+.currency-dropdown-title { padding: 6px 10px 8px; font-size: 11px; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.currency-option { display: flex; align-items: center; gap: 9px; width: 100%; border: 0; background: transparent; padding: 9px 10px; border-radius: 9px; cursor: pointer; font-size: 13px; color: var(--ink); text-align: left; transition: background .2s; }
+.currency-option:hover { background: var(--violet-soft); }
+.currency-option.active { background: var(--violet-soft); color: var(--violet); }
+.currency-option-symbol { width: 20px; font-size: 15px; font-weight: 900; color: var(--violet); text-align: center; }
+.currency-option-name { flex: 1; font-weight: 700; }
+.currency-option-code { font-size: 11px; color: var(--muted); }
+.currency-check { color: var(--violet); flex: none; }
 
 /* ========== 个人中心 ========== */
 .profile-page { padding-bottom: 56px; }

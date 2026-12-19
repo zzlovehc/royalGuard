@@ -22,6 +22,7 @@ import Support from './pages/Support.jsx';
 import EventPopup from './components/EventPopup.jsx';
 import CheckinPopup from './components/CheckinPopup.jsx';
 import { SiteProvider } from './context/SiteContext.jsx';
+import { CurrencyProvider } from './context/CurrencyContext.jsx';
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -42,6 +43,7 @@ export default function App() {
 
   return (
     <SiteProvider>
+      <CurrencyProvider>
       <div className="app-shell">
         <ScrollTop />
         <Header />
@@ -70,6 +72,7 @@ export default function App() {
         <EventPopup />
         <CheckinPopup />
       </div>
+      </CurrencyProvider>
     </SiteProvider>
   );
 }

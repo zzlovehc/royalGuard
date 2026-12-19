@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { MoonStar, CalendarDays, UserRound, LogOut, Gift, UserCircle2, ChevronDown, Coins } from 'lucide-react';
+import { MoonStar, CalendarDays, UserRound, LogOut, Gift, UserCircle2, ChevronDown, Coins, Check } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useI18n, locales } from '../i18n.jsx';
 import { useSite } from '../context/SiteContext.jsx';
+import { useCurrency } from '../context/CurrencyContext.jsx';
 
 const DEFAULT_NAV = [
   { id: 'places', path: '/places', labelKey: 'common.navDiscover' },
@@ -66,6 +67,60 @@ function UserMenu() {
   );
 }
 
+function CurrencySwitch() {
+  const { currency, setCurrency, current, visible, enabled } = useCurrency();
+  const { lx } = useI18n();
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener('mousedown', onDoc);
+    return () => document.removeEventListener('mousedown', onDoc);
+  }, [open]);
+
+  if (!enabled || !visible?.length) return null;
+
+  const pick = (code) => { setCurrency(code); setOpen(false); };
+
+  return (
+    <div className="currency-switch" ref={ref}>
+      <button
+        type="button"
+        className={`currency-trigger${open ? ' open' : ''}`}
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        title={current?.code}
+      >
+        <span className="currency-symbol">{current?.symbol}</span>
+        <span className="currency-code">{current?.code}</span>
+        <ChevronDown className="currency-caret" size={13} />
+      </button>
+      {open && (
+        <div className="currency-dropdown" role="menu">
+          <div className="currency-dropdown-title">{lx({ zh: '选择币种', ko: '통화 선택', ja: '通貨選択' })}</div>
+          {visible.map((c) => (
+            <button
+              key={c.code}
+              type="button"
+              className={`currency-option${currency === c.code ? ' active' : ''}`}
+              onClick={() => pick(c.code)}
+              role="menuitem"
+            >
+              <span className="currency-option-symbol">{c.symbol}</span>
+              <span className="currency-option-name">{lx(c.name, c.code)}</span>
+              <span className="currency-option-code">{c.code}</span>
+              {currency === c.code && <Check size={14} className="currency-check" />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function Header() {
   const { user } = useAuth();
   const { t, lx, locale, setLocale } = useI18n();
@@ -101,6 +156,7 @@ export default function Header() {
               </button>
             ))}
           </div>
+          <CurrencySwitch />
           {user ? <UserMenu /> : (
             <Link className="btn btn-primary btn-sm" to="/login">{t('common.login')}</Link>
           )}

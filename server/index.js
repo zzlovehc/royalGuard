@@ -231,7 +231,7 @@ function mergeMenuItems(configs = [], baseList = [], extra = {}) {
 }
 
 app.get('/api/bootstrap', (_req, res) => {
-  const { categories, guides, places, reviews, siteMenus, placeBadges, homeBanner } = store.db;
+  const { categories, guides, places, reviews, siteMenus, placeBadges, homeBanner, currency } = store.db;
   const activePlaces = places.filter((p) => p.status === 'active');
   const menus = siteMenus || {};
   return ok(res, {
@@ -239,6 +239,7 @@ app.get('/api/bootstrap', (_req, res) => {
     guides: mergeMenuItems(menus.guides, guides, { label: 'title', desc: 'desc', tag: 'tag', icon: 'icon' }),
     placeBadges: (placeBadges || []).filter((b) => b.visible !== false).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
     homeBanner: homeBanner || null,
+    currency: currency || null,
     siteMenus: {
       nav: (menus.nav || []).filter((n) => n.visible !== false).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
       sections: menus.sections || [],
@@ -393,6 +394,34 @@ app.put('/api/admin/app-download', auth, admin, (req, res) => {
   store.db.appDownload = normalizeAppDownload(req.body);
   store.persist();
   return ok(res, store.db.appDownload);
+});
+
+// ---------- 币种配置 ----------
+app.get('/api/currency', (_req, res) => ok(res, store.db.currency));
+app.get('/api/admin/currency', auth, admin, (_req, res) => ok(res, store.db.currency));
+app.put('/api/admin/currency', auth, admin, (req, res) => {
+  const body = req.body || {};
+  const defaults = store.defaultCurrency ? store.defaultCurrency() : { base: 'KRW', currencies: [] };
+  const incoming = Array.isArray(body.currencies) ? body.currencies : defaults.currencies;
+  const currencies = incoming.map((c) => ({
+    code: String(c.code || '').toUpperCase().slice(0, 8),
+    symbol: String(c.symbol || '').slice(0, 8),
+    name: c.name && typeof c.name === 'object' ? {
+      zh: String(c.name.zh || ''), ko: String(c.name.ko || ''), ja: String(c.name.ja || ''),
+    } : (c.name || ''),
+    rate: Math.max(0, Number(c.rate) || 0),
+    decimals: Math.min(4, Math.max(0, Number(c.decimals) || 0)),
+    visible: c.visible !== false,
+  })).filter((c) => c.code);
+  if (!currencies.some((c) => c.code === 'KRW')) currencies.unshift(defaults.currencies[0]);
+  store.db.currency = {
+    base: 'KRW',
+    enabled: body.enabled !== false,
+    default: currencies.some((c) => c.code === body.default) ? body.default : 'KRW',
+    currencies,
+  };
+  store.persist();
+  return ok(res, store.db.currency);
 });
 
 // ---------- 活动与福利 ----------
@@ -1948,6 +1977,20 @@ function normalizeImageSettings(value, count) {
   });
 }
 
+// 规范化套餐多币种价格：以 KRW 为基准，未填写的币种按当前汇率换算
+function normalizeMultiPrice(value, krwPrice) {
+  const base = Math.max(0, Number(krwPrice) || 0);
+  const out = { KRW: base };
+  const curr = store.db.currency || {};
+  (curr.currencies || []).forEach((c) => {
+    if (c.code === 'KRW') return;
+    const rate = Number(c.rate) || 0;
+    const provided = value && value[c.code] !== undefined && value[c.code] !== '' ? Number(value[c.code]) : NaN;
+    out[c.code] = Number.isFinite(provided) ? Math.max(0, provided) : Math.round(base * rate * 100) / 100;
+  });
+  return out;
+}
+
 function normalizePackages(value, fallbackPrice = 0) {
   const list = Array.isArray(value) ? value : [];
   const items = list
@@ -1956,6 +1999,7 @@ function normalizePackages(value, fallbackPrice = 0) {
       id: String(p.id || `p${i + 1}`).trim(),
       name: String(p.name).trim().slice(0, 80),
       price: Math.max(0, Number(p.price) || 0),
+      prices: normalizeMultiPrice(p.prices, p.price),
       duration: String(p.duration || '').trim().slice(0, 40),
       capacity: String(p.capacity || '').trim().slice(0, 40),
       includes: parseList(p.includes).slice(0, 12),
@@ -2014,6 +2058,10 @@ function applyPlaceFields(target, body, creating = false) {
   } else if (data.priceFrom !== undefined) {
     target.priceFrom = Number(data.priceFrom) || 0;
   }
+  // 多币种价格：起价按当前汇率/提交值规范化
+  if (data.priceFromPrices !== undefined || target.priceFrom !== undefined) {
+    target.priceFromPrices = normalizeMultiPrice(data.priceFromPrices, target.priceFrom);
+  }
   if (creating && !target.images?.length) target.images = [DEFAULT_PLACE_IMAGE];
   target.imageSettings = normalizeImageSettings(target.imageSettings, target.images.length);
   return target;
@@ -2026,7 +2074,7 @@ app.post('/api/admin/places', auth, admin, (req, res) => {
   }
   const place = applyPlaceFields({
     nameKo: '', district: '韩服', region: '韩国--首尔', address: '', summary: '', description: [], images: [],
-    priceFrom: 0, hours: '', lateNight: false, features: [], packages: [], notices: [], badges: [],
+    priceFrom: 0, priceFromPrices: normalizeMultiPrice(null, 0), hours: '', lateNight: false, features: [], packages: [], notices: [], badges: [],
     featured: false, status: 'active',
   }, body, true);
   store.db.places.push(place);

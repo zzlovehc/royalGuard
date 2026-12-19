@@ -249,6 +249,18 @@ export const defaultSupportChannels = () => ({
 // 运营活动：会员等级配置
 // 等级按「成长值 growth」判定（累计获取，只增不减），花掉积分不会降级；
 // minPoints 为历史字段，保留兼容，缺省时回退使用。
+// 币种配置：内部价格统一以韩元(KRW)为基准，rate 表示 1 KRW 可兑换的目标币种数量
+export const defaultCurrency = () => ({
+  base: 'KRW',
+  enabled: true,
+  default: 'KRW',
+  currencies: [
+    { code: 'KRW', symbol: '₩', name: { zh: '韩元', ko: '원', ja: 'ウォン' }, rate: 1, decimals: 0, visible: true },
+    { code: 'CNY', symbol: '¥', name: { zh: '人民币', ko: '위안', ja: '人民元' }, rate: 0.0052, decimals: 2, visible: true },
+    { code: 'USD', symbol: '$', name: { zh: '美元', ko: '달러', ja: 'ドル' }, rate: 0.00074, decimals: 2, visible: true },
+  ],
+});
+
 export const defaultMemberLevels = () => [
   { id: 'lv-normal', name: '普通会员', minGrowth: 0, minPoints: 0, pointMultiplier: 1, maxDeductPercent: 20, color: '#9c96a8', benefit: '基础预约权益 · 积分倍率 1.0 · 抵扣上限 20%', order: 1, active: true },
   { id: 'lv-silver', name: '银卡会员', minGrowth: 2000, minPoints: 2000, pointMultiplier: 1.1, maxDeductPercent: 25, color: '#7f8fa6', benefit: '专属客服 · 预约优先确认 · 积分倍率 1.1 · 抵扣上限 25%', order: 2, active: true },
@@ -495,6 +507,42 @@ if (!db.pointRules) { db.pointRules = defaultPointRules(); migrated = true; }
 if (!db.couponTemplates) { db.couponTemplates = defaultCouponTemplates(); migrated = true; }
 if (!db.mallProducts) { db.mallProducts = defaultMallProducts(); migrated = true; }
 if (!db.mallRedemptions) { db.mallRedemptions = []; migrated = true; }
+// 币种配置：初始化默认币种与汇率
+if (!db.currency) { db.currency = defaultCurrency(); migrated = true; }
+else {
+  const curDefaults = defaultCurrency();
+  Object.keys(curDefaults).forEach((k) => {
+    if (db.currency[k] === undefined) { db.currency[k] = curDefaults[k]; migrated = true; }
+  });
+  if (!Array.isArray(db.currency.currencies) || !db.currency.currencies.length) {
+    db.currency.currencies = curDefaults.currencies; migrated = true;
+  } else {
+    curDefaults.currencies.forEach((dc) => {
+      if (!db.currency.currencies.find((c) => c.code === dc.code)) { db.currency.currencies.push({ ...dc }); migrated = true; }
+    });
+  }
+}
+// 陪玩师多币种价格：priceFromPrices / 套餐 prices 按当前汇率补初始值（KRW 基准不变）
+if (Array.isArray(db.places)) {
+  const cfg = db.currency;
+  const rates = {};
+  (cfg.currencies || []).forEach((c) => { rates[c.code] = Number(c.rate) || 0; });
+  const multi = (krw) => {
+    const out = { KRW: Number(krw) || 0 };
+    Object.keys(rates).forEach((code) => {
+      if (code !== 'KRW' && rates[code] > 0) out[code] = Math.round((Number(krw) || 0) * rates[code] * 100) / 100;
+    });
+    return out;
+  };
+  db.places.forEach((p) => {
+    if (!p.priceFromPrices) { p.priceFromPrices = multi(p.priceFrom); migrated = true; }
+    if (Array.isArray(p.packages)) {
+      p.packages.forEach((pkg) => {
+        if (!pkg.prices) { pkg.prices = multi(pkg.price); migrated = true; }
+      });
+    }
+  });
+}
 // 积分体系升级：等级补成长值/积分倍率/抵扣上限，规则补齐新字段，券模板补积分兑换价，用户补成长值
 if (Array.isArray(db.memberLevels)) {
   db.memberLevels.forEach((l) => {
@@ -617,6 +665,7 @@ function publicUser(user) {
 export const store = {
   get db() { return db; },
   persist,
+  defaultCurrency,
   hashPassword,
   verifyPassword,
   makeToken,
